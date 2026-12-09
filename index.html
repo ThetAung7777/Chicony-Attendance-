@@ -139,6 +139,11 @@
 
   .year-calendar-grid { display: flex; flex-direction: column; gap: 16px; padding: 4px 0 10px 0; }
   @media(min-width: 600px) { .year-calendar-grid { display: grid; grid-template-columns: 1fr 1fr; } }
+  .cal-year-nav { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 15px; background: white; border-bottom: 1px solid #eee; }
+  .cal-year-btn { background: #17a2b8; color: white; border: none; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: bold; min-width: 82px; cursor: pointer; }
+  .cal-year-btn:disabled { opacity: 0.3; cursor: default; }
+  .cal-year-label { font-size: 17px; font-weight: bold; color: #17a2b8; min-width: 64px; text-align: center; font-family: 'Orbitron', sans-serif; }
+  .dark-mode .cal-year-nav { background: #1e1e1e; border-color: #333; }
   .month-box { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,128,0.08); border: 1px solid #e8edf5; overflow: hidden; padding: 0 0 10px 0;}
   .month-title { font-family: 'Bungee Inline', 'Orbitron', cursive; font-size: 18px; font-weight: bold; color: #000080; text-align: center; padding: 14px 0 10px 0; letter-spacing: 0.5px; }
   .month-days-header { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: bold; color: #555; padding: 0 8px 6px 8px; border-bottom: 1px solid #f0f0f0; margin-bottom: 6px; }
@@ -430,6 +435,11 @@
         <h3 style="color: #17a2b8;" class="logo-main">📅 <span id="calYearDisplay">2026</span> <span data-i18n="factoryCalendar">စက်ရုံ ပြက္ခဒိန်</span></h3>
         <button class="close-modal interactive-btn" onclick="closeCalendarModal()">×</button>
     </div>
+    <div class="cal-year-nav">
+        <button class="cal-year-btn interactive-btn" id="calPrevYearBtn" onclick="changeCalendarYear(-1)">◀ 2025</button>
+        <span class="cal-year-label" id="calYearNavLabel">2026</span>
+        <button class="cal-year-btn interactive-btn" id="calNextYearBtn" onclick="changeCalendarYear(1)">2027 ▶</button>
+    </div>
     <div class="modal-body">
         <div style="display:flex; justify-content:center; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="background:#ffc107; width:22px; height:22px; border-radius:50%; display:inline-block;"></span><span data-i18n="holidayLbl">ပိတ်ရက်</span></span>
@@ -530,7 +540,10 @@
   window.currentViewUid = null;
   window.currentSlipData = {}; 
   window.adminCalculated = {}; 
-  const CALENDAR_YEAR = 2026; 
+  // ★ ပြက္ခဒိန်နှစ် — အသေမထားတော့ဘဲ လက်ရှိနှစ်ကို Auto ယူမည် (2027 ရောက်ရင် 2027 အလိုလိုပေါ်မည်) ★
+  const CALENDAR_START_YEAR = 2026;          // စနစ်စသုံးခဲ့သည့်နှစ် (ဤနှစ်မှစ၍ ပြန်ကြည့်နိုင်သည်)
+  let calViewYear = new Date().getFullYear(); // လက်ရှိ ကြည့်နေသည့်နှစ်
+  const getCalMaxYear = () => new Date().getFullYear() + 1; // နောက်နှစ်ပိတ်ရက်ကို ကြိုထည့်နိုင်ရန်
   let isDataLoaded = false; 
 
   window.ssoConfig = { basic: true, pubHol: true, night: true, food: true };
@@ -1253,7 +1266,6 @@
   window.closeTickerModal = () => { document.getElementById('tickerModal').style.display = 'none'; };
   window.saveTickerText = () => { let txt = document.getElementById('adminTickerText').value.trim(); if(!txt) return showCustomAlert('⚠️ ကျေးဇူးပြု၍ ကြော်ငြာစာသား ထည့်ပါ!'); update(ref(db, 'appConfig'), { tickerText: txt }).then(() => { showCustomAlert('✅ စာရွေ့ကြော်ငြာ သိမ်းဆည်းပြီးပါပြီ!'); closeTickerModal(); }); };
   window.deleteTickerText = () => { if(confirm('စာရွေ့ကြော်ငြာကို ဖျက်ပစ်မှာ သေချာပါသလား?')) { update(ref(db, 'appConfig'), { tickerText: null }).then(() => { showCustomAlert('🗑️ ကြော်ငြာဖျက်လိုက်ပါပြီ!'); document.getElementById('adminTickerText').value = ""; closeTickerModal(); }); } };
-
   window.openSsoSettingsModal = () => {
       toggleMenu(null);      setTimeout(() => {
           let curMonth = document.getElementById('selectedMonth').value || '';          let sel = document.getElementById('ssoMonthSelect');
@@ -1464,13 +1476,13 @@
 
   window.closeAnnouncement = () => { document.getElementById('announcementModal').style.display = 'none'; };
 
-  window.addAdminDate = () => { let date = document.getElementById('adminNewDate').value; let type = document.getElementById('adminDateType').value; let desc = document.getElementById('adminNewDesc').value; if(!date) return showCustomAlert("Select Date!"); if(type === 'holiday' && !desc) return showCustomAlert("Enter holiday description!"); let dataToSave = type === 'holiday' ? { type: 'holiday', desc: desc } : { type: 'double', desc: desc || 'Double' }; set(ref(db, 'globalCalendar/' + date), dataToSave).then(() => { document.getElementById('adminNewDate').value = ''; document.getElementById('adminNewDesc').value = ''; }); };
+  window.addAdminDate = () => { let date = document.getElementById('adminNewDate').value; let type = document.getElementById('adminDateType').value; let desc = document.getElementById('adminNewDesc').value; if(!date) return showCustomAlert("Select Date!"); if(type === 'holiday' && !desc) return showCustomAlert("Enter holiday description!"); let dataToSave = type === 'holiday' ? { type: 'holiday', desc: desc } : { type: 'double', desc: desc || 'Double' }; set(ref(db, 'globalCalendar/' + date), dataToSave).then(() => { document.getElementById('adminNewDate').value = ''; document.getElementById('adminNewDesc').value = ''; let savedYear = parseInt(date.split('-')[0]); if (savedYear >= CALENDAR_START_YEAR && savedYear <= getCalMaxYear() && savedYear !== calViewYear) { calViewYear = savedYear; renderYearCalendar(); } }); };
   window.deleteAdminDate = (dateKey) => { if(confirm("Are you sure?")) remove(ref(db, 'globalCalendar/' + dateKey)); };
   window.editAdminDate = (dateKey) => { let currentData = globalCalendar[dateKey]; let newDesc = prompt("Edit Description:", currentData.desc || ""); if(newDesc !== null && newDesc.trim() !== "") set(ref(db, 'globalCalendar/' + dateKey), { type: currentData.type, desc: newDesc }); };
 
   function renderAdminManageList() {
-      let html = ''; let dates = Object.keys(globalCalendar).sort();
-      if(dates.length === 0) { html = '<div style="padding:10px; text-align:center; font-size:12px; color:#666;">No Records.</div>'; } 
+      let html = ''; let dates = Object.keys(globalCalendar).filter(k => k.startsWith(calViewYear + '-')).sort();
+      if(dates.length === 0) { html = '<div style="padding:10px; text-align:center; font-size:12px; color:#666;">No Records (' + calViewYear + ').</div>'; } 
       else {
           dates.forEach(d => { let data = globalCalendar[d]; let dObj = new Date(d); let displayDate = `${dObj.getDate()}/${dObj.getMonth()+1}/${dObj.getFullYear()}`; let badge = data.type === 'holiday' ? '🟨 Holiday' : '🟦 Double'; let desc = data.desc ? ` - ${data.desc}` : ''; html += `<div class="manage-list-item"><div><b style="color:#007bff;">${displayDate}</b> <span style="font-size:11px; margin-left:5px;">(${badge}${desc})</span></div><div class="manage-btn-group"><button class="btn-sm-edit interactive-btn" onclick="editAdminDate('${d}')">Edit</button><button class="btn-sm-del interactive-btn" onclick="deleteAdminDate('${d}')">Del</button></div></div>`; });
       }
@@ -1562,7 +1574,19 @@
 
   // ★ ပြက္ခဒိန် အဝါရောင်ပိတ်ရက် အလုပ်လုပ်စေမည့်စနစ် (Bug Fixed) ★
   function renderYearCalendar() {
-      document.getElementById('calYearDisplay').innerText = CALENDAR_YEAR;
+      if (calViewYear < CALENDAR_START_YEAR) calViewYear = CALENDAR_START_YEAR;
+      if (calViewYear > getCalMaxYear()) calViewYear = getCalMaxYear();
+      document.getElementById('calYearDisplay').innerText = calViewYear;
+
+      // နှစ်ပြောင်းခလုတ်များ အခြေအနေ
+      let navLbl = document.getElementById('calYearNavLabel');
+      let prevBtn = document.getElementById('calPrevYearBtn');
+      let nextBtn = document.getElementById('calNextYearBtn');
+      if (navLbl) navLbl.innerText = calViewYear;
+      // နယ်ကန့်သတ်ချက်ရောက်ရင် မရှိတဲ့နှစ်ကို မပြဘဲ မြှားသက်သက်သာ ပြမည်
+      if (prevBtn) { let atMin = (calViewYear <= CALENDAR_START_YEAR); prevBtn.disabled = atMin; prevBtn.innerText = atMin ? '◀' : `◀ ${calViewYear - 1}`; }
+      if (nextBtn) { let atMax = (calViewYear >= getCalMaxYear()); nextBtn.disabled = atMax; nextBtn.innerText = atMax ? '▶' : `${calViewYear + 1} ▶`; }
+
       const container = document.getElementById('yearCalendarContainer'); container.innerHTML = '';
       let monthsArray = getMonthsArray(currentLang);
       let daysHeader = weekdaysText[currentLang];
@@ -1572,11 +1596,11 @@
           let title = `<div class="month-title">${monthsArray[m]}</div>`;
           let header = `<div class="month-days-header"><div style="color:#dc3545;">${daysHeader[0]}</div><div>${daysHeader[1]}</div><div>${daysHeader[2]}</div><div>${daysHeader[3]}</div><div>${daysHeader[4]}</div><div>${daysHeader[5]}</div><div style="color:#007bff;">${daysHeader[6]}</div></div>`;
           let gridHtml = `<div class="month-grid">`;
-          let firstDay = new Date(CALENDAR_YEAR, m, 1).getDay(); let daysInMonth = new Date(CALENDAR_YEAR, m + 1, 0).getDate();
+          let firstDay = new Date(calViewYear, m, 1).getDay(); let daysInMonth = new Date(calViewYear, m + 1, 0).getDate();
           
           for(let i = 0; i < firstDay; i++) gridHtml += `<div class="cal-day empty"></div>`;
           for(let d = 1; d <= daysInMonth; d++) {
-              let curDate = new Date(CALENDAR_YEAR, m, d);
+              let curDate = new Date(calViewYear, m, d);
               let dateKey = `${curDate.getFullYear()}-${String(curDate.getMonth()+1).padStart(2,'0')}-${String(curDate.getDate()).padStart(2,'0')}`;
               let isSun = curDate.getDay() === 0; let isSat = curDate.getDay() === 6; 
               let calData = globalCalendar[dateKey]; let classes = 'cal-day'; let onClick = '';
@@ -1605,6 +1629,29 @@
               gridHtml += `<div class="${classes}" ${onClick}>${d}</div>`;
           }
           gridHtml += `</div>`; monthDiv.innerHTML = title + header + gridHtml; container.appendChild(monthDiv);
+      }
+      // Admin ဆိုရင် ကြည့်နေသည့်နှစ်၏ ပိတ်ရက်စာရင်းကိုပါ တစ်ပြိုင်တည်း update လုပ်မည်
+      if (typeof currentUser !== 'undefined' && currentUser && currentUser.email === ADMIN_EMAIL) renderAdminManageList();
+  }
+
+  // ★ ပြက္ခဒိန်နှစ် ရှေ့/နောက် ပြောင်းခြင်း ★
+  window.changeCalendarYear = (delta) => {
+      let target = calViewYear + delta;
+      if (target < CALENDAR_START_YEAR || target > getCalMaxYear()) return;
+      calViewYear = target;
+      renderYearCalendar();
+      scrollCalendarToRelevantMonth();
+  };
+
+  // လက်ရှိနှစ်ဆိုရင် လက်ရှိလဆီ၊ တခြားနှစ်ဆိုရင် အပေါ်ဆုံးသို့ scroll လုပ်မည်
+  function scrollCalendarToRelevantMonth() {
+      let body = document.querySelector('#calendarModal .modal-body');
+      let now = new Date();
+      let boxes = document.querySelectorAll('#yearCalendarContainer .month-box');
+      if (calViewYear === now.getFullYear() && boxes[now.getMonth()]) {
+          boxes[now.getMonth()].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (body) {
+          body.scrollTo({ top: 0, behavior: 'smooth' });
       }
   }
 
@@ -1637,16 +1684,12 @@
   };
 
   window.openCalendarModal = () => {
+      // ဖွင့်တိုင်း လက်ရှိနှစ်ကို Auto ပြန်ယူမည် (နှစ်ကူးသွားရင် နှစ်သစ်ပြက္ခဒိန် အလိုလိုပေါ်မည်)
+      calViewYear = new Date().getFullYear();
+      renderYearCalendar();
       document.getElementById('calendarModal').style.display = 'flex';
       toggleMenu(null);
-      setTimeout(() => {
-          let now = new Date();
-          let currentMonthIndex = now.getMonth();
-          let monthBoxes = document.querySelectorAll('#yearCalendarContainer .month-box');
-          if (monthBoxes && monthBoxes[currentMonthIndex]) {
-              monthBoxes[currentMonthIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-      }, 120);
+      setTimeout(scrollCalendarToRelevantMonth, 120);
   };
   window.closeCalendarModal = () => document.getElementById('calendarModal').style.display = 'none';
   
