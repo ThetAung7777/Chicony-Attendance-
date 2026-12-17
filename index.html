@@ -212,6 +212,55 @@
   .dark-mode .cal-day.cal-holiday { background: #c8960c !important; color: #000 !important; }
   .dark-mode .cal-day.cal-double { background: #0a58ca !important; }
 
+  /* ★ အစားထိုးရက် (Substitute Day) ★ */
+  .bg-orange { background-color: #fd7e14 !important; border-color: #e8590c !important; }
+  .bg-orange .date-label { color: #fff !important; }
+  .bg-orange .double-label { color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+  .dark-mode .day-card.bg-orange { background-color: #a8480a !important; border-color: #c25a10 !important; }
+  .cal-day.cal-sub { isolation: isolate; color: #fff !important; font-weight: bold; font-size: 12px; cursor: pointer; padding-top: 24%; box-sizing: border-box; border-radius: 0; }
+  .cal-day.cal-sub::before { content: ''; position: absolute; inset: 0; background: #0d6efd; clip-path: polygon(50% 4%, 97% 94%, 3% 94%); z-index: -1; }
+  .cal-day.cal-sub:active { transform: scale(0.9); }
+  .dark-mode .cal-day.cal-sub::before { background: #0a58ca; }
+  .cal-sub-legend { width: 22px; height: 22px; display: inline-block; background: #0d6efd; clip-path: polygon(50% 5%, 96% 95%, 4% 95%); }
+
+  /* ★ ခွင့်စာရင်း / ခွင့်အမျိုးအစား ★ */
+  .lv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .lv-stat { background: #fff; border: 1px solid #e3e6ea; border-left: 5px solid var(--c, #6f42c1); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .lv-stat small { font-size: 12px; color: #666; }
+  .lv-stat b { font-size: 20px; color: var(--c, #333); }
+  .lv-stat em { font-size: 11px; color: #888; font-style: normal; }
+  .lv-stat.wide { grid-column: span 2; }
+  .lv-stat.tap { cursor: pointer; }
+  .lv-stat.tap:active { transform: scale(0.97); }
+  .lv-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+  .lv-table th { text-align: center; font-size: 11px; color: #666; padding: 6px 4px; border-bottom: 2px solid #e3e6ea; }
+  .lv-table td { text-align: center; padding: 9px 4px; border-bottom: 1px solid #eee; }
+  .lv-table td:first-child, .lv-table th:first-child { text-align: left; }
+  .lv-table tr.tap { cursor: pointer; }
+  .lv-table tr.tap:active { background: #f1f3f5; }
+  .lv-note { font-size: 11px; color: #b45309; display: block; font-weight: normal; }
+  .lv-foot { font-size: 11px; color: #777; line-height: 1.6; margin-bottom: 12px; }
+  .lv-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .lv-chip { border: 1px solid #ced4da; background: #fff; color: #333; border-radius: 16px; padding: 5px 11px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .lv-chip.on { background: #6f42c1; border-color: #6f42c1; color: #fff; }
+  .lv-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid #eee; font-size: 13px; }
+  .lv-item small { color: #777; display: block; font-size: 11px; }
+  .lv-tag { font-size: 11px; font-weight: bold; border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
+  .lv-tag.ok { background: #d1e7dd; color: #0f5132; }
+  .lv-tag.no { background: #f8d7da; color: #842029; }
+  .lv-tag.sso { background: #cfe2ff; color: #084298; }
+  .lv-info h4 { margin: 0 0 6px 0; font-size: 15px; }
+  .lv-info .lv-sec { border: 1px solid #e3e6ea; border-left: 5px solid var(--c, #6f42c1); border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.8; }
+  .lv-info .lv-tip { background: #fff8e1; border-radius: 8px; padding: 7px 9px; margin-top: 6px; }
+  .dark-mode .lv-stat, .dark-mode .lv-chip, .dark-mode .lv-info .lv-sec { background: #262626 !important; border-color: #444 !important; color: #e0e0e0 !important; }
+  .dark-mode .lv-stat small, .dark-mode .lv-table th, .dark-mode .lv-item small, .dark-mode .lv-foot { color: #aaa !important; }
+  .dark-mode .lv-chip.on { background: #6f42c1 !important; border-color: #6f42c1 !important; color: #fff !important; }
+  .dark-mode .lv-table td, .dark-mode .lv-item { border-color: #333 !important; color: #e0e0e0; }
+  .dark-mode .lv-info .lv-tip { background: #3a3000 !important; }
+  .dark-mode .lv-tag.ok { background: #14532d; color: #bbf7d0; }
+  .dark-mode .lv-tag.no { background: #5c1a1f; color: #fecaca; }
+  .dark-mode .lv-tag.sso { background: #0b2e6b; color: #bfdbfe; }
+
   /* Holiday info popup */
   #holidayInfoModal .modal-content { max-width: 320px; text-align: center; }
   .holiday-popup-icon { font-size: 40px; margin-bottom: 8px; }
@@ -277,6 +326,8 @@
     <div id="leftMenu" class="dropdown left fade-in">
       <a href="#" onclick="openExportModal()" class="interactive-btn">📥 <span data-i18n="exportBtn">Export (Excel / PDF)</span></a>
       <a href="#" onclick="openCalendarModal()" style="color: #17a2b8; font-weight:bold;" class="interactive-btn">📅 <span data-i18n="factoryCalendar">စက်ရုံ ပြက္ခဒိန်</span></a>
+      <a href="#" onclick="openLeaveSummary()" style="color: #6f42c1; font-weight:bold;" class="interactive-btn">📋 <span data-i18n="leaveSummaryMenu">ခွင့်စာရင်း / စုစုပေါင်း</span></a>
+      <a href="#" onclick="openLeaveInfo()" style="color: #0d6efd; font-weight:bold;" class="interactive-btn">📖 <span data-i18n="leaveInfoMenu">ခွင့်အမျိုးအစားများ</span></a>
       
       <a href="#" id="adminPanelBtn" onclick="openAdminPanel(true)" style="display:none; color: #c2185b; font-weight: bold; border-top: 2px solid #eee;" class="interactive-btn">🔐 <span data-i18n="adminPanel">Admin Panel</span></a>
       <a href="#" id="tickerMenuBtn" onclick="openTickerModal()" style="display:none; color: #e67e22; font-weight: bold;" class="interactive-btn">📜 Ticker (စာရွေ့ကြော်ငြာ)</a>
@@ -343,6 +394,7 @@
       <div id="rowNightAllowance" style="display:none; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #17a2b8;"><span data-i18n="nightAllowance">စုစုပေါင်း ညကြေး</span> <b id="nightAllowanceDisplay">0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #6c757d;"><span data-i18n="absent">ပျက်ရက် (x)</span> <b id="absentCount">0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #d4a017;"><span data-i18n="holiday">ပိတ်ရက် (-)</span> <b id="holidayCount">0</b></div>
+      <div id="rowSubDay" style="display:none; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #fd7e14;"><span data-i18n="subPayLbl">အစားထိုးရက် ရငွေ</span> <b id="subDayDisplay">0 / 0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #d35400;"><span data-i18n="medLeavePay">ဆေးခွင့် ရငွေ</span> <b id="medLeaveDisplay">0 / 0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:15px; border-bottom:2px solid #ccc; color: #8e44ad; padding-bottom: 8px;"><span data-i18n="pubHolPay">အစိုးရရုံးပိတ်ရက် ရငွေ</span> <b id="pubHolidayDisplay">0 / 0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; font-weight:bold; color: #333;"><span data-i18n="totalIncome">စုစုပေါင်း ဝင်ငွေ (Gross)</span> <b id="grossTotalDisplay">0 ฿</b></div>
@@ -446,10 +498,11 @@
         <div style="display:flex; justify-content:center; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="background:#ffc107; width:22px; height:22px; border-radius:50%; display:inline-block;"></span><span data-i18n="holidayLbl">ပိတ်ရက်</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="background:#0d6efd; width:22px; height:22px; border-radius:50%; display:inline-block; outline:2px solid #dc3545; outline-offset:1px;"></span><span data-i18n="doubleLbl">နှစ်ဆရက်</span></span>
+            <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-sub-legend"></span><span data-i18n="subLegend">အပြာ ▲ (အစားထိုးရက်)</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="color:#dc3545; font-size:16px;">●</span><span>တနင်္ဂနွေ</span></span>
         </div>
         <div id="adminCalendarControls" style="display:none;">
-            <div class="admin-manage-section"><h4 style="margin:0 0 10px 0; font-size:14px; color:#dc3545;">🔧 Calendar Controls</h4><div style="display:flex; gap:5px; margin-bottom:5px;"><select id="adminDateType" style="padding:6px; border-radius:4px; font-weight:bold;"><option value="holiday">🟨 Holiday</option><option value="double">🟦 Double Day</option></select><input type="date" id="adminNewDate" style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"></div><div style="display:flex; gap:5px;"><input type="text" id="adminNewDesc" placeholder="..." style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"><button class="interactive-btn" onclick="addAdminDate()" style="background:#17a2b8; color:white; border:none; padding:6px 15px; border-radius:4px; font-weight:bold;">Save</button></div></div>
+            <div class="admin-manage-section"><h4 style="margin:0 0 10px 0; font-size:14px; color:#dc3545;">🔧 Calendar Controls</h4><div style="display:flex; gap:5px; margin-bottom:5px;"><select id="adminDateType" style="padding:6px; border-radius:4px; font-weight:bold;"><option value="holiday">🟨 Holiday</option><option value="double">🟦 Double Day</option><option value="substitute">🔷 Substitute Day (အစားထိုးရက်)</option></select><input type="date" id="adminNewDate" style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"></div><div style="display:flex; gap:5px;"><input type="text" id="adminNewDesc" placeholder="..." style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"><button class="interactive-btn" onclick="addAdminDate()" style="background:#17a2b8; color:white; border:none; padding:6px 15px; border-radius:4px; font-weight:bold;">Save</button></div></div>
             <div class="admin-manage-section" style="max-height: 200px; overflow-y:auto;"><div id="adminManageList"></div></div>
         </div>
         <div id="yearCalendarContainer" class="year-calendar-grid"></div>
@@ -458,7 +511,7 @@
 </div>
 
 <div class="modal-overlay" id="settingsModal">
-  <div class="modal-content pop-in" style="padding: 0;"><div class="modal-header"><h3 style="color: #333;" class="logo-main" data-i18n="settings">⚙️ Settings</h3><button class="close-modal interactive-btn" onclick="closeSettings()">×</button></div><div class="modal-body"><div class="setup-box"><div class="full-width"><label data-i18n="nameLbl">အမည် (Name)</label><input type="text" id="empName" placeholder="Name" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="idLbl">ဝန်ထမ်းနံပါတ် (ID)</label><input type="text" id="empId" placeholder="ID" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="deptLbl">ဌာန (Department)</label><input type="text" id="empDept" placeholder="Department" value="MKB MFG FA(LH)" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="monthLbl">လရွေးချယ်ရန်</label><input type="month" id="selectedMonth"></div><div><label data-i18n="dailyWageLbl">တစ်ရက် လုပ်အားခ</label><input type="number" id="dailyWage" value="400" oninput="saveToFirebase(); calculateAll()"></div><div><label data-i18n="otRateLbl">OT ကြေး</label><input type="number" id="otRate" value="75" oninput="saveToFirebase(); calculateAll()"></div><div class="full-width"><label data-i18n="bonusLbl">ရက်မှန်ကြေး (Bonus)</label><select id="attBonusSetting" onchange="saveToFirebase(); calculateAll()" style="font-weight:bold; color:#20c997;"></select></div><div class="full-width"><label data-i18n="perfLbl">စွမ်းဆောင်ရည်ကြေး (တစ်ရက်ချင်း)</label><select id="perfFeeSelect" onchange="onExtraFeeChange('perf')" style="font-weight:bold; color:#6f42c1;"><option value="0">မထည့်ပါ</option><option value="10">10</option><option value="12">12</option><option value="15">15</option><option value="custom">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="perfFeeCustom" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('perf')"></div><div class="full-width"><label data-i18n="posLbl">ရာထူးကြေး (တစ်လစာ)</label><select id="posFeeSelect" onchange="onExtraFeeChange('pos')" style="font-weight:bold; color:#fd7e14;"><option value="0">မထည့်ပါ</option><option value="600">600</option><option value="1200">1200</option><option value="custom">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="posFeeCustom" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('pos')"></div></div><div style="display:flex; gap:10px; margin-top: 20px;"><button class="btn-generate interactive-btn" onclick="updateSettings()" style="background:#28a745; margin-top:0; padding:10px; flex: 2;" data-i18n="saveBtn">💾 သိမ်းမည်</button><button id="settingsCancelBtn" class="btn-generate interactive-btn" onclick="closeSettings()" style="background:#6c757d; margin-top:0; padding:10px; flex: 1;">❌ <span data-i18n="cancelBtn">ပိတ်မည်</span></button><button id="settingsLogoutBtn" class="btn-generate interactive-btn" onclick="logout()" style="background:#dc3545; margin-top:0; padding:10px; flex: 1; display:none;">🚪 <span data-i18n="logout">Logout</span></button></div></div></div>
+  <div class="modal-content pop-in" style="padding: 0;"><div class="modal-header"><h3 style="color: #333;" class="logo-main" data-i18n="settings">⚙️ Settings</h3><button class="close-modal interactive-btn" onclick="closeSettings()">×</button></div><div class="modal-body"><div class="setup-box"><div class="full-width"><label data-i18n="nameLbl">အမည် (Name)</label><input type="text" id="empName" placeholder="Name" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="idLbl">ဝန်ထမ်းနံပါတ် (ID)</label><input type="text" id="empId" placeholder="ID" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="deptLbl">ဌာန (Department)</label><input type="text" id="empDept" placeholder="Department" value="MKB MFG FA(LH)" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="monthLbl">လရွေးချယ်ရန်</label><input type="month" id="selectedMonth"></div><div class="full-width"><label data-i18n="hireLbl">အလုပ်စဝင်သည့်ရက် (ခွင့်တွက်ရန်)</label><input type="date" id="empHireDate" oninput="saveToFirebase()"></div><div><label data-i18n="dailyWageLbl">တစ်ရက် လုပ်အားခ</label><input type="number" id="dailyWage" value="400" oninput="saveToFirebase(); calculateAll()"></div><div><label data-i18n="otRateLbl">OT ကြေး</label><input type="number" id="otRate" value="75" oninput="saveToFirebase(); calculateAll()"></div><div class="full-width"><label data-i18n="bonusLbl">ရက်မှန်ကြေး (Bonus)</label><select id="attBonusSetting" onchange="saveToFirebase(); calculateAll()" style="font-weight:bold; color:#20c997;"></select></div><div class="full-width"><label data-i18n="perfLbl">စွမ်းဆောင်ရည်ကြေး (တစ်ရက်ချင်း)</label><select id="perfFeeSelect" onchange="onExtraFeeChange('perf')" style="font-weight:bold; color:#6f42c1;"><option value="0">မထည့်ပါ</option><option value="10">10</option><option value="12">12</option><option value="15">15</option><option value="custom">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="perfFeeCustom" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('perf')"></div><div class="full-width"><label data-i18n="posLbl">ရာထူးကြေး (တစ်လစာ)</label><select id="posFeeSelect" onchange="onExtraFeeChange('pos')" style="font-weight:bold; color:#fd7e14;"><option value="0">မထည့်ပါ</option><option value="600">600</option><option value="1200">1200</option><option value="custom">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="posFeeCustom" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('pos')"></div></div><div style="display:flex; gap:10px; margin-top: 20px;"><button class="btn-generate interactive-btn" onclick="updateSettings()" style="background:#28a745; margin-top:0; padding:10px; flex: 2;" data-i18n="saveBtn">💾 သိမ်းမည်</button><button id="settingsCancelBtn" class="btn-generate interactive-btn" onclick="closeSettings()" style="background:#6c757d; margin-top:0; padding:10px; flex: 1;">❌ <span data-i18n="cancelBtn">ပိတ်မည်</span></button><button id="settingsLogoutBtn" class="btn-generate interactive-btn" onclick="logout()" style="background:#dc3545; margin-top:0; padding:10px; flex: 1; display:none;">🚪 <span data-i18n="logout">Logout</span></button></div></div></div>
 </div>
 
 <div class="modal-overlay" id="themeModal" style="z-index: 400;"><div class="modal-content pop-in" style="max-width: 400px; padding: 0;"><div class="modal-header"><h3 style="color: #198754;" class="logo-main">🎨 Theme Settings</h3><button class="close-modal interactive-btn" onclick="closeThemeModal()">×</button></div><div class="modal-body"><div class="setup-box" style="margin-top: 5px;"><div><label>Header Color</label><input type="color" id="adminHeaderColor" style="height: 40px; padding: 2px; cursor: pointer;"></div><div><label>Background Color</label><input type="color" id="adminBodyColor" style="height: 40px; padding: 2px; cursor: pointer;"></div></div><div style="display:flex; gap:10px; margin-top: 20px;"><button class="btn-generate interactive-btn" style="background:#198754; margin-top:0; flex: 2;" onclick="saveAppTheme()">Save Colors</button><button class="btn-generate interactive-btn" style="background:#6c757d; margin-top:0; flex: 1; font-size: 13px;" onclick="resetAppTheme()">Restore Default</button></div></div></div></div>
@@ -495,6 +548,68 @@
 <div class="modal-overlay" id="adminModal"><div class="modal-content pop-in" style="max-width: 600px; padding: 0;"><div class="modal-header"><h3 style="color: #000080;" class="logo-main">👨‍💼 Admin Panel</h3><button class="close-modal interactive-btn" onclick="closeAdminPanel()">×</button></div><div class="modal-body"><div style="display:flex; gap:10px; margin-bottom: 10px;"><input type="month" id="adminMonthSelect" class="admin-search-box" style="margin-bottom: 0; flex:1;" onchange="openAdminPanel(false)"><input type="text" id="adminSearchInput" class="admin-search-box" style="margin-bottom: 0; flex:1;" placeholder="🔍 Search ID / Name" onkeyup="filterAdminUsers()"></div><div style="display:flex; gap:10px; margin-bottom: 15px;"><button class="btn-generate interactive-btn" onclick="exportAdminAll()" style="background:#198754; margin-top:0; padding:8px;">📊 Export All (Excel)</button></div><div id="adminUserList" style="margin-top: 10px;"></div></div></div></div>
 
 <div class="modal-overlay" id="adminUserDetailModal" style="z-index: 10003;"><div class="modal-content pop-in" style="max-width: 500px; padding: 0;"><div class="modal-header"><h3 style="color: #000080;" class="logo-main" id="detailModalName">Detail</h3><button class="close-modal interactive-btn" onclick="closeAdminUserDetail()">×</button></div><div class="modal-body"><div id="adminDetailContent"></div></div></div></div>
+
+<div class="modal-overlay" id="leaveSummaryModal" style="z-index: 10002;">
+  <div class="modal-content pop-in" style="max-width: 480px; padding: 0;">
+    <div class="modal-header">
+      <h3 style="color: #6f42c1;" class="logo-main">📋 <span id="lvTitle">ခွင့်စာရင်း</span></h3>
+      <button class="close-modal interactive-btn" onclick="closeLeaveSummary()">×</button>
+    </div>
+    <div class="cal-year-nav">
+      <button class="cal-year-btn interactive-btn" id="lvPrevYear" onclick="changeLeaveYear(-1)">◀</button>
+      <span class="cal-year-label" id="lvYearLabel"></span>
+      <button class="cal-year-btn interactive-btn" id="lvNextYear" onclick="changeLeaveYear(1)">▶</button>
+    </div>
+    <div class="modal-body" id="leaveSummaryBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="leaveInfoModal" style="z-index: 10002;">
+  <div class="modal-content pop-in" style="max-width: 480px; padding: 0;">
+    <div class="modal-header">
+      <h3 style="color: #0d6efd;" class="logo-main">📖 <span data-i18n="leaveInfoMenu">ခွင့်အမျိုးအစားများ</span></h3>
+      <button class="close-modal interactive-btn" onclick="closeLeaveInfo()">×</button>
+    </div>
+    <div class="modal-body lv-info">
+      <p style="margin-top:0; font-size:13px; line-height:1.8;">📢 <b>အလုပ်ရုံနားခွင့်များနှင့် ပတ်သက်၍ ထပ်မံကြေညာခြင်း</b><br>ချစ်ရပါသော ဝန်ထမ်းအပေါင်းတို့ခင်ဗျာ... အလုပ်လုပ်ရင်း လူလည်းနား၊ စိတ်လည်းနားနိုင်ဖို့အတွက် မိမိတို့ ရရှိပိုင်ခွင့်ရှိတဲ့ "ခွင့်အမျိုးအစားများ" အကြောင်းကို သေချာလေး ရှင်းပြပေးချင်ပါတယ် (ခွင့်ယူနည်းမှားရင် ပိုက်ဆံလေးတွေ စိတ်ကောက်ကုန်မှာစိုးလို့ပါနော် 😜)။ စိတ်ရှည်ရှည်လေးနဲ့ ဖတ်ပေးကြပါဦးခင်ဗျာ။</p>
+
+      <div class="lv-sec" style="--c:#0d9488;">
+        <h4>🏝️ ၁။ လာဖတ်ရွန်း (ลาพักร้อน) = အပန်းဖြေခွင့်</h4>
+        <b>ဘယ်သူတွေရလဲ:</b> အလုပ်သက်တမ်း (၁) နှစ် ပြည့်ပြီးသား ဝန်ထမ်းဝါရင့်ကြီးများ ရရှိမယ့် ခွင့်ဖြစ်ပါတယ်။<br>
+        <b>ရက်ပေါင်း:</b> တစ်နှစ်မှာ ၆ ရက် တိတိ ရပိုင်ခွင့်ရှိပါတယ်။<br>
+        <b>စည်းကမ်းချက်:</b> ခွင့်ယူမယ်ဆိုရင် (၃) ရက် ကြိုတင် တိုင်ကြားပေးရပါမယ်။
+        <div class="lv-tip">💡 (၃) ရက် ကြိုတိုင်မှသာ နေ့စားခရော၊ ရက်မှန်ကြေးပါ အိတ်ထဲ အပြည့်အဝ ရောက်မှာဖြစ်ပါတယ် (မကြိုတိုင်ဘဲ ပျောက်သွားရင်တော့ အိတ်ကပ်ပြားသွားမယ်နော် 💸)။</div>
+      </div>
+
+      <div class="lv-sec" style="--c:#6f42c1;">
+        <h4>💼 ၂။ လာကစ် (ลากิจ) = ရှောင်တခင်ခွင့် (သို့) အရေးကြီးကိစ္စခွင့်</h4>
+        <b>ဘယ်သူတွေရလဲ:</b> အလုပ်စဝင်တဲ့နေ့ကစပြီး ဒီခွင့်ကို စသုံးလို့ရပါပြီ (လူသစ်တွေအတွက် သတင်းကောင်းပေါ့ 🥳)။<br>
+        <b>ရက်ပေါင်း:</b> တစ်နှစ်ကို ၃ ရက် ရရှိပါတယ်။<br>
+        <b>စည်းကမ်းချက်:</b> ကိစ္စကြီးငယ်ရှိလို့ ခွင့်ယူမယ်ဆိုရင် (၇) ရက် ကြိုတင် အကြောင်းကြားရပါမယ်။
+        <div class="lv-tip">💡 (၇) ရက် ကြိုတိုင်ရင် နေ့စားခ ရပါမယ်။ ဒါပေမဲ့ ရက်မှန်ကြေးတော့ မရပါဘူး ခင်ဗျာ။</div>
+      </div>
+
+      <div class="lv-sec" style="--c:#fd7e14;">
+        <h4>🤒 ၃။ လာပွေ (ลาป่วย) = ဖျားနာခွင့်</h4>
+        <b>ရက်ပေါင်း:</b> တစ်နှစ်ကို ရက်ပေါင်း ၃၀ တောင် ရပါတယ်။<br>
+        <b>စည်းကမ်းချက်:</b> နေမကောင်းလို့ ခွင့်ယူတာဖြစ်တဲ့အတွက် "ဆရာဝန်ထောက်ခံစာ" မဖြစ်မနေ ပါရပါမယ်။ 🩺📄
+        <div class="lv-tip">💡 ဆရာဝန်လက်မှတ်ပါမှ နေ့စားခ ရမှာပါ (ရက်မှန်ကြေးတော့ မရပါဘူးနော်)။ ပြီးတော့ ခွင့်ရက် ၃၀ ကျော်သွားရင်တော့ နောက်ထပ်ရက်တွေအတွက် နေ့စားခ ရရှိတော့မှာ မဟုတ်ပါဘူး။ ဒါကြောင့် ကျန်းမာရေး ဂရုစိုက်ကြပါဦးခင်ဗျာ 💪။</div>
+      </div>
+
+      <div class="lv-sec" style="--c:#d63384;">
+        <h4>👶 ၄။ လာခလော့ (ลาคลอด) = မီးဖွားခွင့်</h4>
+        <b>ဘယ်သူတွေရလဲ:</b> မေမေလောင်းလျာ အမျိုးသမီး ဝန်ထမ်းများအတွက် ဖြစ်ပါတယ်။<br>
+        <b>ရက်ပေါင်း:</b> ခွင့်ရက် စုစုပေါင်း ၁၂၀ ရက် (၄ လနီးပါး) ရရှိမှာ ဖြစ်ပါတယ်။<br>
+        <b>💰 လစာခွဲဝေမှု ပုံစံ:</b><br>
+        • <b>ပထမ ရက် ၆၀:</b> စက်ရုံဘက်ကနေ လစာပုံမှန် ထုတ်ပေးသွားမှာ ဖြစ်ပါတယ်။ 🏭✨<br>
+        • <b>နောက်ထပ် ၄၅ ရက်:</b> စာရွက်စာတမ်းတွေ ပြင်ဆင်ပြီး လူမှုဖူလုံရေးရုံး (ပကန်စန်ခုမ်) မှာ သွားရောက်ထုတ်ယူရပါမယ်။ 🏛️💵<br>
+        • <b>ကျန်ရှိတဲ့ ၁၅ ရက်:</b> သားသားမီးမီးလေးနဲ့အတူ အိမ်မှာ မီးနေရင်း အေးအေးဆေးဆေး သီးသန့်အနားယူဖို့ ပေးထားတာ ဖြစ်ပါတယ် (လစာမပါပါဘူး)။
+      </div>
+
+      <p style="font-size:13px; line-height:1.8; margin-bottom:0;">🙋‍♂️ <b>ထပ်မံသိရှိလိုသည်များရှိပါက:</b> အကယ်၍ ဖတ်ကြည့်လို့ နားမလည်တာ၊ သံသယရှိတာမျိုး ရှိခဲ့ရင် အားမနာတမ်း ကျွန်ုပ်ထံသို့ လာရောက်မေးမြန်း စုံစမ်းနိုင်ပါတယ်ခင်ဗျာ။</p>
+    </div>
+  </div>
+</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
@@ -545,7 +660,8 @@
   // ★ ပြက္ခဒိန်နှစ် — အသေမထားတော့ဘဲ လက်ရှိနှစ်ကို Auto ယူမည် (2027 ရောက်ရင် 2027 အလိုလိုပေါ်မည်) ★
   const CALENDAR_START_YEAR = 2026;          // စနစ်စသုံးခဲ့သည့်နှစ် (ဤနှစ်မှစ၍ ပြန်ကြည့်နိုင်သည်)
   let calViewYear = new Date().getFullYear(); // လက်ရှိ ကြည့်နေသည့်နှစ်
-  const getCalMaxYear = () => new Date().getFullYear() + 1; // နောက်နှစ်ပိတ်ရက်ကို ကြိုထည့်နိုင်ရန်
+  const CALENDAR_MAX_YEAR = 2030;            // ပြက္ခဒိန် ကြိုကြည့်/ကြိုထည့်နိုင်သည့် နောက်ဆုံးနှစ်
+  const getCalMaxYear = () => Math.max(CALENDAR_MAX_YEAR, new Date().getFullYear() + 1);
   let isDataLoaded = false; 
 
   window.ssoConfig = { basic: true, pubHol: true, night: true, food: true };
@@ -822,6 +938,12 @@
       kh: { perfLbl: "ប្រាក់ប្រសិទ្ធភាព (ក្នុងមួយថ្ងៃ)", posLbl: "ប្រាក់តំណែង (ប្រចាំខែ)", perfFee: "ប្រាក់ប្រសិទ្ធភាព", posFee: "ប្រាក់តំណែង", slipPerf: "ប្រាក់ប្រសិទ្ធភាព", slipPos: "ប្រាក់តំណែង", exportBtn: "នាំចេញ (Excel / PDF)", factoryCalendar: "ប្រតិទិនរោងចក្រ", adminPanel: "ផ្ទាំងគ្រប់គ្រង", appSubtitle: "វត្តមាន និងប្រាក់ខែ", langMenu: "ភាសា", settings: "ការកំណត់", logout: "ចាកចេញ", workDays: "ថ្ងៃធ្វើការ / ម៉ោង", doubleDays: "ថ្ងៃបង់ពីរដង", otDays: "ថ្ងៃធ្វើ OT / ម៉ោង", otTotal: "OT ធម្មតាសរុប", absent: "អវត្តមាន (x)", medLeavePay: "ប្រាក់ឈប់សម្រាកព្យាបាល", holiday: "ថ្ងៃឈប់សម្រាក (-)", pubHolPay: "ប្រាក់ថ្ងៃបិទរបស់រដ្ឋ", nightShift: "វេនយប់", nightAllowance: "ប្រាក់ឧបត្ថម្ភវេនយប់", transport: "ប្រាក់ឧបត្ថម្ភធ្វើដំណើរ", foodOt: "ប្រាក់អាហារ OT", foodNoOt: "ប្រាក់អាហារថ្ងៃត្រង់", attBonus: "ប្រាក់រង្វាន់វត្តមាន", totalIncome: "ចំណូលសរុប (Gross)", ssoDeduct: "សន្តិសុខសង្គម (SSO 5%)", netSalary: "ប្រាក់ខែសុទ្ធ", holidayLbl: "លឿង (ថ្ងៃឈប់)", doubleLbl: "ខៀវ (បង់ពីរដង)", nameLbl: "ឈ្មោះ", idLbl: "លេខសម្គាល់បុគ្គលិក", deptLbl: "ផ្នែក", monthLbl: "ជ្រើសខែ", dailyWageLbl: "ប្រាក់ឈ្នួលប្រចាំថ្ងៃ", otRateLbl: "តម្លៃ OT/ម៉ោង", bonusLbl: "ប្រាក់រង្វាន់វត្តមាន", saveBtn: "💾 រក្សាទុក", cancelBtn: "បោះបង់", reqName: "សូមបញ្ចូលឈ្មោះរបស់អ្នក!", reqId: "សូមបញ្ចូលលេខសម្គាល់បុគ្គលិករបស់អ្នក!", reqBoth: "សូមបញ្ចូលឈ្មោះ និងលេខសម្គាល់របស់អ្នក!", holAlertPrefix: "📅 ថ្ងៃឈប់សម្រាក -\n\n", salarySlipBtn: "មើលបញ្ជីប្រាក់ខែ", slipTitle: "ប័ណ្ណប្រាក់ខែ (Pay Slip)", slipIncome: "ចំណូល", slipAmount: "ចំនួន", slipDeduct: "ការកាត់ទុក", slipBasic: "ប្រាក់ខែមូលដ្ឋាន", slipPubHol: "ថ្ងៃបិទរបស់រដ្ឋ", slipFood: "ប្រាក់អាហារ", slipTrans: "ប្រាក់ធ្វើដំណើរ", slipAtt: "ប្រាក់រង្វាន់វត្តមាន", slipNight: "ប្រាក់វេនយប់", slipOtFood: "ប្រាក់អាហារ OT", slipGross: "ចំណូលសរុប", slipSso: "សន្តិសុខសង្គម", slipTax: "ពាន់ធនាគារ", slipTotDeduct: "ការកាត់ទុកសរុប", prevMonth: "⬅️ ខែមុន", nextMonth: "ខែបន្ទាប់ ➡️", changePhoto: "ផ្ទុករូបភាពថ្មី" }
   };
 
+  // ★ အစားထိုးရက် / ခွင့်စနစ် အတွက် Translation ထပ်ဖြည့်ချက် ★
+  Object.assign(translations.my, { medLeavePay: "ခွင့် ရငွေ", subPayLbl: "အစားထိုးရက် ရငွေ", slipSub: "အစားထိုးရက်", subLegend: "အပြာ ▲ (အစားထိုးရက်)", leaveSummaryMenu: "ခွင့်စာရင်း / စုစုပေါင်း", leaveInfoMenu: "ခွင့်အမျိုးအစားများ", hireLbl: "အလုပ်စဝင်သည့်ရက် (ခွင့်တွက်ရန်)" });
+  Object.assign(translations.en, { medLeavePay: "Paid Leave Pay", subPayLbl: "Substitute Day Pay", slipSub: "Substitute Day", subLegend: "Blue ▲ (Substitute Day)", leaveSummaryMenu: "Leave Summary", leaveInfoMenu: "Leave Types Info", hireLbl: "Hire Date (for leave calculation)" });
+  Object.assign(translations.th, { medLeavePay: "ค่าจ้างวันลา", subPayLbl: "ค่าจ้างวันหยุดชดเชย", slipSub: "วันหยุดชดเชย", subLegend: "สามเหลี่ยมน้ำเงิน (วันหยุดชดเชย)", leaveSummaryMenu: "สรุปวันลา", leaveInfoMenu: "ประเภทการลา", hireLbl: "วันเริ่มงาน (สำหรับคำนวณวันลา)" });
+  Object.assign(translations.kh, { medLeavePay: "ប្រាក់ច្បាប់ឈប់សម្រាក", subPayLbl: "Substitute Day Pay", slipSub: "Substitute Day", subLegend: "Blue ▲ (Substitute Day)", leaveSummaryMenu: "Leave Summary", leaveInfoMenu: "Leave Types Info", hireLbl: "Hire Date" });
+
   const weekdaysText = {
       my: ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'],
       en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -959,6 +1081,7 @@
       renderTickerText();
       if(isDataLoaded && document.getElementById('selectedMonth').value) window.generateGrid(false); 
       if(Object.keys(globalCalendar).length >= 0) renderYearCalendar();
+      { let _lm = document.getElementById('leaveSummaryModal'); if (_lm && _lm.style.display === 'flex') renderLeaveSummary(); }
   };
 
   changeLanguage(currentLang);
@@ -1055,6 +1178,7 @@
           otRate: document.getElementById('otRate').value, 
           attBonusSetting: currentBonus,
           bonusHistory: existingBonusHistory,
+          hireDate: (document.getElementById('empHireDate') || {}).value || '',
           perfFee: window.getExtraFee('perf'),
           posFee: window.getExtraFee('pos'),
       }; 
@@ -1064,7 +1188,7 @@
           if (dateKey) {
               appData.attendance[dateKey] = {
                   shift: card.querySelector('.shift-select').value, status: card.querySelector('.status-select').value,
-                  leaveType: card.querySelector('.leave-select').value, ot: card.querySelector('.ot-select').value, 
+                  leaveType: card.querySelector('.leave-select').value, leaveOk: card.querySelector('.leave-ok-select').value, ot: card.querySelector('.ot-select').value, 
                   otHours: card.querySelector('.ot-hours').value
               };
           }
@@ -1082,10 +1206,11 @@
       if (!appData.attendance) return false;
       let { startD, endD } = getPeriodDates(yyyy_mm);
       let cur = new Date(startD); let hasAbsence = false;
+      const __lg = window.computeLeaveLedger(appData.attendance, window.getHireDate());
       
       while (cur <= endD) {
           let key = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
-          if (appData.attendance[key] && appData.attendance[key].status === 'x') {
+          if (appData.attendance[key] && appData.attendance[key].status === 'x' && !(__lg[key] && __lg[key].keepsBonus)) {
               hasAbsence = true; break;          
           }
           cur.setDate(cur.getDate() + 1);
@@ -1170,6 +1295,7 @@
               document.getElementById('empId').value = appData.settings.empId || "";
               document.getElementById('empDept').value = appData.settings.empDept || "MKB MFG FA(LH)"; 
               document.getElementById('dailyWage').value = appData.settings.dailyWage || 400;
+              document.getElementById('empHireDate').value = appData.settings.hireDate || "";
               document.getElementById('otRate').value = appData.settings.otRate || 75; 
               window.setExtraFee('perf', appData.settings.perfFee || 0);
               window.setExtraFee('pos', appData.settings.posFee || 0);
@@ -1502,7 +1628,7 @@
 
   window.closeAnnouncement = () => { document.getElementById('announcementModal').style.display = 'none'; };
 
-  window.addAdminDate = () => { let date = document.getElementById('adminNewDate').value; let type = document.getElementById('adminDateType').value; let desc = document.getElementById('adminNewDesc').value; if(!date) return showCustomAlert("Select Date!"); if(type === 'holiday' && !desc) return showCustomAlert("Enter holiday description!"); let dataToSave = type === 'holiday' ? { type: 'holiday', desc: desc } : { type: 'double', desc: desc || 'Double' }; set(ref(db, 'globalCalendar/' + date), dataToSave).then(() => { document.getElementById('adminNewDate').value = ''; document.getElementById('adminNewDesc').value = ''; let savedYear = parseInt(date.split('-')[0]); if (savedYear >= CALENDAR_START_YEAR && savedYear <= getCalMaxYear() && savedYear !== calViewYear) { calViewYear = savedYear; renderYearCalendar(); } }); };
+  window.addAdminDate = () => { let date = document.getElementById('adminNewDate').value; let type = document.getElementById('adminDateType').value; let desc = document.getElementById('adminNewDesc').value; if(!date) return showCustomAlert("Select Date!"); if(type === 'holiday' && !desc) return showCustomAlert("Enter holiday description!"); let dataToSave = type === 'holiday' ? { type: 'holiday', desc: desc } : (type === 'substitute' ? { type: 'substitute', desc: desc || 'အစားထိုးရက်' } : { type: 'double', desc: desc || 'Double' }); set(ref(db, 'globalCalendar/' + date), dataToSave).then(() => { document.getElementById('adminNewDate').value = ''; document.getElementById('adminNewDesc').value = ''; let savedYear = parseInt(date.split('-')[0]); if (savedYear >= CALENDAR_START_YEAR && savedYear <= getCalMaxYear() && savedYear !== calViewYear) { calViewYear = savedYear; renderYearCalendar(); } }); };
   window.deleteAdminDate = (dateKey) => { if(confirm("Are you sure?")) remove(ref(db, 'globalCalendar/' + dateKey)); };
   window.editAdminDate = (dateKey) => { let currentData = globalCalendar[dateKey]; let newDesc = prompt("Edit Description:", currentData.desc || ""); if(newDesc !== null && newDesc.trim() !== "") set(ref(db, 'globalCalendar/' + dateKey), { type: currentData.type, desc: newDesc }); };
 
@@ -1510,9 +1636,193 @@
       let html = ''; let dates = Object.keys(globalCalendar).filter(k => k.startsWith(calViewYear + '-')).sort();
       if(dates.length === 0) { html = '<div style="padding:10px; text-align:center; font-size:12px; color:#666;">No Records (' + calViewYear + ').</div>'; } 
       else {
-          dates.forEach(d => { let data = globalCalendar[d]; let dObj = new Date(d); let displayDate = `${dObj.getDate()}/${dObj.getMonth()+1}/${dObj.getFullYear()}`; let badge = data.type === 'holiday' ? '🟨 Holiday' : '🟦 Double'; let desc = data.desc ? ` - ${data.desc}` : ''; html += `<div class="manage-list-item"><div><b style="color:#007bff;">${displayDate}</b> <span style="font-size:11px; margin-left:5px;">(${badge}${desc})</span></div><div class="manage-btn-group"><button class="btn-sm-edit interactive-btn" onclick="editAdminDate('${d}')">Edit</button><button class="btn-sm-del interactive-btn" onclick="deleteAdminDate('${d}')">Del</button></div></div>`; });
+          dates.forEach(d => { let data = globalCalendar[d]; let dObj = new Date(d); let displayDate = `${dObj.getDate()}/${dObj.getMonth()+1}/${dObj.getFullYear()}`; let badge = data.type === 'holiday' ? '🟨 Holiday' : (data.type === 'substitute' ? '🔷 Substitute' : '🟦 Double'); let desc = data.desc ? ` - ${data.desc}` : ''; html += `<div class="manage-list-item"><div><b style="color:#007bff;">${displayDate}</b> <span style="font-size:11px; margin-left:5px;">(${badge}${desc})</span></div><div class="manage-btn-group"><button class="btn-sm-edit interactive-btn" onclick="editAdminDate('${d}')">Edit</button><button class="btn-sm-del interactive-btn" onclick="deleteAdminDate('${d}')">Del</button></div></div>`; });
       }
       document.getElementById('adminManageList').innerHTML = html;
+  }
+
+  // ★★★ ခွင့်စနစ် (Leave System) ★★★
+  const leaveTx = {
+    my: {
+      types: { unpaid: 'ခွင့်မဲ့ / မတိုင်ပါ', vacation: 'လာဖတ်ရွန်း (အပန်းဖြေခွင့်)', personal: 'လာကစ် (အရေးကြီးကိစ္စခွင့်)', medical: 'လာပွေ (ဖျားနာခွင့်)', maternity: 'လာခလော့ (မီးဖွားခွင့်)' },
+      short: { unpaid: 'ခွင့်မဲ့', vacation: 'လာဖတ်ရွန်း', personal: 'လာကစ်', medical: 'လာပွေ', maternity: 'လာခလော့' },
+      okYes: { vacation: '✅ ၃ ရက်ကြိုတိုင်ပြီး', personal: '✅ ၇ ရက်ကြိုတိုင်ပြီး', medical: '✅ ဆရာဝန်ထောက်ခံစာပါ' },
+      okNo: { vacation: '⚠️ မကြိုတိုင်ပါ', personal: '⚠️ မကြိုတိုင်ပါ', medical: '⚠️ ထောက်ခံစာမပါ' },
+      reasons: { seniority: 'အလုပ်သက် ၁ နှစ် မပြည့်သေး', nonotice: 'ကြိုတင်မတိုင်ထားပါ', nodoc: 'ဆရာဝန်ထောက်ခံစာ မပါ', quota: 'ခွင့်ရက်ပြည့်သွားပြီ', sso: 'ပကန်စံခွန်မှ ထုတ်ယူရန်', unpaid: 'လစာမပါ' },
+      subDay: 'အစားထိုးရက်',
+      ui: { title: 'ခွင့်စာရင်း', totalAllowed: 'ခွင့်ယူလို့ရသော စုစုပေါင်း', used: 'ယူပြီးသော ခွင့်', left: 'ကျန်ရှိသော ခွင့်', absent: 'ပျက်ရက် (နှိပ်ကြည့်ပါ)', otYear: 'တစ်နှစ်လုံး OT စုစုပေါင်း', ot15: 'OT ၁.၅ ဆ', ot20: 'နှစ်ဆရက် / OT ၂ ဆ (၈ နာရီပါ)', hrs: 'နာရီ', days: 'ရက်', quota: 'ရပိုင်ခွင့်', taken: 'ယူပြီး', remain: 'ကျန်', type: 'ခွင့်အမျိုးအစား', all: 'အားလုံး', absentF: 'ပျက်ရက်', listTitle: 'ခွင့်ယူထားသော ရက်များ', empty: 'မှတ်တမ်း မရှိပါ', paid: 'လစာရ', unpaid: 'လစာမရ', sso: 'ပကန်စံခွန်', noPay: 'လစာမရ', noSeniority: 'အလုပ်သက် ၁ နှစ် မပြည့်သေး', hireHint: '💡 Settings ထဲမှာ "အလုပ်စဝင်သည့်ရက်" ထည့်ထားမှ လာဖတ်ရွန်း အလုပ်သက် ၁ နှစ် စစ်ပေးနိုင်ပါမယ်။', matNote: 'မီးဖွားခွင့်: ၁၂၀ ရက် (ပထမ ၆၀ ရက် စက်ရုံလစာ / နောက် ၄၅ ရက် ပကန်စံခွန်မှ / ကျန် ၁၅ ရက် လစာမပါ)', yearNote: 'ပြက္ခဒိန်နှစ်အလိုက် တွက်ထားပါတယ်။ ခွင့်ရက်အလိုက် ကြိုတိုင်/ထောက်ခံစာ အခြေအနေကို ရက်ကတ်ထဲမှာ ရွေးပေးပါ။' }
+    },
+    en: {
+      types: { unpaid: 'Unpaid / No notice', vacation: 'Vacation (Lah Phak Ron)', personal: 'Personal (Lah Kit)', medical: 'Sick (Lah Puay)', maternity: 'Maternity (Lah Klot)' },
+      short: { unpaid: 'Unpaid', vacation: 'Vacation', personal: 'Personal', medical: 'Sick', maternity: 'Maternity' },
+      okYes: { vacation: '✅ Notified 3 days ahead', personal: '✅ Notified 7 days ahead', medical: '✅ Doctor certificate' },
+      okNo: { vacation: '⚠️ No advance notice', personal: '⚠️ No advance notice', medical: '⚠️ No certificate' },
+      reasons: { seniority: 'Under 1 year of service', nonotice: 'No advance notice', nodoc: 'No doctor certificate', quota: 'Quota used up', sso: 'Claim from Social Security', unpaid: 'Unpaid' },
+      subDay: 'Substitute',
+      ui: { title: 'Leave Summary', totalAllowed: 'Total leave allowed', used: 'Leave used', left: 'Leave remaining', absent: 'Absent days (tap)', otYear: 'Total OT this year', ot15: 'OT 1.5x', ot20: 'Double days / OT 2x (incl. 8 hrs)', hrs: 'hrs', days: 'days', quota: 'Entitled', taken: 'Taken', remain: 'Left', type: 'Leave type', all: 'All', absentF: 'Absent', listTitle: 'Leave days', empty: 'No records', paid: 'Paid', unpaid: 'Unpaid', sso: 'SSO', noPay: 'unpaid', noSeniority: 'Under 1 year of service', hireHint: '💡 Add your hire date in Settings so vacation eligibility (1 year) can be checked.', matNote: 'Maternity: 120 days (first 60 paid by factory / next 45 from Social Security / last 15 unpaid)', yearNote: 'Counted per calendar year. Choose notice / certificate status on each day card.' }
+    },
+    th: {
+      types: { unpaid: 'ขาดงาน / ไม่แจ้ง', vacation: 'ลาพักร้อน', personal: 'ลากิจ', medical: 'ลาป่วย', maternity: 'ลาคลอด' },
+      short: { unpaid: 'ขาดงาน', vacation: 'ลาพักร้อน', personal: 'ลากิจ', medical: 'ลาป่วย', maternity: 'ลาคลอด' },
+      okYes: { vacation: '✅ แจ้งล่วงหน้า 3 วัน', personal: '✅ แจ้งล่วงหน้า 7 วัน', medical: '✅ มีใบรับรองแพทย์' },
+      okNo: { vacation: '⚠️ ไม่ได้แจ้งล่วงหน้า', personal: '⚠️ ไม่ได้แจ้งล่วงหน้า', medical: '⚠️ ไม่มีใบรับรองแพทย์' },
+      reasons: { seniority: 'อายุงานไม่ถึง 1 ปี', nonotice: 'ไม่ได้แจ้งล่วงหน้า', nodoc: 'ไม่มีใบรับรองแพทย์', quota: 'วันลาเต็มแล้ว', sso: 'เบิกจากประกันสังคม', unpaid: 'ไม่ได้รับค่าจ้าง' },
+      subDay: 'ชดเชย',
+      ui: { title: 'สรุปวันลา', totalAllowed: 'วันลาที่ใช้ได้ทั้งหมด', used: 'ใช้ไปแล้ว', left: 'วันลาคงเหลือ', absent: 'ขาดงาน (กดดู)', otYear: 'OT รวมทั้งปี', ot15: 'OT 1.5 เท่า', ot20: 'วันแรงงานสองเท่า / OT 2 เท่า (รวม 8 ชม.)', hrs: 'ชม.', days: 'วัน', quota: 'สิทธิ์', taken: 'ใช้ไป', remain: 'เหลือ', type: 'ประเภทการลา', all: 'ทั้งหมด', absentF: 'ขาดงาน', listTitle: 'วันที่ลา', empty: 'ไม่มีข้อมูล', paid: 'ได้ค่าจ้าง', unpaid: 'ไม่ได้ค่าจ้าง', sso: 'ประกันสังคม', noPay: 'ไม่ได้ค่าจ้าง', noSeniority: 'อายุงานไม่ถึง 1 ปี', hireHint: '💡 ใส่วันเริ่มงานใน Settings เพื่อตรวจสอบสิทธิ์ลาพักร้อน (ครบ 1 ปี)', matNote: 'ลาคลอด: 120 วัน (60 วันแรกโรงงานจ่าย / 45 วันถัดไปประกันสังคม / 15 วันสุดท้ายไม่จ่าย)', yearNote: 'นับตามปีปฏิทิน เลือกสถานะการแจ้งล่วงหน้า / ใบรับรองแพทย์ในการ์ดแต่ละวัน' }
+    }
+  };
+  const LT = () => leaveTx[currentLang] || leaveTx.en;
+  const LEAVE_KEYS = ['unpaid', 'vacation', 'personal', 'medical', 'maternity'];
+  const NOTICE_TYPES = ['vacation', 'personal', 'medical'];
+  const LEAVE_QUOTA = { vacation: 6, personal: 3, medical: 30, maternity: 120 };
+  const MAT_FACTORY_DAYS = 60, MAT_SSO_DAYS = 45;
+  const LEAVE_COLORS = { unpaid: '#dc3545', vacation: '#0d9488', personal: '#6f42c1', medical: '#fd7e14', maternity: '#d63384' };
+
+  window.leaveOptionsHtml = () => { let t = LT().types; return LEAVE_KEYS.map(k => `<option value="${k}">${t[k]}</option>`).join(''); };
+  window.onLeaveTypeChange = (el) => { let c = el.closest('.day-card'); let ok = c && c.querySelector('.leave-ok-select'); if (ok) ok.value = 'yes'; calculateAll(); };
+  window.getHireDate = () => { let el = document.getElementById('empHireDate'); return (el && el.value) || (appData.settings && appData.settings.hireDate) || ''; };
+  window.hireAnniversaryOk = (hire, k) => {
+      if (!hire) return true;
+      let p = hire.split('-').map(Number); if (!p[0]) return true;
+      return k >= `${p[0] + 1}-${String(p[1]).padStart(2, '0')}-${String(p[2]).padStart(2, '0')}`;
+  };
+  const _dayNum = (k) => { let [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); };
+
+  // att: { 'YYYY-MM-DD': {status, leaveType, leaveOk} } → ခွင့်ရက်တစ်ရက်စီ၏ လစာရ/မရ၊ ရက်မှန်ကြေး ထိန်း/မထိန်း
+  window.computeLeaveLedger = (att, hire) => {
+      const ledger = {}; const used = {};
+      let matStart = null, matLast = null;
+      Object.keys(att || {}).filter(k => att[k] && att[k].status === 'x' && /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().forEach(k => {
+          const r = att[k]; const type = r.leaveType || 'unpaid'; const y = k.slice(0, 4);
+          const ok = r.leaveOk !== 'no';
+          if (!used[y]) used[y] = { vacation: 0, personal: 0, medical: 0 };
+          const e = { type: type, paid: false, keepsBonus: false, valid: false, n: 0, reason: '' };
+          if (type === 'vacation' || type === 'personal' || type === 'medical') {
+              if (type === 'vacation' && !window.hireAnniversaryOk(hire, k)) e.reason = 'seniority';
+              else if (!ok) e.reason = (type === 'medical') ? 'nodoc' : 'nonotice';
+              else {
+                  e.n = ++used[y][type]; e.valid = true;
+                  if (e.n <= LEAVE_QUOTA[type]) { e.paid = true; e.keepsBonus = (type === 'vacation'); }
+                  else e.reason = 'quota';
+              }
+          } else if (type === 'maternity') {
+              const dn = _dayNum(k);
+              if (matStart === null || dn - matLast > 14) matStart = dn;
+              matLast = dn; e.n = dn - matStart + 1; e.valid = true;
+              e.paid = e.n <= MAT_FACTORY_DAYS;
+              if (!e.paid) e.reason = (e.n <= MAT_FACTORY_DAYS + MAT_SSO_DAYS) ? 'sso' : 'unpaid';
+          } else { e.reason = 'unpaid'; }
+          ledger[k] = e;
+      });
+      return ledger;
+  };
+
+  // Screen ပေါ်က ရက်ကတ်တွေ (live) + သိမ်းပြီးသား data ကို ပေါင်းပြီး ledger တွက်မည်
+  window.buildLiveLedger = () => {
+      let att = Object.assign({}, appData.attendance || {});
+      document.querySelectorAll('.day-card').forEach(c => {
+          let k = c.getAttribute('data-real-date'); if (!k) return;
+          att[k] = { status: c.querySelector('.status-select').value, leaveType: c.querySelector('.leave-select').value, leaveOk: c.querySelector('.leave-ok-select').value };
+      });
+      return window.computeLeaveLedger(att, window.getHireDate());
+  };
+
+  // ── ခွင့်စာရင်း (Menu) ──
+  window.leaveSumYear = new Date().getFullYear();
+  window.leaveFilter = 'all';
+  window.openLeaveSummary = () => {
+      toggleMenu(null);
+      window.leaveSumYear = Math.min(Math.max(new Date().getFullYear(), CALENDAR_START_YEAR), getCalMaxYear());
+      window.leaveFilter = 'all';
+      renderLeaveSummary();
+      document.getElementById('leaveSummaryModal').style.display = 'flex';
+  };
+  window.closeLeaveSummary = () => { document.getElementById('leaveSummaryModal').style.display = 'none'; };
+  window.changeLeaveYear = (delta) => {
+      let t = window.leaveSumYear + delta;
+      if (t < CALENDAR_START_YEAR || t > getCalMaxYear()) return;
+      window.leaveSumYear = t; window.leaveFilter = 'all'; renderLeaveSummary();
+  };
+  window.setLeaveFilter = (k) => {
+      window.leaveFilter = k; renderLeaveSummary();
+      let el = document.getElementById('lvList'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.openLeaveInfo = () => { toggleMenu(null); document.getElementById('leaveInfoModal').style.display = 'flex'; };
+  window.closeLeaveInfo = () => { document.getElementById('leaveInfoModal').style.display = 'none'; };
+
+  function renderLeaveSummary() {
+      const t = LT(), u = t.ui, Y = window.leaveSumYear, hire = window.getHireDate();
+      const att = appData.attendance || {};
+      const ledger = window.computeLeaveLedger(att, hire);
+      const keys = Object.keys(ledger).filter(k => k.startsWith(Y + '-')).sort();
+      const mArr = getMonthsArray(currentLang), wArr = weekdaysText[currentLang];
+      const fmtD = (k) => { let d = new Date(k + 'T00:00:00'); return `${d.getDate()} ${mArr[d.getMonth()]} ${d.getFullYear()} (${wArr[d.getDay()]})`; };
+
+      document.getElementById('lvTitle').innerText = u.title;
+      document.getElementById('lvYearLabel').innerText = Y;
+      document.getElementById('lvPrevYear').disabled = (Y <= CALENDAR_START_YEAR);
+      document.getElementById('lvNextYear').disabled = (Y >= getCalMaxYear());
+
+      const S = {}; LEAVE_KEYS.forEach(k => S[k] = { taken: 0, valid: 0, bad: 0, maxN: 0 });
+      let absentCount = 0;
+      keys.forEach(k => {
+          let e = ledger[k]; let s = S[e.type] || (S[e.type] = { taken: 0, valid: 0, bad: 0, maxN: 0 });
+          s.taken++; if (e.valid) s.valid++; if (!e.paid) s.bad++; if (e.n > s.maxN) s.maxN = e.n;
+          if (!e.paid && e.type !== 'maternity') absentCount++;
+      });
+
+      const eligible = window.hireAnniversaryOk(hire, Y + '-12-31');
+      const quota = { vacation: eligible ? LEAVE_QUOTA.vacation : 0, personal: LEAVE_QUOTA.personal, medical: LEAVE_QUOTA.medical };
+      let totalQuota = 0, usedTotal = 0, leftTotal = 0;
+      ['vacation', 'personal', 'medical'].forEach(k => { totalQuota += quota[k]; usedTotal += Math.min(S[k].valid, quota[k]); leftTotal += Math.max(0, quota[k] - S[k].valid); });
+
+      // တစ်နှစ်လုံး OT နာရီ
+      let ot15 = 0, ot20 = 0;
+      Object.keys(att).forEach(k => {
+          if (!k.startsWith(Y + '-')) return;
+          let r = att[k]; if (!r || r.status !== '✓') return;
+          let cd = globalCalendar[k]; let isSun = new Date(k + 'T00:00:00').getDay() === 0;
+          let special = isSun || (cd && (cd.type === 'double' || cd.type === 'holiday'));
+          let h = (r.ot === 'yes') ? (parseFloat(r.otHours) || 0) : 0;
+          if (special) ot20 += 8 + h; else ot15 += h;
+      });
+      const otTotal = ot15 + ot20;
+
+      const row = (k, q, tk, rm, extra) => `<tr class="tap" onclick="setLeaveFilter('${k}')"><td><span style="color:${LEAVE_COLORS[k]};">●</span> <b>${t.short[k]}</b>${extra || ''}</td><td>${q}</td><td>${tk}</td><td><b>${rm}</b></td></tr>`;
+      const bad = (k) => S[k].bad > 0 ? `<span class="lv-note">⚠️ ${S[k].bad} ${u.days} ${u.noPay}</span>` : '';
+      let rows = '';
+      rows += row('vacation', quota.vacation, S.vacation.taken, Math.max(0, quota.vacation - S.vacation.valid), (!eligible ? `<span class="lv-note">⚠️ ${u.noSeniority}</span>` : '') + bad('vacation'));
+      rows += row('personal', quota.personal, S.personal.taken, Math.max(0, quota.personal - S.personal.valid), bad('personal'));
+      rows += row('medical', quota.medical, S.medical.taken, Math.max(0, quota.medical - S.medical.valid), bad('medical'));
+      rows += row('maternity', LEAVE_QUOTA.maternity, S.maternity.maxN, Math.max(0, LEAVE_QUOTA.maternity - S.maternity.maxN), '');
+      rows += row('unpaid', '-', S.unpaid.taken, '-', '');
+
+      const f = window.leaveFilter;
+      const chip = (k, label) => `<button class="lv-chip interactive-btn ${f === k ? 'on' : ''}" onclick="setLeaveFilter('${k}')">${label}</button>`;
+      const chips = chip('all', u.all) + chip('absent', u.absentF) + ['vacation', 'personal', 'medical', 'maternity'].map(k => chip(k, t.short[k])).join('');
+
+      const listKeys = keys.filter(k => { let e = ledger[k]; if (f === 'all') return true; if (f === 'absent') return !e.paid && e.type !== 'maternity'; return e.type === f; });
+      let list = listKeys.map(k => {
+          let e = ledger[k];
+          let tag = e.paid ? `<span class="lv-tag ok">${u.paid}</span>` : (e.reason === 'sso' ? `<span class="lv-tag sso">${u.sso}</span>` : `<span class="lv-tag no">${u.unpaid}</span>`);
+          let why = (!e.paid && t.reasons[e.reason] && e.type !== 'unpaid') ? ` · ${t.reasons[e.reason]}` : '';
+          let nth = (e.valid && e.n) ? ` · #${e.n}` : '';
+          return `<div class="lv-item"><div><b>${fmtD(k)}</b><small style="color:${LEAVE_COLORS[e.type]} !important;">${t.short[e.type]}${nth}${why}</small></div>${tag}</div>`;
+      }).join('') || `<div style="text-align:center; color:#888; padding:16px; font-size:13px;">${u.empty}</div>`;
+
+      document.getElementById('leaveSummaryBody').innerHTML = `
+        <div class="lv-grid">
+          <div class="lv-stat" style="--c:#6f42c1;"><small>${u.totalAllowed}</small><b>${totalQuota} ${u.days}</b></div>
+          <div class="lv-stat" style="--c:#0d6efd;"><small>${u.used}</small><b>${usedTotal} ${u.days}</b></div>
+          <div class="lv-stat" style="--c:#198754;"><small>${u.left}</small><b>${leftTotal} ${u.days}</b></div>
+          <div class="lv-stat tap interactive-btn" style="--c:#dc3545;" onclick="setLeaveFilter('absent')"><small>${u.absent}</small><b>${absentCount} ${u.days}</b></div>
+          <div class="lv-stat wide" style="--c:#fd7e14;"><small>${u.otYear}</small><b>${otTotal} ${u.hrs}</b><em>${u.ot15}: ${ot15} ${u.hrs} &nbsp;|&nbsp; ${u.ot20}: ${ot20} ${u.hrs}</em></div>
+        </div>
+        <table class="lv-table"><thead><tr><th>${u.type}</th><th>${u.quota}</th><th>${u.taken}</th><th>${u.remain}</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="lv-foot">${u.matNote}<br>${u.yearNote}${hire ? '' : '<br>' + u.hireHint}</div>
+        <h4 id="lvList" style="margin:4px 0 0 0; font-size:14px;">${u.listTitle}</h4>
+        <div class="lv-chips">${chips}</div>
+        <div>${list}</div>`;
   }
 
   window.handleStatusChange = (el) => {
@@ -1641,6 +1951,12 @@
                       let safeDesc = descText.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ').replace(/\r/g, '');
                       
                       onClick = `onclick="window.showHolidayInfo('${safeDesc}', '${dateKey}')"`;
+                  }
+                  else if(calData.type === 'substitute') {
+                      classes += ' cal-sub';
+                      let subDesc = (calData.desc && calData.desc.trim() !== '') ? calData.desc : 'အစားထိုးရက်';
+                      let safeSub = subDesc.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ').replace(/\r/g, '');
+                      onClick = `onclick="window.showHolidayInfo('${safeSub}', '${dateKey}')"`;
                   }
                   else if(calData.type === 'double') { 
                       classes += ' cal-double'; 
@@ -1792,7 +2108,8 @@
           
           let calData = globalCalendar[key];
           let isAdminHoliday = calData && calData.type === 'holiday';
-          let isHolidayOrSun = isSun || isAdminHoliday; 
+          let isAdminSubG = calData && calData.type === 'substitute';
+          let isHolidayOrSun = isSun || isAdminHoliday || isAdminSubG; 
           
           let div = document.createElement('div'); div.className = 'day-card';
           if (key === _todayKey) div.classList.add('today-card');
@@ -1808,9 +2125,11 @@
               <option value="x">${dd.statusAbsent}</option>
               <option value="-" ${isHolidayOrSun ? 'selected' : ''}>${dd.statusHoliday}</option>
             </select>
-            <select class="leave-select" onchange="calculateAll()" style="display:none; margin-top:3px; background:#fff3cd; border:1px solid #ffecb5; color:#664d03; border-radius:4px;">
-              <option value="unpaid">${dd.leaveUnpaid}</option>
-              <option value="medical">${dd.leaveMed}</option>
+            <select class="leave-select" onchange="onLeaveTypeChange(this)" style="display:none; margin-top:3px; background:#fff3cd; border:1px solid #ffecb5; color:#664d03; border-radius:4px;">
+              ${leaveOptionsHtml()}
+            </select>
+            <select class="leave-ok-select" onchange="calculateAll()" style="display:none; margin-top:3px; background:#e7f5ff; border:1px solid #a5d8ff; color:#0b4a7a; border-radius:4px;">
+              <option value="yes">✅</option><option value="no">⚠️</option>
             </select>
             <select class="ot-select" onchange="toggleOTInput(this)"><option value="no">${dd.otNo}</option><option value="yes">${dd.otYes}</option></select>
             <input type="number" class="ot-hours" placeholder="${dd.otHr}" oninput="calculateAll()" style="display: none;" min="0" step="0.5">
@@ -1820,7 +2139,7 @@
       
       if (appData.attendance) {
           document.querySelectorAll('.day-card').forEach(card => {
-              let dKey = card.getAttribute('data-real-date'); let d = appData.attendance[dKey]; let cData = globalCalendar[dKey]; let isAdminHoliday = cData && cData.type === 'holiday';
+              let dKey = card.getAttribute('data-real-date'); let d = appData.attendance[dKey]; let cData = globalCalendar[dKey]; let isAdminHoliday = cData && (cData.type === 'holiday' || cData.type === 'substitute');
               if (d) { 
                   card.querySelector('.shift-select').value = d.shift || 'day'; 
                   let savedStatus = d.status || '';
@@ -1829,6 +2148,7 @@
                   
                   let leaveSelect = card.querySelector('.leave-select');
                   leaveSelect.value = d.leaveType || 'unpaid';
+                  card.querySelector('.leave-ok-select').value = d.leaveOk || 'yes';
                   if(savedStatus === 'x') leaveSelect.style.display = 'block';
 
                   card.querySelector('.ot-select').value = d.ot || 'no'; 
@@ -1876,14 +2196,15 @@
       const rate = parseFloat(document.getElementById('otRate').value) || 0; 
       const bonusSetting = parseFloat(document.getElementById('attBonusSetting').value) || 0;
       
-      let work=0, normalWorkDays=0, double=0, doubleExtraPay=0, absentUnpaid=0, medLeaveCount=0, medLeavePay=0, holiday=0, pubHolCount=0, pubHolPay=0, night=0, otDays=0, normalOtDays=0, total=0, transport=0, nightPay=0; 
+      let work=0, normalWorkDays=0, double=0, doubleExtraPay=0, absentUnpaid=0, medLeaveCount=0, medLeavePay=0, subCount=0, subPay=0, bonusAbsent=0, holiday=0, pubHolCount=0, pubHolPay=0, night=0, otDays=0, normalOtDays=0, total=0, transport=0, nightPay=0; 
       let lastFilledShift = 'day'; let slipBasicSalary = 0; 
       let ot15Hrs = 0, ot20Hrs = 0; let ot15Pay = 0, ot20Pay = 0;
       let baseHourRate = rate / 1.5; let rate20 = baseHourRate * 2;
+      const ledger = window.buildLiveLedger();
 
       document.querySelectorAll('.day-card').forEach(c => {
           let dateKey = c.getAttribute('data-real-date'); let calData = globalCalendar[dateKey]; 
-          let isAdminDouble = calData && calData.type === 'double'; let isAdminHoliday = calData && calData.type === 'holiday';
+          let isAdminDouble = calData && calData.type === 'double'; let isAdminHoliday = calData && calData.type === 'holiday'; let isAdminSub = calData && calData.type === 'substitute';
           let shift = c.querySelector('.shift-select').value; let status = c.querySelector('.status-select').value; 
           let leaveSelect = c.querySelector('.leave-select'); let otSelect = c.querySelector('.ot-select'); let otInput = c.querySelector('.ot-hours'); 
           let otStatus = otSelect.value; let otVal = parseFloat(otInput.value) || 0; 
@@ -1893,10 +2214,14 @@
           c.className = 'day-card'; let dPay=0, fPay=0;
 
           if(status === 'x') { leaveSelect.style.display = 'block'; } else { leaveSelect.style.display = 'none'; }
+          { let okSel = c.querySelector('.leave-ok-select');
+            if (status === 'x' && NOTICE_TYPES.includes(leaveSelect.value)) { okSel.style.display = 'block'; okSel.options[0].text = LT().okYes[leaveSelect.value]; okSel.options[1].text = LT().okNo[leaveSelect.value]; }
+            else { okSel.style.display = 'none'; } }
           if (status === '✓') { otSelect.style.display = 'block'; if(otStatus === 'yes') otInput.style.display = 'block'; else otInput.style.display = 'none'; } else { otSelect.style.display = 'none'; otInput.style.display = 'none'; otStatus = 'no'; otVal = 0; }
 
           if (status === '-') {
               if (isAdminHoliday) { pubHolCount++; pubHolPay += wage; dPay = wage; total += dPay; doubleLbl.innerText = currentLang==='my'?'ရုံးပိတ်ရက်':(currentLang==='th'?'วันหยุด':'Paid Hol'); info.innerHTML = `${dPay}฿`; c.classList.add('bg-yellow'); } 
+              else if (isAdminSub) { subCount++; subPay += wage; dPay = wage; total += dPay; doubleLbl.innerText = LT().subDay; info.innerHTML = `${dPay}฿`; c.classList.add('bg-orange'); }
               else { holiday++; info.innerHTML = "-"; c.classList.add(isSun ? 'bg-red' : 'bg-yellow'); doubleLbl.innerText = ''; }
           } else if (status === '✓') {
               work++; lastFilledShift = shift; 
@@ -1933,12 +2258,15 @@
               
               dPay += fPay; total += dPay; info.innerHTML = (otVal>0) ? `${otVal}hr | ${dPay}฿` : `${dPay}฿`;
           } else if (status === 'x') {
-              if(leaveSelect.value === 'medical') { medLeaveCount++; medLeavePay += wage; dPay = wage; total += dPay; doubleLbl.innerText = currentLang==='my'?'ဆေးခွင့်':(currentLang==='th'?'ลาป่วย':'Med Leave'); info.innerHTML = `${dPay}฿`; } 
-              else { absentUnpaid++; info.innerHTML = "-"; doubleLbl.innerText = ''; }
+              let L = ledger[dateKey] || { type: leaveSelect.value, paid: false, keepsBonus: false };
+              if (!L.keepsBonus) bonusAbsent++;
+              let lblShort = LT().short[L.type] || '';
+              if (L.paid) { medLeaveCount++; medLeavePay += wage; dPay = wage; total += dPay; doubleLbl.innerText = lblShort; info.innerHTML = `${dPay}฿`; }
+              else { if (L.type !== 'maternity') absentUnpaid++; info.innerHTML = "-"; doubleLbl.innerText = (L.type === 'unpaid') ? '' : (lblShort + ' ⚠️'); }
               c.classList.add('bg-gray');
           } else { 
               dPay = 0; otVal = 0; info.innerHTML = "-"; 
-              if (isAdminDouble) { c.classList.add('bg-blue'); doubleLbl.innerText = '★ 2X'; if (isSat) c.classList.add('double-saturday'); } else { doubleLbl.innerText = ''; }
+              if (isAdminDouble) { c.classList.add('bg-blue'); doubleLbl.innerText = '★ 2X'; if (isSat) c.classList.add('double-saturday'); } else if (isAdminSub) { c.classList.add('bg-orange'); doubleLbl.innerText = LT().subDay; } else { doubleLbl.innerText = ''; }
           }
           c.setAttribute('data-total', dPay); c.setAttribute('data-ot', otVal);
       });
@@ -1951,7 +2279,7 @@
       let otFoodAllowance = otDays * 30;
       let nonOtDays = work - otDays;
       
-      let totalAbsent = absentUnpaid + medLeaveCount; 
+      let totalAbsent = bonusAbsent; 
       let finalBonus = bonusSetting;
       if (totalAbsent === 1) { finalBonus = 200; }
       else if (totalAbsent >= 2) { finalBonus = 0; }
@@ -1965,7 +2293,7 @@
       
       let ssoBaseAmount = 0;
       if (window.ssoConfig.basic) ssoBaseAmount += combinedBasicSalary;
-      if (window.ssoConfig.pubHol) ssoBaseAmount += pubHolPay;
+      if (window.ssoConfig.pubHol) ssoBaseAmount += pubHolPay + subPay;
       if (window.ssoConfig.night) ssoBaseAmount += nightPay;
       if (window.ssoConfig.food) ssoBaseAmount += lunchAllowance;
 
@@ -1974,7 +2302,7 @@
       ssoDeduction = Math.min(ssoDeduction, 750); 
       let netSalary = total - ssoDeduction;
 
-      window.currentSlipData = { combinedBasicSalary: combinedBasicSalary, lunchFood: lunchAllowance, transport: transport, bonus: finalBonus, perfFee: perfFeeTotal, perfRate: perfFeeRate, posFee: posFeeTotal, doubleDayExtraPay: doubleExtraPay, otFood: otFoodAllowance, ot15Hrs: ot15Hrs, ot15Pay: ot15Pay, ot20Hrs: ot20Hrs, ot20Pay: ot20Pay, nightAll: nightPay, pubHolPay: pubHolPay, medLeavePay: medLeavePay, gross: total, sso: ssoDeduction, net: netSalary, workDays: work, period: document.getElementById('selectedMonth').value };
+      window.currentSlipData = { combinedBasicSalary: combinedBasicSalary, lunchFood: lunchAllowance, transport: transport, bonus: finalBonus, perfFee: perfFeeTotal, perfRate: perfFeeRate, posFee: posFeeTotal, doubleDayExtraPay: doubleExtraPay, otFood: otFoodAllowance, ot15Hrs: ot15Hrs, ot15Pay: ot15Pay, ot20Hrs: ot20Hrs, ot20Pay: ot20Pay, nightAll: nightPay, pubHolPay: pubHolPay, subPay: subPay, medLeavePay: medLeavePay, gross: total, sso: ssoDeduction, net: netSalary, workDays: work, period: document.getElementById('selectedMonth').value };
 
       let uDay = currentLang === 'my' ? 'ရက်' : (currentLang === 'th' ? 'วัน' : (currentLang === 'kh' ? 'ថ្ងៃ' : 'Days')); let uHr = currentLang === 'my' ? 'နာရီ' : (currentLang === 'th' ? 'ชม.' : (currentLang === 'kh' ? 'ម៉ោង' : 'Hrs'));
       document.getElementById('workCount').innerText = `${work} ${uDay} / ${work*8} ${uHr}`; 
@@ -1988,6 +2316,7 @@
 
       
       document.getElementById('transportDisplay').innerText = `${transport.toLocaleString()} ฿`; 
+      { let rs = document.getElementById('rowSubDay'); if (rs) { rs.style.display = subCount > 0 ? 'flex' : 'none'; document.getElementById('subDayDisplay').innerText = `${subCount} ${uDay} / ${subPay.toLocaleString()} ฿`; } }
       document.getElementById('absentCount').innerText = `${absentUnpaid} ${uDay}`; document.getElementById('holidayCount').innerText = `${holiday} ${uDay}`; document.getElementById('medLeaveDisplay').innerText = `${medLeaveCount} ${uDay} / ${medLeavePay.toLocaleString()} ฿`; document.getElementById('pubHolidayDisplay').innerText = `${pubHolCount} ${uDay} / ${pubHolPay.toLocaleString()} ฿`; document.getElementById('nightShiftDisplay').innerText = `${night} ${uDay}`; document.getElementById('nightAllowanceDisplay').innerText = `${nightPay.toLocaleString()} ฿`; document.getElementById('grossTotalDisplay').innerText = `${total.toLocaleString()} ฿`; document.getElementById('ssoDisplay').innerText = `- ${ssoDeduction.toLocaleString()} ฿`; document.getElementById('grandTotal').innerText = `${netSalary.toLocaleString()} ฿`;
       
       saveToFirebase();
@@ -2078,6 +2407,7 @@
                         <tr><th style="padding: 6px; background: #f8f9fa; border-bottom: 1px solid #ccc; text-align:left;">${l.slipIncome}</th><th style="padding: 6px; background: #f8f9fa; border-bottom: 1px solid #ccc; text-align:right;">${l.slipAmount}</th></tr>
                         <tr><td style="padding: 4px 6px;">${l.slipBasic}</td><td style="padding: 4px 6px; text-align:right;">${d.combinedBasicSalary.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>
                         <tr><td style="padding: 4px 6px;">${l.slipPubHol}</td><td style="padding: 4px 6px; text-align:right;">${d.pubHolPay.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>
+                        ${d.subPay > 0 ? `<tr><td style="padding: 4px 6px;">${l.slipSub}</td><td style="padding: 4px 6px; text-align:right;">${d.subPay.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>` : ''}
                         <tr><td style="padding: 4px 6px;">${l.slipFood}</td><td style="padding: 4px 6px; text-align:right;">${d.lunchFood.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>
                         ${transRowHtml}
                         <tr><td style="padding: 4px 6px;">${l.slipAtt}</td><td style="padding: 4px 6px; text-align:right;">${d.bonus.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>
@@ -2153,20 +2483,21 @@
                       : (uData.settings.attBonusSetting ? parseInt(uData.settings.attBonusSetting) : 0);
 
                   let baseHourRate = otRate / 1.5; let rate20 = baseHourRate * 2;
-                  let uWork = 0, normalWorkDays = 0, uAbsent = 0, uMedCount=0, uDouble = 0, uTotalPay = 0, slipBasicSalary=0, pubHolPay=0, medLeavePay=0;
+                  let uWork = 0, normalWorkDays = 0, uAbsent = 0, uMedCount=0, uBonusAbs=0, uSubPay=0, uDouble = 0, uTotalPay = 0, slipBasicSalary=0, pubHolPay=0, medLeavePay=0;
                   let uOt15Hrs = 0, uOt20Hrs = 0;
                   let uNightPay = 0;
+                  const uLedger = window.computeLeaveLedger(uData.attendance || {}, (uData.settings && uData.settings.hireDate) || '');
 
                   if (uData.attendance) {
                       let cur = new Date(startD);
                       while(cur <= endD) {
                           let dateKey = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
                           let record = uData.attendance[dateKey]; let calData = globalCalendar[dateKey];
-                          let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday';
+                          let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday'; let isAdminSub = calData?.type === 'substitute';
                           let isSun = cur.getDay() === 0; let isSat = cur.getDay() === 6;
                           let isSpecialDay = isSun || isAdminDouble || isAdminHoliday;
 
-                          let status = record ? record.status : ''; if(status === '' && isAdminHoliday) status = '-';
+                          let status = record ? record.status : ''; if(status === '' && (isAdminHoliday || isAdminSub)) status = '-';
                           let shift = record ? (record.shift || 'day') : 'day';
                           let leaveType = record ? (record.leaveType || 'unpaid') : 'unpaid';
                           let otStatus = record ? (record.ot || 'no') : 'no';
@@ -2175,7 +2506,7 @@
                           let dPay = 0, fPay = 0;
 
                           if (status === '-') {
-                              if (isAdminHoliday) { uTotalPay += wage; pubHolPay += wage; }
+                              if (isAdminHoliday) { uTotalPay += wage; pubHolPay += wage; } else if (isAdminSub) { uTotalPay += wage; uSubPay += wage; }
                           } else if (status === '✓') {
                               uWork++;
                               if (isSpecialDay) { uDouble++; dPay += (8 * rate20); uOt20Hrs += 8; }
@@ -2195,7 +2526,9 @@
                               } else { fPay = 30; }
                               dPay += fPay; uTotalPay += dPay;
                           } else if (status === 'x') {
-                              if(leaveType === 'medical') { uMedCount++; uTotalPay += wage; medLeavePay += wage; }
+                              { let _L = uLedger[dateKey]; if (!(_L && _L.keepsBonus)) uBonusAbs++; }
+                              if (uLedger[dateKey] && uLedger[dateKey].paid) { uMedCount++; uTotalPay += wage; medLeavePay += wage; }
+                              else if (leaveType === 'maternity') { /* မီးဖွားခွင့် (လစာမပါ/ပကန်စံခွန်မှ) */ }
                               else { uAbsent++; }
                           }
                           cur.setDate(cur.getDate()+1);
@@ -2205,7 +2538,7 @@
                   let uOtHrs = uOt15Hrs + uOt20Hrs;
                   totalEmployees++;
 
-                  let totalAbs = uAbsent + uMedCount; 
+                  let totalAbs = uBonusAbs; 
                   let uFinalBonus = uSavedBonus;
                   if (totalAbs === 1) uFinalBonus = 200;
                   else if (totalAbs >= 2) uFinalBonus = 0;
@@ -2222,7 +2555,7 @@
 
                   let ssoBaseAmount = 0;
                   if (uSsoCfg.basic) ssoBaseAmount += combinedBasicSalary;
-                  if (uSsoCfg.pubHol) ssoBaseAmount += pubHolPay;
+                  if (uSsoCfg.pubHol) ssoBaseAmount += pubHolPay + uSubPay;
                   if (uSsoCfg.night) ssoBaseAmount += uNightPay;
                   if (uSsoCfg.food) ssoBaseAmount += regularFoodAllowance;
 
@@ -2239,7 +2572,7 @@
 
                   let cardHtml = `<div class="admin-user-card" data-name="${name.toLowerCase()}" data-empid="${empId.toLowerCase()}">
                       <div class="admin-user-name"><span>👤 ${name} <span style="font-size:12px; color:#666;">(ID: ${empId})</span></span> ${inactiveBadge}</div>
-                      <div class="admin-user-details" style="margin-top: 5px; line-height: 1.5;">Work: <b>${uWork}</b> | Absent: <b>${uAbsent}</b> | Med: <b>${uMedCount}</b><br>Total OT: <b>${uOtHrs}</b> Hrs | Double: <b>${uDouble}</b></div>
+                      <div class="admin-user-details" style="margin-top: 5px; line-height: 1.5;">Work: <b>${uWork}</b> | Absent: <b>${uAbsent}</b> | Leave: <b>${uMedCount}</b><br>Total OT: <b>${uOtHrs}</b> Hrs | Double: <b>${uDouble}</b></div>
                       <div class="admin-user-salary" style="color:#198754; margin-top:8px; padding-top:8px; border-top:1px dashed #ccc; font-weight:bold;">💰 Net Salary: ${netSalary.toLocaleString()} ฿</div>
                       <div class="admin-btn-group"><button class="admin-action-btn btn-view interactive-btn" onclick="viewUserDetail('${uid}')">👁️ Detail</button><button class="admin-action-btn btn-edit interactive-btn" onclick="editAdminUser('${uid}')">✏️ Edit</button><button class="admin-action-btn btn-delete interactive-btn" onclick="deleteAdminUser('${uid}', '${name}')">🗑️ Del</button></div>
                   </div>`;
@@ -2277,6 +2610,7 @@
   window.closeExcelPreview = () => { document.getElementById('excelPreviewModal').style.display = 'none'; };
 
   window.showExcelPreview = () => {
+      window._exLedger = window.buildLiveLedger();
       let sDate = document.getElementById('exportStartDate').value;
       let eDate = document.getElementById('exportEndDate').value;
       if (!sDate || !eDate) return;
@@ -2284,7 +2618,7 @@
       let wage = parseFloat(document.getElementById('dailyWage').value) || 0;
       
       let rows = []; 
-      let expWork=0, expDouble=0, expAbsent=0, expMedCount=0, expMedPay=0, expOtHrs=0, expTotal=0, expPubHolCount=0, expPubHolPay=0;
+      let expWork=0, expDouble=0, expAbsent=0, expMedCount=0, expMedPay=0, expOtHrs=0, expTotal=0, expPubHolCount=0, expPubHolPay=0, expSubCount=0, expSubPay=0, expBonusAbs=0;
 
       document.querySelectorAll('.day-card').forEach(card => {
           let rDate = card.getAttribute('data-real-date');
@@ -2303,9 +2637,9 @@
 
               if (statusVal === '-') {
                   displayShift = 'All'; displayStatus = 'Holiday';
-                  if (isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; }
+                  if (isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; } else if (calData?.type === 'substitute') { displayStatus = 'Substitute Day'; expSubCount++; expSubPay += wage; }
               } else if (statusVal === '✓') displayStatus = 'Present';
-              else if (statusVal === 'x') displayStatus = leaveVal === 'medical' ? 'Medical Leave' : 'Absent';
+              else if (statusVal === 'x') { let _L = (window._exLedger || {})[rDate]; displayStatus = (leaveVal === 'unpaid') ? 'Absent' : ((_L && _L.paid) ? ({vacation:'Vacation Leave', personal:'Personal Leave', medical:'Sick Leave', maternity:'Maternity Leave'}[leaveVal] || 'Leave') : ({vacation:'Vacation (Unpaid)', personal:'Personal (Unpaid)', medical:'Sick (Unpaid)', maternity:'Maternity (Unpaid)'}[leaveVal] || 'Absent')); }
               else displayStatus = '-';
 
               let isWorking = (statusVal === '✓');
@@ -2315,7 +2649,7 @@
 
               let rDateObj = new Date(rDate); let isSun = rDateObj.getDay() === 0;
               if (statusVal === '✓') { expWork++; expOtHrs += parseFloat(ot||0); if(isAdminHoliday||isAdminDouble||isSun) expDouble++; }
-              else if (statusVal === 'x') { if(leaveVal === 'medical') { expMedCount++; expMedPay += wage; } else expAbsent++; }
+              else if (statusVal === 'x') { let _L2 = (window._exLedger || {})[rDate]; if (!(_L2 && _L2.keepsBonus)) expBonusAbs++; if (_L2 && _L2.paid) { expMedCount++; expMedPay += wage; } else if (leaveVal !== 'maternity') { expAbsent++; } }
               expTotal += total;
           }
       });
@@ -2326,7 +2660,7 @@
                          ? parseInt(appData.settings.bonusHistory[currentMonthStr]) 
                          : (appData.settings && appData.settings.attBonusSetting ? parseInt(appData.settings.attBonusSetting) : 500);
 
-      let totalAbs = expAbsent + expMedCount;
+      let totalAbs = expBonusAbs;
       let expBonus = bonusSetting; 
       if (totalAbs === 1) expBonus = 200;
       else if (totalAbs >= 2) expBonus = 0;
@@ -2334,7 +2668,7 @@
       let expPerfRate = window.getExtraFee('perf'); let expPerf = expPerfRate * expWork; let expPos = window.getExtraFee('pos');
       expTotal += expPerf + expPos;
 
-      window._excelPreviewData = { expPerf, expPerfRate, expPos, sDate, eDate, rows, expWork, expDouble, expAbsent, expMedCount, expMedPay, expOtHrs, expTotal, expPubHolCount, expPubHolPay, expBonus, bonusSetting };
+      window._excelPreviewData = { expPerf, expPerfRate, expPos, sDate, eDate, rows, expWork, expDouble, expAbsent, expMedCount, expMedPay, expOtHrs, expTotal, expPubHolCount, expPubHolPay, expBonus, bonusSetting, expSubCount, expSubPay };
 
       let thead = document.getElementById('excelPreviewHead');
       let tbody = document.getElementById('excelPreviewBody');
@@ -2354,7 +2688,7 @@
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px;">' +
               sc('ပျက်ရက်', expAbsent + ' ရက်', '#dc3545') +
-              sc('ဆေးခွင့်', expMedCount + ' ရက်', '#fd7e14') +
+              sc('ခွင့် (လစာရ)', expMedCount + ' ရက်', '#fd7e14') +
               sc('ပိတ်ရက်ရငွေ', expPubHolPay.toLocaleString() + '฿', '#0891b2') +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">' +
@@ -2371,7 +2705,7 @@
       let headers = ['Date','Shift','Status','OT Hrs','Total (฿)'];
       thead.innerHTML = '<tr>' + headers.map(h => '<th style="' + thStyle + '">' + h + '</th>').join('') + '</tr>';
 
-      let statusColor = { 'Present':'#198754','Absent':'#dc3545','Medical Leave':'#fd7e14','Holiday':'#0d6efd','-':'#999' };
+      let statusColor = { 'Present':'#198754','Absent':'#dc3545','Vacation Leave':'#0d9488','Personal Leave':'#6f42c1','Sick Leave':'#fd7e14','Maternity Leave':'#d63384','Vacation (Unpaid)':'#dc3545','Personal (Unpaid)':'#dc3545','Sick (Unpaid)':'#dc3545','Maternity (Unpaid)':'#dc3545','Substitute Day':'#fd7e14','Holiday':'#0d6efd','-':'#999' };
       tbody.innerHTML = rows.map(r => {
           let sc = statusColor[r[2]] || '#333';
           return '<tr>' +
@@ -2397,7 +2731,8 @@
       if (p.expPerf > 0) excelData.push(['','','','Performance Fee', p.expPerfRate + ' x ' + p.expWork + ' Days / ' + p.expPerf + ' Baht']);
       if (p.expPos > 0) excelData.push(['','','','Position Allowance', p.expPos + ' Baht']);
       excelData.push(['','','','Public Holiday Pay', p.expPubHolCount + ' Days / ' + p.expPubHolPay + ' Baht']);
-      excelData.push(['','','','Medical Leave Pay', p.expMedCount + ' Days / ' + p.expMedPay + ' Baht']);
+      if (p.expSubCount > 0) excelData.push(['','','','Substitute Day Pay', p.expSubCount + ' Days / ' + p.expSubPay + ' Baht']);
+      excelData.push(['','','','Paid Leave Pay', p.expMedCount + ' Days / ' + p.expMedPay + ' Baht']);
       excelData.push(['','','','Total Work Hours', (p.expWork * 8) + ' hrs']);
       excelData.push(['','','','Total Normal OT Hours', p.expOtHrs + ' hrs']);
       if (p.expDouble > 0) excelData.push(['','','','2X Days Work Hours', (p.expDouble * 8) + ' hrs']);
@@ -2418,7 +2753,7 @@
       if(!sDate || !eDate) return; 
       let excelData = [ ["Date", "Shift", "Status", "OT Hours", "Daily Total (Baht)"] ]; 
       let wage = parseFloat(document.getElementById('dailyWage').value) || 0;
-      let expWork=0, expDouble=0, expAbsent=0, expMedCount=0, expMedPay=0, expOtHrs=0, expTotal=0, expPubHolCount=0, expPubHolPay=0; 
+      let expWork=0, expDouble=0, expAbsent=0, expMedCount=0, expMedPay=0, expOtHrs=0, expTotal=0, expPubHolCount=0, expPubHolPay=0, expSubCount=0, expSubPay=0, expBonusAbs=0; 
       
       let currentMonthStr = document.getElementById('selectedMonth').value;
       let bonusSetting = (appData.settings && appData.settings.bonusHistory && appData.settings.bonusHistory[currentMonthStr]) 
@@ -2429,12 +2764,12 @@
           let rDate = card.getAttribute('data-real-date'); 
           if(rDate >= sDate && rDate <= eDate) { 
               let date = card.getAttribute('data-date'); let shiftVal = card.querySelector('.shift-select').value; let statusVal = card.querySelector('.status-select').value; let leaveVal = card.querySelector('.leave-select').value; let ot = card.getAttribute('data-ot') || "0"; let total = parseFloat(card.getAttribute('data-total') || "0"); 
-              let calData = globalCalendar[rDate]; let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday';
+              let calData = globalCalendar[rDate]; let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday'; let isAdminSub = calData?.type === 'substitute';
               let displayShift = shiftVal === 'day' ? 'Day' : 'Night'; let displayStatus = statusVal; 
               
               if(statusVal === '-') { displayShift = 'All'; displayStatus = 'Holiday'; if(isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; } } 
               else if (statusVal === '✓') displayStatus = 'Present'; 
-              else if (statusVal === 'x') displayStatus = leaveVal === 'medical' ? 'Medical Leave' : 'Absent'; 
+              else if (statusVal === 'x') { let _L = (window._exLedger || {})[rDate]; displayStatus = (leaveVal === 'unpaid') ? 'Absent' : ((_L && _L.paid) ? ({vacation:'Vacation Leave', personal:'Personal Leave', medical:'Sick Leave', maternity:'Maternity Leave'}[leaveVal] || 'Leave') : ({vacation:'Vacation (Unpaid)', personal:'Personal (Unpaid)', medical:'Sick (Unpaid)', maternity:'Maternity (Unpaid)'}[leaveVal] || 'Absent')); } 
               else displayStatus = '-'; 
               
               let isWorking = (statusVal === '✓'); let displayOt = (ot === "0" || ot === 0 || ot === "" || !isWorking) ? "-" : ot; let displayTotal = (total === 0 || total === "0") ? "-" : total;
@@ -2442,12 +2777,12 @@
               
               let rDateObj = new Date(rDate); let isSun = rDateObj.getDay() === 0;
               if(statusVal === '✓') { expWork++; expOtHrs += parseFloat(ot); if(isAdminHoliday || isAdminDouble || isSun) expDouble++; } 
-              else if(statusVal === 'x') { if(leaveVal === 'medical') { expMedCount++; expMedPay += wage; } else { expAbsent++; } } 
+              else if(statusVal === 'x') { if(leaveVal === 'medical') { expMedCount++; expMedPay += wage; expBonusAbs++; } else { expAbsent++; expBonusAbs++; } } 
               expTotal += total; 
           } 
       }); 
       
-      let totalAbs = expAbsent + expMedCount; let expBonus = bonusSetting; if(totalAbs === 1) expBonus = 200; else if(totalAbs >= 2) expBonus = 0; expTotal += expBonus; 
+      let totalAbs = expBonusAbs; let expBonus = bonusSetting; if(totalAbs === 1) expBonus = 200; else if(totalAbs >= 2) expBonus = 0; expTotal += expBonus; 
       let expPerfRate = window.getExtraFee('perf'); let expPerf = expPerfRate * expWork; let expPos = window.getExtraFee('pos'); expTotal += expPerf + expPos;
       
       excelData.push([]); 
@@ -2473,7 +2808,7 @@
       if (!selectedMonthVal) return;
       if (!window.allUsersData) return alert("No data loaded");
 
-      let excelData = [ ["Emp ID", "Name", "Department", "Work Days", "Total OT Hrs", "Absent", "Medical Leave", "Double Days", "Gross Salary", "SSO Deduction", "Net Salary"] ];
+      let excelData = [ ["Emp ID", "Name", "Department", "Work Days", "Total OT Hrs", "Absent", "Paid Leave", "Double Days", "Gross Salary", "SSO Deduction", "Net Salary"] ];
       
       for (let uid in window.allUsersData) {
           let u = window.allUsersData[uid];
@@ -2501,7 +2836,7 @@
       
       let html = `<div style="display:flex; gap:10px; margin-bottom: 15px;"><button class="admin-action-btn btn-exp-excel interactive-btn" onclick="exportAdminIndividual('excel')">📊 Excel</button></div><table class="admin-detail-table"><thead><tr><th>Date</th><th>Shift</th><th>Status</th><th>OT</th></tr></thead><tbody>`; 
       
-      let hasRecords = false; 
+      let hasRecords = false; const uLedgerD = window.computeLeaveLedger(uData.attendance || {}, (uData.settings && uData.settings.hireDate) || ''); 
       if(uData.attendance) { 
           let cur = new Date(startD);
           while(cur <= endD) {
@@ -2515,8 +2850,8 @@
                   let displayDate = `${cur.getDate()}/${cur.getMonth()+1}/${cur.getFullYear()}`; 
                   let shiftStr = rec.shift === 'day' ? '☀️ နေ့' : '🌙 ည'; let statusStr = rec.status; 
                   if(rec.status === '✓') statusStr = '<span style="color:#198754; font-weight:bold;">✓ ဆင်း</span>'; 
-                  else if(rec.status === 'x') statusStr = rec.leaveType === 'medical' ? '<span style="color:#fd7e14; font-weight:bold;">+ ဆေးခွင့်</span>' : '<span style="color:#dc3545; font-weight:bold;">x ပျက်</span>'; 
-                  else if(rec.status === '-') { statusStr = 'ပိတ်ရက်'; shiftStr = '-'; } 
+                  else if(rec.status === 'x') { let _tp = rec.leaveType || 'unpaid'; let _L = uLedgerD[d]; statusStr = (_tp === 'unpaid') ? '<span style="color:#dc3545; font-weight:bold;">x ပျက်</span>' : `<span style="color:${(_L && _L.paid) ? '#fd7e14' : '#dc3545'}; font-weight:bold;">+ ${leaveTx.my.short[_tp]}${(_L && _L.paid) ? '' : ' ⚠️'}</span>`; } 
+                  else if(rec.status === '-') { statusStr = (calData && calData.type === 'substitute') ? 'အစားထိုးရက်' : 'ပိတ်ရက်'; shiftStr = '-'; } 
                   
                   let ot = rec.ot === 'yes' ? (rec.otHours || "0") : "0"; let isWorking = (rec.status === '✓'); let displayOt = (ot === "0" || ot === 0 || !isWorking) ? "-" : (ot + " နာရီ");
                   html += `<tr><td>${displayDate}</td><td>${shiftStr}</td><td>${statusStr}</td><td>${displayOt}</td></tr>`; 
@@ -2558,7 +2893,7 @@
           let rec = uData.attendance[d]; 
           if(rec && rec.status) { 
               let shift = rec.shift === 'day' ? 'Day' : 'Night'; 
-              let stat = rec.status === '✓' ? 'Present' : (rec.status === 'x' ? (rec.leaveType === 'medical' ? 'Med Leave' : 'Absent') : 'Holiday'); 
+              let stat = rec.status === '✓' ? 'Present' : (rec.status === 'x' ? ((rec.leaveType && rec.leaveType !== 'unpaid') ? ({vacation:'Vacation Leave', personal:'Personal Leave', medical:'Sick Leave', maternity:'Maternity Leave'}[rec.leaveType] || 'Leave') : 'Absent') : 'Holiday'); 
               if(rec.status === '-') shift = 'All'; 
               let ot = rec.ot === 'yes' ? (rec.otHours || "0") : "0"; let isWorking = (rec.status === '✓'); let displayOt = (ot === "0" || ot === 0 || !isWorking) ? "-" : ot;
               exportArr.push([d, shift, stat, displayOt]); 
