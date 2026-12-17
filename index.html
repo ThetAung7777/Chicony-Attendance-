@@ -238,6 +238,11 @@
   .lv-table td:first-child, .lv-table th:first-child { text-align: left; }
   .lv-table tr.tap { cursor: pointer; }
   .lv-table tr.tap:active { background: #f1f3f5; }
+  .lv-table td:first-child { width: 46%; line-height: 1.5; }
+  .lv-mean { font-size: 12px; color: #555; font-weight: normal; }
+  .lv-used { color: #dc3545; font-weight: bold; }
+  .dark-mode .lv-mean { color: #bbb !important; }
+  .dark-mode .lv-used { color: #ff6b6b !important; }
   .lv-note { font-size: 11px; color: #b45309; display: block; font-weight: normal; }
   .lv-foot { font-size: 11px; color: #777; line-height: 1.6; margin-bottom: 12px; }
   .lv-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
@@ -280,6 +285,75 @@
       th, td { border: 1px solid #ccc; padding: 6px; }
       th { background-color: #f2f2f2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       @page { margin: 0.5cm; }
+  }
+
+  /* ═══════════ ★ Desktop / Desktop-site View (≥ 900px) ★ ═══════════ */
+  @media (min-width: 900px) {
+    body { font-size: 16px; padding-bottom: 72px; }
+    .navbar { height: 72px; padding: 0 32px; }
+    .menu-btn, .dark-mode-btn { font-size: 30px; }
+    .profile-btn { width: 48px; height: 48px; }
+    .profile-btn span { font-size: 24px; }
+    .logo-main { font-size: 30px; }
+    .logo-tag { font-size: 14px; }
+    .dropdown { top: 68px; min-width: 300px; }
+    .dropdown.left { left: 24px; } .dropdown.right { right: 24px; }
+    .dropdown a { padding: 14px 20px; font-size: 16px; }
+    .container { max-width: 1400px; padding: 0 28px 28px 28px; }
+    #unifiedStickyHeader { top: 72px; margin: 0 -28px; padding: 18px 28px 8px 28px; }
+    .calendar-container { min-width: 0; padding: 0 12px; }
+    .weekdays { font-size: 19px; gap: 12px; padding: 14px 12px; }
+    .weekdays > div:not(:last-child)::after { right: -6.5px; }
+    .calendar-grid { gap: 12px; margin-top: 12px; }
+    .day-card { padding: 12px; gap: 8px; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+    .day-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.22); }
+    .date-label { font-size: 17px; }
+    .double-label { font-size: 12px !important; height: 16px !important; }
+    .day-card select, .day-card input { font-size: 14px; padding: 9px 6px; }
+    .daily-info { font-size: 15px; padding: 8px; }
+    .ui-summary-box { max-width: 780px; margin: 28px auto 0 auto !important; padding: 28px !important; font-size: 17px; border-radius: 14px !important; }
+    .ui-summary-box div[style*="font-size:12px"] { font-size: 15px !important; }
+    .ui-summary-box div[style*="font-size:14px"] { font-size: 18px !important; }
+    .ui-summary-box div[style*="font-size:18px"] { font-size: 24px !important; }
+    .ui-summary-box .btn-generate { font-size: 16px !important; padding: 14px !important; }
+    .developer-footer { max-width: 780px; margin: 24px auto 0 auto; }
+    .ticker-wrap { padding: 12px 0; } .ticker-text { font-size: 17px; }
+    .login-box { max-width: 380px; padding: 40px; }
+
+    /* Modals */
+    .modal-content { max-width: 560px; }
+    .modal-header { padding: 18px 26px; }
+    .modal-body { padding: 26px; font-size: 15px; }
+    .setup-box label { font-size: 14px; }
+    .setup-box input, .setup-box select, .setup-box textarea { font-size: 15px; padding: 12px; }
+    #leaveSummaryModal .modal-content, #leaveInfoModal .modal-content { max-width: 800px !important; }
+    #calendarModal .modal-content { max-width: 1100px !important; }
+    #slipModal .modal-content, #excelPreviewModal .modal-content { max-width: 760px !important; }
+    #adminModal .modal-content { max-width: 960px !important; }
+    #settingsModal .modal-content, #exportModal .modal-content { max-width: 600px !important; }
+    .year-calendar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cal-day { font-size: 14px; }
+    .lv-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .lv-stat.wide { grid-column: span 4; }
+    .lv-stat b { font-size: 24px; } .lv-stat small { font-size: 13px; }
+    .lv-table { font-size: 15px; } .lv-table th { font-size: 13px; }
+    .lv-item { font-size: 15px; } .lv-item small { font-size: 12px; }
+    .lv-chip { font-size: 14px; padding: 7px 14px; }
+    .lv-info .lv-sec { font-size: 15px; padding: 16px 18px; }
+    .lv-info h4 { font-size: 17px; }
+    .lv-foot { font-size: 12.5px; }
+  }
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .calendar-grid, .weekdays { gap: 8px; }
+    .weekdays { font-size: 16px; } .weekdays > div:not(:last-child)::after { right: -4.5px; }
+    .day-card { padding: 8px; gap: 6px; }
+    .date-label { font-size: 15px; }
+    .day-card select, .day-card input { font-size: 13px; padding: 8px 2px; }
+    .daily-info { font-size: 14px; padding: 6px; }
+  }
+  @media (min-width: 1500px) {
+    .container { max-width: 1560px; }
+    .day-card select, .day-card input { font-size: 15px; }
   }
 </style>
 </head>
@@ -352,8 +426,8 @@
     
     <div id="rightMenu" class="dropdown right fade-in">
       <div style="padding: 10px 15px; background: #f1f1f1; border-bottom: 1px solid #ddd;" id="userEmailDisplay"></div>
-      <a href="#" onclick="triggerProfilePhotoInput()" class="interactive-btn" style="color: #28a745;">📸 <span>ပုံအသစ်တင်မည်</span></a>
-      <a href="#" onclick="removeProfilePhoto()" class="interactive-btn" id="removePhotoBtn" style="color: #dc3545; display:none;">🗑️ <span>ပုံဖျက်မည်</span></a>
+      <a href="#" onclick="triggerProfilePhotoInput()" class="interactive-btn" style="color: #28a745;">📸 <span data-i18n="menuPhotoNew">ပုံအသစ်တင်မည်</span></a>
+      <a href="#" onclick="removeProfilePhoto()" class="interactive-btn" id="removePhotoBtn" style="color: #dc3545; display:none;">🗑️ <span data-i18n="menuPhotoDel">ပုံဖျက်မည်</span></a>
       <div style="padding: 10px 15px; border-bottom: 1px solid #eee; border-top: 1px solid #eee; display: flex; align-items: center; justify-content: space-between;">
           <span style="font-size: 14px; color: #333;">🌍 <b data-i18n="langMenu">Language</b></span>
           <select id="langSelector" onchange="changeLanguage(this.value)" style="border:1px solid #ccc; border-radius:4px; padding:4px; font-size:13px; outline:none; cursor:pointer; background: white;" class="interactive-btn">
@@ -424,7 +498,7 @@
 <div class="modal-overlay" id="cropModal" style="z-index: 10002;">
   <div class="modal-content pop-in" style="max-width: 400px; padding: 0;">
     <div class="modal-header">
-        <h3 style="color: #0d6efd;" class="logo-main">✂️ ပုံဖြတ်ပြီး Upload</h3>
+        <h3 style="color: #0d6efd;" class="logo-main">✂️ <span data-i18n="cropTitle">ပုံဖြတ်ပြီး Upload</span></h3>
         <button class="close-modal interactive-btn" onclick="closeCropModal()">×</button>
     </div>
     <div class="modal-body" style="text-align: center; padding: 15px;">
@@ -436,8 +510,8 @@
           <button onclick="if(cropper)cropper.rotate(90)" style="background:#6c757d; color:white; border:none; padding:10px 16px; border-radius:8px; font-size:18px; cursor:pointer;">↻</button>
         </div>
         <div style="display:flex; gap:10px; margin-top: 10px;">
-          <button class="btn-generate interactive-btn" onclick="closeCropModal()" style="background:#6c757d; margin-top:0; flex:1;">❌ ပိတ်မည်</button>
-          <button class="btn-generate interactive-btn" onclick="saveCroppedPhoto()" style="background:#0d6efd; margin-top:0; flex: 2;">⬆️ Upload လုပ်မည်</button>
+          <button class="btn-generate interactive-btn" onclick="closeCropModal()" style="background:#6c757d; margin-top:0; flex:1;">❌ <span data-i18n="cropClose">ပိတ်မည်</span></button>
+          <button class="btn-generate interactive-btn" onclick="saveCroppedPhoto()" style="background:#0d6efd; margin-top:0; flex: 2;">⬆️ <span data-i18n="cropUpload">Upload လုပ်မည်</span></button>
         </div>
     </div>
   </div>
@@ -499,7 +573,7 @@
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="background:#ffc107; width:22px; height:22px; border-radius:50%; display:inline-block;"></span><span data-i18n="holidayLbl">ပိတ်ရက်</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="background:#0d6efd; width:22px; height:22px; border-radius:50%; display:inline-block; outline:2px solid #dc3545; outline-offset:1px;"></span><span data-i18n="doubleLbl">နှစ်ဆရက်</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-sub-legend"></span><span data-i18n="subLegend">အပြာ ▲ (အစားထိုးရက်)</span></span>
-            <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="color:#dc3545; font-size:16px;">●</span><span>တနင်္ဂနွေ</span></span>
+            <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="color:#dc3545; font-size:16px;">●</span><span data-i18n="sundayLbl">တနင်္ဂနွေ</span></span>
         </div>
         <div id="adminCalendarControls" style="display:none;">
             <div class="admin-manage-section"><h4 style="margin:0 0 10px 0; font-size:14px; color:#dc3545;">🔧 Calendar Controls</h4><div style="display:flex; gap:5px; margin-bottom:5px;"><select id="adminDateType" style="padding:6px; border-radius:4px; font-weight:bold;"><option value="holiday">🟨 Holiday</option><option value="double">🟦 Double Day</option><option value="substitute">🔷 Substitute Day (အစားထိုးရက်)</option></select><input type="date" id="adminNewDate" style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"></div><div style="display:flex; gap:5px;"><input type="text" id="adminNewDesc" placeholder="..." style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"><button class="interactive-btn" onclick="addAdminDate()" style="background:#17a2b8; color:white; border:none; padding:6px 15px; border-radius:4px; font-weight:bold;">Save</button></div></div>
@@ -511,7 +585,7 @@
 </div>
 
 <div class="modal-overlay" id="settingsModal">
-  <div class="modal-content pop-in" style="padding: 0;"><div class="modal-header"><h3 style="color: #333;" class="logo-main" data-i18n="settings">⚙️ Settings</h3><button class="close-modal interactive-btn" onclick="closeSettings()">×</button></div><div class="modal-body"><div class="setup-box"><div class="full-width"><label data-i18n="nameLbl">အမည် (Name)</label><input type="text" id="empName" placeholder="Name" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="idLbl">ဝန်ထမ်းနံပါတ် (ID)</label><input type="text" id="empId" placeholder="ID" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="deptLbl">ဌာန (Department)</label><input type="text" id="empDept" placeholder="Department" value="MKB MFG FA(LH)" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="monthLbl">လရွေးချယ်ရန်</label><input type="month" id="selectedMonth"></div><div class="full-width"><label data-i18n="hireLbl">အလုပ်စဝင်သည့်ရက် (ခွင့်တွက်ရန်)</label><input type="date" id="empHireDate" oninput="saveToFirebase()"></div><div><label data-i18n="dailyWageLbl">တစ်ရက် လုပ်အားခ</label><input type="number" id="dailyWage" value="400" oninput="saveToFirebase(); calculateAll()"></div><div><label data-i18n="otRateLbl">OT ကြေး</label><input type="number" id="otRate" value="75" oninput="saveToFirebase(); calculateAll()"></div><div class="full-width"><label data-i18n="bonusLbl">ရက်မှန်ကြေး (Bonus)</label><select id="attBonusSetting" onchange="saveToFirebase(); calculateAll()" style="font-weight:bold; color:#20c997;"></select></div><div class="full-width"><label data-i18n="perfLbl">စွမ်းဆောင်ရည်ကြေး (တစ်ရက်ချင်း)</label><select id="perfFeeSelect" onchange="onExtraFeeChange('perf')" style="font-weight:bold; color:#6f42c1;"><option value="0">မထည့်ပါ</option><option value="10">10</option><option value="12">12</option><option value="15">15</option><option value="custom">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="perfFeeCustom" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('perf')"></div><div class="full-width"><label data-i18n="posLbl">ရာထူးကြေး (တစ်လစာ)</label><select id="posFeeSelect" onchange="onExtraFeeChange('pos')" style="font-weight:bold; color:#fd7e14;"><option value="0">မထည့်ပါ</option><option value="600">600</option><option value="1200">1200</option><option value="custom">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="posFeeCustom" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('pos')"></div></div><div style="display:flex; gap:10px; margin-top: 20px;"><button class="btn-generate interactive-btn" onclick="updateSettings()" style="background:#28a745; margin-top:0; padding:10px; flex: 2;" data-i18n="saveBtn">💾 သိမ်းမည်</button><button id="settingsCancelBtn" class="btn-generate interactive-btn" onclick="closeSettings()" style="background:#6c757d; margin-top:0; padding:10px; flex: 1;">❌ <span data-i18n="cancelBtn">ပိတ်မည်</span></button><button id="settingsLogoutBtn" class="btn-generate interactive-btn" onclick="logout()" style="background:#dc3545; margin-top:0; padding:10px; flex: 1; display:none;">🚪 <span data-i18n="logout">Logout</span></button></div></div></div>
+  <div class="modal-content pop-in" style="padding: 0;"><div class="modal-header"><h3 style="color: #333;" class="logo-main" data-i18n="settings">⚙️ Settings</h3><button class="close-modal interactive-btn" onclick="closeSettings()">×</button></div><div class="modal-body"><div class="setup-box"><div class="full-width"><label data-i18n="nameLbl">အမည် (Name)</label><input type="text" id="empName" placeholder="Name" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="idLbl">ဝန်ထမ်းနံပါတ် (ID)</label><input type="text" id="empId" placeholder="ID" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="deptLbl">ဌာန (Department)</label><input type="text" id="empDept" placeholder="Department" value="MKB MFG FA(LH)" oninput="saveToFirebase()"></div><div class="full-width"><label data-i18n="monthLbl">လရွေးချယ်ရန်</label><input type="month" id="selectedMonth"></div><div class="full-width"><label data-i18n="hireLbl">အလုပ်စဝင်သည့်ရက် (ခွင့်တွက်ရန်)</label><input type="date" id="empHireDate" oninput="saveToFirebase()"></div><div><label data-i18n="dailyWageLbl">တစ်ရက် လုပ်အားခ</label><input type="number" id="dailyWage" value="400" oninput="saveToFirebase(); calculateAll()"></div><div><label data-i18n="otRateLbl">OT ကြေး</label><input type="number" id="otRate" value="75" oninput="saveToFirebase(); calculateAll()"></div><div class="full-width"><label data-i18n="bonusLbl">ရက်မှန်ကြေး (Bonus)</label><select id="attBonusSetting" onchange="saveToFirebase(); calculateAll()" style="font-weight:bold; color:#20c997;"></select></div><div class="full-width"><label data-i18n="perfLbl">စွမ်းဆောင်ရည်ကြေး (တစ်ရက်ချင်း)</label><select id="perfFeeSelect" onchange="onExtraFeeChange('perf')" style="font-weight:bold; color:#6f42c1;"><option value="0" data-i18n="noneOpt">မထည့်ပါ</option><option value="10">10</option><option value="12">12</option><option value="15">15</option><option value="custom" data-i18n="customOpt">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="perfFeeCustom" data-i18n-ph="amountPh" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('perf')"></div><div class="full-width"><label data-i18n="posLbl">ရာထူးကြေး (တစ်လစာ)</label><select id="posFeeSelect" onchange="onExtraFeeChange('pos')" style="font-weight:bold; color:#fd7e14;"><option value="0" data-i18n="noneOpt">မထည့်ပါ</option><option value="600">600</option><option value="1200">1200</option><option value="custom" data-i18n="customOpt">✏️ ကိုယ်တိုင်ရေးမည်</option></select><input type="number" id="posFeeCustom" data-i18n-ph="amountPh" placeholder="ပမာဏ ရိုက်ထည့်ပါ" min="0" style="display:none; margin-top:6px;" oninput="onExtraFeeChange('pos')"></div></div><div style="display:flex; gap:10px; margin-top: 20px;"><button class="btn-generate interactive-btn" onclick="updateSettings()" style="background:#28a745; margin-top:0; padding:10px; flex: 2;" data-i18n="saveBtn">💾 သိမ်းမည်</button><button id="settingsCancelBtn" class="btn-generate interactive-btn" onclick="closeSettings()" style="background:#6c757d; margin-top:0; padding:10px; flex: 1;">❌ <span data-i18n="cancelBtn">ပိတ်မည်</span></button><button id="settingsLogoutBtn" class="btn-generate interactive-btn" onclick="logout()" style="background:#dc3545; margin-top:0; padding:10px; flex: 1; display:none;">🚪 <span data-i18n="logout">Logout</span></button></div></div></div>
 </div>
 
 <div class="modal-overlay" id="themeModal" style="z-index: 400;"><div class="modal-content pop-in" style="max-width: 400px; padding: 0;"><div class="modal-header"><h3 style="color: #198754;" class="logo-main">🎨 Theme Settings</h3><button class="close-modal interactive-btn" onclick="closeThemeModal()">×</button></div><div class="modal-body"><div class="setup-box" style="margin-top: 5px;"><div><label>Header Color</label><input type="color" id="adminHeaderColor" style="height: 40px; padding: 2px; cursor: pointer;"></div><div><label>Background Color</label><input type="color" id="adminBodyColor" style="height: 40px; padding: 2px; cursor: pointer;"></div></div><div style="display:flex; gap:10px; margin-top: 20px;"><button class="btn-generate interactive-btn" style="background:#198754; margin-top:0; flex: 2;" onclick="saveAppTheme()">Save Colors</button><button class="btn-generate interactive-btn" style="background:#6c757d; margin-top:0; flex: 1; font-size: 13px;" onclick="resetAppTheme()">Restore Default</button></div></div></div></div>
@@ -536,7 +610,7 @@
       </div>
       <div id="excelPreviewSummary" style="margin-top:12px;"></div>
       <div style="display:flex; gap:10px; margin-top:14px;">
-        <button class="btn-generate interactive-btn" onclick="closeExcelPreview()" style="background:#6c757d; margin-top:0; flex:1;">❌ ပိတ်မည်</button>
+        <button class="btn-generate interactive-btn" onclick="closeExcelPreview()" style="background:#6c757d; margin-top:0; flex:1;">❌ <span data-i18n="cropClose">ပိတ်မည်</span></button>
         <button class="btn-generate interactive-btn" onclick="confirmDownloadExcel()" style="background:#198754; margin-top:0; flex:2;">📥 Download Excel</button>
       </div>
     </div>
@@ -570,44 +644,7 @@
       <h3 style="color: #0d6efd;" class="logo-main">📖 <span data-i18n="leaveInfoMenu">ခွင့်အမျိုးအစားများ</span></h3>
       <button class="close-modal interactive-btn" onclick="closeLeaveInfo()">×</button>
     </div>
-    <div class="modal-body lv-info">
-      <p style="margin-top:0; font-size:13px; line-height:1.8;">📢 <b>အလုပ်ရုံနားခွင့်များနှင့် ပတ်သက်၍ ထပ်မံကြေညာခြင်း</b><br>ချစ်ရပါသော ဝန်ထမ်းအပေါင်းတို့ခင်ဗျာ... အလုပ်လုပ်ရင်း လူလည်းနား၊ စိတ်လည်းနားနိုင်ဖို့အတွက် မိမိတို့ ရရှိပိုင်ခွင့်ရှိတဲ့ "ခွင့်အမျိုးအစားများ" အကြောင်းကို သေချာလေး ရှင်းပြပေးချင်ပါတယ် (ခွင့်ယူနည်းမှားရင် ပိုက်ဆံလေးတွေ စိတ်ကောက်ကုန်မှာစိုးလို့ပါနော် 😜)။ စိတ်ရှည်ရှည်လေးနဲ့ ဖတ်ပေးကြပါဦးခင်ဗျာ။</p>
-
-      <div class="lv-sec" style="--c:#0d9488;">
-        <h4>🏝️ ၁။ လာဖတ်ရွန်း (ลาพักร้อน) = အပန်းဖြေခွင့်</h4>
-        <b>ဘယ်သူတွေရလဲ:</b> အလုပ်သက်တမ်း (၁) နှစ် ပြည့်ပြီးသား ဝန်ထမ်းဝါရင့်ကြီးများ ရရှိမယ့် ခွင့်ဖြစ်ပါတယ်။<br>
-        <b>ရက်ပေါင်း:</b> တစ်နှစ်မှာ ၆ ရက် တိတိ ရပိုင်ခွင့်ရှိပါတယ်။<br>
-        <b>စည်းကမ်းချက်:</b> ခွင့်ယူမယ်ဆိုရင် (၃) ရက် ကြိုတင် တိုင်ကြားပေးရပါမယ်။
-        <div class="lv-tip">💡 (၃) ရက် ကြိုတိုင်မှသာ နေ့စားခရော၊ ရက်မှန်ကြေးပါ အိတ်ထဲ အပြည့်အဝ ရောက်မှာဖြစ်ပါတယ် (မကြိုတိုင်ဘဲ ပျောက်သွားရင်တော့ အိတ်ကပ်ပြားသွားမယ်နော် 💸)။</div>
-      </div>
-
-      <div class="lv-sec" style="--c:#6f42c1;">
-        <h4>💼 ၂။ လာကစ် (ลากิจ) = ရှောင်တခင်ခွင့် (သို့) အရေးကြီးကိစ္စခွင့်</h4>
-        <b>ဘယ်သူတွေရလဲ:</b> အလုပ်စဝင်တဲ့နေ့ကစပြီး ဒီခွင့်ကို စသုံးလို့ရပါပြီ (လူသစ်တွေအတွက် သတင်းကောင်းပေါ့ 🥳)။<br>
-        <b>ရက်ပေါင်း:</b> တစ်နှစ်ကို ၃ ရက် ရရှိပါတယ်။<br>
-        <b>စည်းကမ်းချက်:</b> ကိစ္စကြီးငယ်ရှိလို့ ခွင့်ယူမယ်ဆိုရင် (၇) ရက် ကြိုတင် အကြောင်းကြားရပါမယ်။
-        <div class="lv-tip">💡 (၇) ရက် ကြိုတိုင်ရင် နေ့စားခ ရပါမယ်။ ဒါပေမဲ့ ရက်မှန်ကြေးတော့ မရပါဘူး ခင်ဗျာ။</div>
-      </div>
-
-      <div class="lv-sec" style="--c:#fd7e14;">
-        <h4>🤒 ၃။ လာပွေ (ลาป่วย) = ဖျားနာခွင့်</h4>
-        <b>ရက်ပေါင်း:</b> တစ်နှစ်ကို ရက်ပေါင်း ၃၀ တောင် ရပါတယ်။<br>
-        <b>စည်းကမ်းချက်:</b> နေမကောင်းလို့ ခွင့်ယူတာဖြစ်တဲ့အတွက် "ဆရာဝန်ထောက်ခံစာ" မဖြစ်မနေ ပါရပါမယ်။ 🩺📄
-        <div class="lv-tip">💡 ဆရာဝန်လက်မှတ်ပါမှ နေ့စားခ ရမှာပါ (ရက်မှန်ကြေးတော့ မရပါဘူးနော်)။ ပြီးတော့ ခွင့်ရက် ၃၀ ကျော်သွားရင်တော့ နောက်ထပ်ရက်တွေအတွက် နေ့စားခ ရရှိတော့မှာ မဟုတ်ပါဘူး။ ဒါကြောင့် ကျန်းမာရေး ဂရုစိုက်ကြပါဦးခင်ဗျာ 💪။</div>
-      </div>
-
-      <div class="lv-sec" style="--c:#d63384;">
-        <h4>👶 ၄။ လာခလော့ (ลาคลอด) = မီးဖွားခွင့်</h4>
-        <b>ဘယ်သူတွေရလဲ:</b> မေမေလောင်းလျာ အမျိုးသမီး ဝန်ထမ်းများအတွက် ဖြစ်ပါတယ်။<br>
-        <b>ရက်ပေါင်း:</b> ခွင့်ရက် စုစုပေါင်း ၁၂၀ ရက် (၄ လနီးပါး) ရရှိမှာ ဖြစ်ပါတယ်။<br>
-        <b>💰 လစာခွဲဝေမှု ပုံစံ:</b><br>
-        • <b>ပထမ ရက် ၆၀:</b> စက်ရုံဘက်ကနေ လစာပုံမှန် ထုတ်ပေးသွားမှာ ဖြစ်ပါတယ်။ 🏭✨<br>
-        • <b>နောက်ထပ် ၄၅ ရက်:</b> စာရွက်စာတမ်းတွေ ပြင်ဆင်ပြီး လူမှုဖူလုံရေးရုံး (ပကန်စန်ခုမ်) မှာ သွားရောက်ထုတ်ယူရပါမယ်။ 🏛️💵<br>
-        • <b>ကျန်ရှိတဲ့ ၁၅ ရက်:</b> သားသားမီးမီးလေးနဲ့အတူ အိမ်မှာ မီးနေရင်း အေးအေးဆေးဆေး သီးသန့်အနားယူဖို့ ပေးထားတာ ဖြစ်ပါတယ် (လစာမပါပါဘူး)။
-      </div>
-
-      <p style="font-size:13px; line-height:1.8; margin-bottom:0;">🙋‍♂️ <b>ထပ်မံသိရှိလိုသည်များရှိပါက:</b> အကယ်၍ ဖတ်ကြည့်လို့ နားမလည်တာ၊ သံသယရှိတာမျိုး ရှိခဲ့ရင် အားမနာတမ်း ကျွန်ုပ်ထံသို့ လာရောက်မေးမြန်း စုံစမ်းနိုင်ပါတယ်ခင်ဗျာ။</p>
-    </div>
+    <div class="modal-body lv-info" id="leaveInfoBody"></div>
   </div>
 </div>
 
@@ -676,10 +713,10 @@
       let rowContainer = document.getElementById('transportRowContainer');
       
       if (window.isTransportEnabled) {
-          btnText.innerText = "ကားခ ဖျောက်မည်";
+          btnText.innerText = tx('transportHide');
           rowContainer.style.display = 'flex';
       } else {
-          btnText.innerText = "ကားခ ပြမည်";
+          btnText.innerText = tx('transportShow');
           rowContainer.style.display = 'none';
       }
       
@@ -701,7 +738,7 @@
       if (!file) return;
 
       if (file.size > 5 * 1024 * 1024) { 
-          showCustomAlert("⚠️ ပုံအရွယ်အစားက 5MB ထက် ကြီးနေပါတယ်။ \nအနည်းငယ် သေးတဲ့ပုံကို ရွေးပေးပါ။");
+          showCustomAlert(tx('msgPhotoBig'));
           return;
       }
 
@@ -749,7 +786,7 @@
           .then(() => {
               document.getElementById('loadingSpinner').style.display = 'none';
               closeCropModal();
-              showCustomAlert("✅ Profile ပုံ Upload ပြီးပါပြီ!");
+              showCustomAlert(tx('msgPhotoDone'));
           })
           .catch(err => {
               document.getElementById('loadingSpinner').style.display = 'none';
@@ -762,7 +799,7 @@
   };
 
   window.removeProfilePhoto = () => {
-      if(!confirm("Profile ပုံကို ဖျက်ရန် သေချာပါသလား?")) return;
+      if(!confirm(tx('confirmPhotoDel'))) return;
       
       document.getElementById('loadingSpinner').style.display = 'flex';
       window.updateProfilePhotoView(null);
@@ -807,7 +844,7 @@
   };
 
   window.removeProfilePhotoFromViewer = () => {
-      if(!confirm("Profile ပုံကို ဖျက်ရန် သေချာပါသလား?")) return;
+      if(!confirm(tx('confirmPhotoDel'))) return;
       closeProfileViewer();
       document.getElementById('loadingSpinner').style.display = 'flex';
       window.updateProfilePhotoView(null);
@@ -942,7 +979,99 @@
   Object.assign(translations.my, { medLeavePay: "ခွင့် ရငွေ", subPayLbl: "အစားထိုးရက် ရငွေ", slipSub: "အစားထိုးရက်", subLegend: "အပြာ ▲ (အစားထိုးရက်)", leaveSummaryMenu: "ခွင့်စာရင်း / စုစုပေါင်း", leaveInfoMenu: "ခွင့်အမျိုးအစားများ", hireLbl: "အလုပ်စဝင်သည့်ရက် (ခွင့်တွက်ရန်)" });
   Object.assign(translations.en, { medLeavePay: "Paid Leave Pay", subPayLbl: "Substitute Day Pay", slipSub: "Substitute Day", subLegend: "Blue ▲ (Substitute Day)", leaveSummaryMenu: "Leave Summary", leaveInfoMenu: "Leave Types Info", hireLbl: "Hire Date (for leave calculation)" });
   Object.assign(translations.th, { medLeavePay: "ค่าจ้างวันลา", subPayLbl: "ค่าจ้างวันหยุดชดเชย", slipSub: "วันหยุดชดเชย", subLegend: "สามเหลี่ยมน้ำเงิน (วันหยุดชดเชย)", leaveSummaryMenu: "สรุปวันลา", leaveInfoMenu: "ประเภทการลา", hireLbl: "วันเริ่มงาน (สำหรับคำนวณวันลา)" });
-  Object.assign(translations.kh, { medLeavePay: "ប្រាក់ច្បាប់ឈប់សម្រាក", subPayLbl: "Substitute Day Pay", slipSub: "Substitute Day", subLegend: "Blue ▲ (Substitute Day)", leaveSummaryMenu: "Leave Summary", leaveInfoMenu: "Leave Types Info", hireLbl: "Hire Date" });
+  Object.assign(translations.kh, { medLeavePay: "ប្រាក់ច្បាប់ឈប់សម្រាក", subPayLbl: "ប្រាក់ថ្ងៃឈប់ជំនួស", slipSub: "ថ្ងៃឈប់ជំនួស", subLegend: "ត្រីកោណខៀវ ▲ (ថ្ងៃឈប់ជំនួស)", leaveSummaryMenu: "បញ្ជីច្បាប់ / សរុប", leaveInfoMenu: "ប្រភេទច្បាប់ឈប់សម្រាក", hireLbl: "ថ្ងៃចូលធ្វើការ (សម្រាប់គណនាច្បាប់)" });
+
+  // ★ ဘာသာစကား ထပ်ဖြည့်ချက် (Menu / Modal / Alert / Export) — my · en · th · kh ★
+  Object.assign(translations.my, {
+      menuPhotoNew: "ပုံအသစ်တင်မည်", menuPhotoDel: "ပုံဖျက်မည်", transportHide: "ကားခ ဖျောက်မည်", transportShow: "ကားခ ပြမည်",
+      cropTitle: "ပုံဖြတ်ပြီး Upload", cropClose: "ပိတ်မည်", cropUpload: "Upload လုပ်မည်",
+      startDate: "စတင်မည့်ရက်", endDate: "အဆုံးသတ်ရက်", sundayLbl: "တနင်္ဂနွေ",
+      noneOpt: "မထည့်ပါ", customOpt: "✏️ ကိုယ်တိုင်ရေးမည်", amountPh: "ပမာဏ ရိုက်ထည့်ပါ",
+      pubHolShort: "ရုံးပိတ်ရက်", holidayDefault: "ပိတ်ရက် (Holiday)", subDefault: "အစားထိုးရက်",
+      msgPhotoBig: "⚠️ ပုံအရွယ်အစားက 5MB ထက် ကြီးနေပါတယ်။\nအနည်းငယ် သေးတဲ့ပုံကို ရွေးပေးပါ။", msgPhotoDone: "✅ Profile ပုံ Upload ပြီးပါပြီ!",
+      confirmPhotoDel: "Profile ပုံကို ဖျက်ရန် သေချာပါသလား?", confirmLogout: "Logout လုပ်ရန် သေချာပါသလား?",
+      slipSaved: "✅ လစာစလစ်ကို အရည်အသွေးမြင့်စွာ သိမ်းဆည်းပြီးပါပြီ။", slipFail: "❌ ပုံသိမ်းခြင်း မအောင်မြင်ပါ။",
+      exInfo: "📅 <b>{s}</b> မှ <b>{e}</b> ကာလ", exWork: "အလုပ်ဆင်းရက်", exOt: "OT နာရီ", exDouble: "နှစ်ဆရက်", exAbsent: "ပျက်ရက်", exPaidLeave: "ခွင့် (လစာရ)", exHolPay: "ပိတ်ရက်ရငွေ", exBonus: "ရက်မှန်ကြေး", exPerf: "စွမ်းဆောင်ရည်ကြေး", exPos: "ရာထူးကြေး", unitDay: "ရက်", unitHr: "နာရီ"
+  });
+  Object.assign(translations.en, {
+      menuPhotoNew: "Upload New Photo", menuPhotoDel: "Remove Photo", transportHide: "Hide Transport", transportShow: "Show Transport",
+      cropTitle: "Crop & Upload", cropClose: "Close", cropUpload: "Upload",
+      startDate: "Start Date", endDate: "End Date", sundayLbl: "Sunday",
+      noneOpt: "None", customOpt: "✏️ Custom", amountPh: "Enter amount",
+      pubHolShort: "Paid Hol", holidayDefault: "Holiday", subDefault: "Substitute Day",
+      msgPhotoBig: "⚠️ The image is larger than 5MB.\nPlease choose a smaller image.", msgPhotoDone: "✅ Profile photo uploaded!",
+      confirmPhotoDel: "Remove your profile photo?", confirmLogout: "Are you sure you want to log out?",
+      slipSaved: "✅ Pay slip saved in high quality.", slipFail: "❌ Failed to save the image.",
+      exInfo: "📅 Period: <b>{s}</b> to <b>{e}</b>", exWork: "Work Days", exOt: "OT Hours", exDouble: "Double Days", exAbsent: "Absent", exPaidLeave: "Paid Leave", exHolPay: "Holiday Pay", exBonus: "Attendance Bonus", exPerf: "Performance Fee", exPos: "Position Allowance", unitDay: "days", unitHr: "hr"
+  });
+  Object.assign(translations.th, {
+      menuPhotoNew: "อัพโหลดรูปใหม่", menuPhotoDel: "ลบรูปภาพ", transportHide: "ซ่อนค่าเดินทาง", transportShow: "แสดงค่าเดินทาง",
+      cropTitle: "ตัดรูปและอัพโหลด", cropClose: "ปิด", cropUpload: "อัพโหลด",
+      startDate: "วันที่เริ่มต้น", endDate: "วันที่สิ้นสุด", sundayLbl: "วันอาทิตย์",
+      noneOpt: "ไม่ใส่", customOpt: "✏️ พิมพ์เอง", amountPh: "พิมพ์จำนวนเงิน",
+      pubHolShort: "วันหยุด", holidayDefault: "วันหยุด (Holiday)", subDefault: "วันหยุดชดเชย",
+      msgPhotoBig: "⚠️ ไฟล์รูปใหญ่เกิน 5MB\nกรุณาเลือกรูปที่เล็กกว่านี้", msgPhotoDone: "✅ อัพโหลดรูปโปรไฟล์เรียบร้อย!",
+      confirmPhotoDel: "ต้องการลบรูปโปรไฟล์ใช่หรือไม่?", confirmLogout: "ต้องการออกจากระบบใช่หรือไม่?",
+      slipSaved: "✅ บันทึกใบแจ้งเงินเดือนคุณภาพสูงเรียบร้อยแล้ว", slipFail: "❌ บันทึกรูปไม่สำเร็จ",
+      exInfo: "📅 ช่วงวันที่ <b>{s}</b> ถึง <b>{e}</b>", exWork: "วันทำงาน", exOt: "ชั่วโมงโอที", exDouble: "วันแรงงานสองเท่า", exAbsent: "ขาดงาน", exPaidLeave: "ลา (ได้ค่าจ้าง)", exHolPay: "ค่าจ้างวันหยุด", exBonus: "เบี้ยขยัน", exPerf: "ค่าประสิทธิภาพ", exPos: "ค่าตำแหน่ง", unitDay: "วัน", unitHr: "ชม."
+  });
+  Object.assign(translations.kh, {
+      menuPhotoNew: "ផ្ទុករូបថ្មី", menuPhotoDel: "លុបរូបភាព", transportHide: "លាក់ប្រាក់ធ្វើដំណើរ", transportShow: "បង្ហាញប្រាក់ធ្វើដំណើរ",
+      cropTitle: "កាត់រូប ហើយផ្ទុកឡើង", cropClose: "បិទ", cropUpload: "ផ្ទុកឡើង",
+      startDate: "កាលបរិច្ឆេទចាប់ផ្តើម", endDate: "កាលបរិច្ឆេទបញ្ចប់", sundayLbl: "ថ្ងៃអាទិត្យ",
+      noneOpt: "មិនដាក់", customOpt: "✏️ សរសេរខ្លួនឯង", amountPh: "បញ្ចូលចំនួនទឹកប្រាក់",
+      pubHolShort: "ឈប់រដ្ឋ", holidayDefault: "ថ្ងៃឈប់សម្រាក (Holiday)", subDefault: "ថ្ងៃឈប់ជំនួស",
+      msgPhotoBig: "⚠️ ទំហំរូបភាពធំជាង 5MB។\nសូមជ្រើសរើសរូបភាពតូចជាងនេះ។", msgPhotoDone: "✅ ផ្ទុករូបភាពប្រវត្តិរូបឡើងរួចរាល់!",
+      confirmPhotoDel: "តើអ្នកប្រាកដថាចង់លុបរូបភាពប្រវត្តិរូបទេ?", confirmLogout: "តើអ្នកប្រាកដថាចង់ចាកចេញទេ?",
+      slipSaved: "✅ បានរក្សាទុកប័ណ្ណប្រាក់ខែដោយគុណភាពខ្ពស់រួចរាល់។", slipFail: "❌ ការរក្សាទុករូបភាពមិនបានជោគជ័យទេ។",
+      exInfo: "📅 រយៈពេល <b>{s}</b> ដល់ <b>{e}</b>", exWork: "ថ្ងៃធ្វើការ", exOt: "ម៉ោង OT", exDouble: "ថ្ងៃបង់ពីរដង", exAbsent: "អវត្តមាន", exPaidLeave: "ច្បាប់ (មានប្រាក់)", exHolPay: "ប្រាក់ថ្ងៃឈប់", exBonus: "ប្រាក់រង្វាន់វត្តមាន", exPerf: "ប្រាក់ប្រសិទ្ធភាព", exPos: "ប្រាក់តំណែង", unitDay: "ថ្ងៃ", unitHr: "ម៉ោង"
+  });
+  // Translation helper — ရှာမတွေ့ရင် English → Myanmar အစီအစဉ်ဖြင့် fallback
+  window.tx = (k) => (translations[currentLang] && translations[currentLang][k]) || translations.en[k] || translations.my[k] || k;
+
+  // ★ ခွင့်အမျိုးအစားများ (Info Modal) — ဘာသာစကား ၄ မျိုး ★
+  const leaveInfoTx = {
+    my: {
+      head: '📢 အလုပ်ရုံနားခွင့်များနှင့် ပတ်သက်၍ ထပ်မံကြေညာခြင်း',
+      intro: 'ချစ်ရပါသော ဝန်ထမ်းအပေါင်းတို့ခင်ဗျာ... အလုပ်လုပ်ရင်း လူလည်းနား၊ စိတ်လည်းနားနိုင်ဖို့အတွက် မိမိတို့ ရရှိပိုင်ခွင့်ရှိတဲ့ "ခွင့်အမျိုးအစားများ" အကြောင်းကို သေချာလေး ရှင်းပြပေးချင်ပါတယ် (ခွင့်ယူနည်းမှားရင် ပိုက်ဆံတွေမရကြမှာစိုးလို့ပါနော် )။ စိတ်ရှည်ရှည်လေးနဲ့ ဖတ်ပေးကြပါဦးခင်ဗျာ။',
+      lWho: 'ဘယ်သူတွေရလဲ:', lDays: 'ရက်ပေါင်း:', lRule: 'စည်းကမ်းချက်:', lTip: 'ဒါလေး သတိပြု:', lPay: '💰 လစာခွဲဝေမှု ပုံစံ:',
+      s1: { icon: '🏝️', title: '၁။ လာဖတ်ရွန်း (ลาพักร้อน) = အပန်းဖြေခွင့်', who: 'အလုပ်သက်တမ်း (၁) နှစ် ပြည့်ပြီးသား ဝန်ထမ်းဝါရင့်ကြီးများ ရရှိမယ့် ခွင့်ဖြစ်ပါတယ်။', days: 'တစ်နှစ်မှာ ၆ ရက် တိတိ ရပိုင်ခွင့်ရှိပါတယ်။', rule: 'ခွင့်ယူမယ်ဆိုရင် (၃) ရက် ကြိုတင် တိုင်ကြားပေးရပါမယ်။', tip: '(၃) ရက် ကြိုတိုင်မှသာ နေ့စားခရော၊ ရက်မှန်ကြေးပါ အိတ်ထဲ အပြည့်အဝ ရောက်မှာဖြစ်ပါတယ် (ကြိုတင်ခွင့်မတိုင်ဘဲ ပိုက်ဆံမရရင် မိမိကိုယ်တိုင်သာ နစ်နာမှာဖြစ်ပါတယ်ခင်ဗျာ) ။' },
+      s2: { icon: '💼', title: '၂။ လာကစ် (ลากิจ) = ရှောင်တခင်ခွင့် (သို့) အရေးကြီးကိစ္စခွင့်', who: 'အလုပ်စဝင်တဲ့နေ့ကစပြီး ဒီခွင့်ကို စသုံးလို့ရပါပြီ (လူသစ်တွေအတွက် သတင်းကောင်းပေါ့ 🥳)။', days: 'တစ်နှစ်ကို ၃ ရက် ရရှိပါတယ်။', rule: 'ကိစ္စကြီးငယ်ရှိလို့ ခွင့်ယူမယ်ဆိုရင် (၇) ရက် ကြိုတင် အကြောင်းကြားရပါမယ်။', tip: '(၇) ရက် ကြိုတိုင်ရင် နေ့စားခ ရပါမယ်။ ဒါပေမဲ့ ရက်မှန်ကြေးတော့ မရပါဘူး ခင်ဗျာ။' },
+      s3: { icon: '🤒', title: '၃။ လာပွေ (ลาป่วย) = ဖျားနာခွင့်', days: 'တစ်နှစ်ကို ရက်ပေါင်း ၃၀ တောင် ရပါတယ်။', rule: 'နေမကောင်းလို့ ခွင့်ယူတာဖြစ်တဲ့အတွက် "ဆရာဝန်ထောက်ခံစာ" မဖြစ်မနေ ပါရပါမယ်။ 🩺📄', tip: 'ဆရာဝန်လက်မှတ်ပါမှ နေ့စားခ ရမှာပါ (ရက်မှန်ကြေးတော့ မရပါဘူးနော်)။ ပြီးတော့ ခွင့်ရက် ၃၀ ကျော်သွားရင်တော့ နောက်ထပ်ရက်တွေအတွက် နေ့စားခ ရရှိတော့မှာ မဟုတ်ပါဘူး။ ဒါကြောင့် ကျန်းမာရေး ဂရုစိုက်ကြပါဦးခင်ဗျာ 💪။' },
+      s4: { icon: '👶', title: '၄။ လာခလော့ (ลาคลอด) = မီးဖွားခွင့်', who: 'မေမေလောင်းလျာ အမျိုးသမီး ဝန်ထမ်းများအတွက် ဖြစ်ပါတယ်။', days: 'ခွင့်ရက် စုစုပေါင်း ၁၂၀ ရက် (၄ လနီးပါး) ရရှိမှာ ဖြစ်ပါတယ်။', pay: [['ပထမ ရက် ၆၀:', 'စက်ရုံဘက်ကနေ လစာပုံမှန် ထုတ်ပေးသွားမှာ ဖြစ်ပါတယ်။ 🏭✨'], ['နောက်ထပ် ၄၅ ရက်:', 'စာရွက်စာတမ်းတွေ ပြင်ဆင်ပြီး လူမှုဖူလုံရေးရုံး (ပကန်စန်ခုမ်) မှာ သွားရောက်ထုတ်ယူရပါမယ်။ 🏛️💵'], ['ကျန်ရှိတဲ့ ၁၅ ရက်:', 'သားသားမီးမီးလေးနဲ့အတူ အိမ်မှာ မီးနေရင်း အေးအေးဆေးဆေး သီးသန့်အနားယူဖို့ ပေးထားတာ ဖြစ်ပါတယ် (လစာမပါပါဘူး)။']] },
+      foot: '🙋‍♂️ <b>ထပ်မံသိရှိလိုသည်များရှိပါက:</b> အကယ်၍ ဖတ်ကြည့်လို့ နားမလည်တာ၊ သံသယရှိတာမျိုး ရှိခဲ့ရင် အားမနာတမ်း ကျွန်တော့် ထံသို့ လာရောက်မေးမြန်း စုံစမ်းနိုင်ပါတယ်ခင်ဗျာ။'
+    },
+    en: {
+      head: '📢 Further Announcement on Factory Leave',
+      intro: 'Dear colleagues... So that you can rest both body and mind while working, we would like to explain clearly the "leave types" you are entitled to (if leave is taken the wrong way, you may not get paid — so please read carefully). Please take your time reading.',
+      lWho: 'Who is eligible:', lDays: 'Number of days:', lRule: 'Rule:', lTip: 'Please note:', lPay: '💰 How pay is divided:',
+      s1: { icon: '🏝️', title: '1. Lah Phak Ron (ลาพักร้อน) = Vacation Leave', who: 'Employees who have completed 1 year of service.', days: 'Exactly 6 days per year.', rule: 'You must notify 3 days in advance when taking this leave.', tip: 'Only if you notify 3 days ahead will both your daily wage and attendance bonus be paid in full (if you take leave without prior notice and get no pay, you will only have yourself to blame).' },
+      s2: { icon: '💼', title: '2. Lah Kit (ลากิจ) = Personal Leave (urgent matters)', who: 'You can start using this leave from your very first day of work (good news for new staff 🥳).', days: '3 days per year.', rule: 'For any matter, big or small, you must notify 7 days in advance.', tip: 'If you notify 7 days ahead you will get your daily wage, but not the attendance bonus.' },
+      s3: { icon: '🤒', title: '3. Lah Puay (ลาป่วย) = Sick Leave', days: 'Up to 30 days per year.', rule: 'Because this leave is for illness, a "doctor\'s certificate" is mandatory. 🩺📄', tip: 'You get your daily wage only with a doctor\'s certificate (no attendance bonus). If you go over 30 days, the extra days will not be paid. So please take care of your health 💪.' },
+      s4: { icon: '👶', title: '4. Lah Klot (ลาคลอด) = Maternity Leave', who: 'For expectant mothers (female employees).', days: '120 days in total (almost 4 months).', pay: [['First 60 days:', 'Paid by the factory as normal salary. 🏭✨'], ['Next 45 days:', 'Prepare the documents and claim from the Social Security Office. 🏛️💵'], ['Remaining 15 days:', 'Given as private rest at home with your newborn (unpaid).']] },
+      foot: '🙋‍♂️ <b>Need to know more:</b> If anything is unclear or you have any doubts, feel free to come and ask me.'
+    },
+    th: {
+      head: '📢 ประกาศเพิ่มเติมเกี่ยวกับวันลาของโรงงาน',
+      intro: 'เรียนพนักงานทุกท่าน... เพื่อให้ทั้งกายและใจได้พักผ่อนระหว่างทำงาน ขออธิบาย "ประเภทการลา" ที่ทุกคนมีสิทธิ์ให้ชัดเจน (ถ้าลาผิดวิธี อาจจะไม่ได้รับเงินนะครับ) กรุณาอ่านอย่างใจเย็นนะครับ',
+      lWho: 'ใครมีสิทธิ์:', lDays: 'จำนวนวัน:', lRule: 'ข้อกำหนด:', lTip: 'โปรดทราบ:', lPay: '💰 การจ่ายเงินแบ่งเป็น:',
+      s1: { icon: '🏝️', title: '1. ลาพักร้อน = ลาพักผ่อนประจำปี', who: 'พนักงานที่ทำงานครบ 1 ปีแล้ว', days: '6 วันต่อปี พอดี', rule: 'ต้องแจ้งล่วงหน้า 3 วัน', tip: 'ต้องแจ้งล่วงหน้า 3 วันเท่านั้น จึงจะได้ทั้งค่าแรงรายวันและเบี้ยขยันเต็มจำนวน (ถ้าไม่แจ้งล่วงหน้าแล้วไม่ได้เงิน ก็เสียเองนะครับ)' },
+      s2: { icon: '💼', title: '2. ลากิจ = ลาธุระสำคัญ', who: 'นับตั้งแต่วันแรกที่เริ่มงานก็ใช้สิทธิ์นี้ได้เลย (ข่าวดีสำหรับพนักงานใหม่ 🥳)', days: '3 วันต่อปี', rule: 'หากมีธุระไม่ว่าเรื่องใหญ่หรือเล็ก ต้องแจ้งล่วงหน้า 7 วัน', tip: 'แจ้งล่วงหน้า 7 วันจะได้ค่าแรงรายวัน แต่ไม่ได้เบี้ยขยันนะครับ' },
+      s3: { icon: '🤒', title: '3. ลาป่วย = ลาเมื่อเจ็บป่วย', days: 'สูงสุด 30 วันต่อปี', rule: 'เนื่องจากลาเพราะป่วย จึงต้องแนบ "ใบรับรองแพทย์" เสมอ 🩺📄', tip: 'ต้องมีใบรับรองแพทย์จึงจะได้ค่าแรงรายวัน (ไม่ได้เบี้ยขยัน) และหากลาเกิน 30 วัน วันที่เกินจะไม่ได้ค่าแรง ดังนั้นดูแลสุขภาพด้วยนะครับ 💪' },
+      s4: { icon: '👶', title: '4. ลาคลอด = ลาคลอดบุตร', who: 'สำหรับพนักงานหญิงที่ตั้งครรภ์', days: 'รวม 120 วัน (เกือบ 4 เดือน)', pay: [['60 วันแรก:', 'โรงงานจ่ายเงินเดือนตามปกติ 🏭✨'], ['45 วันถัดไป:', 'เตรียมเอกสารแล้วไปเบิกที่สำนักงานประกันสังคม 🏛️💵'], ['15 วันที่เหลือ:', 'ให้พักผ่อนที่บ้านกับลูกน้อยโดยเฉพาะ (ไม่มีเงินเดือน)']] },
+      foot: '🙋‍♂️ <b>หากต้องการทราบเพิ่มเติม:</b> ถ้าอ่านแล้วไม่เข้าใจหรือสงสัยตรงไหน สามารถมาสอบถามผมได้เลยนะครับ'
+    },
+    kh: {
+      head: '📢 សេចក្តីជូនដំណឹងបន្ថែមអំពីច្បាប់ឈប់សម្រាករបស់រោងចក្រ',
+      intro: 'បងប្អូនបុគ្គលិកជាទីស្រឡាញ់... ដើម្បីឲ្យបានសម្រាកទាំងកាយ និងចិត្តពេលធ្វើការ យើងសូមពន្យល់ឲ្យច្បាស់អំពី "ប្រភេទច្បាប់ឈប់សម្រាក" ដែលបងប្អូនមានសិទ្ធិ (បើសុំច្បាប់ខុសវិធី អាចនឹងមិនទទួលបានប្រាក់ទេ)។ សូមអានដោយអត់ធ្មត់។',
+      lWho: 'អ្នកណាមានសិទ្ធិ:', lDays: 'ចំនួនថ្ងៃ:', lRule: 'លក្ខខណ្ឌ:', lTip: 'សូមចាំ:', lPay: '💰 របៀបបែងចែកប្រាក់ខែ:',
+      s1: { icon: '🏝️', title: '១។ ច្បាប់សម្រាកប្រចាំឆ្នាំ (ลาพักร้อน)', who: 'បុគ្គលិកដែលបានធ្វើការគ្រប់ ១ ឆ្នាំ។', days: '៦ ថ្ងៃក្នុងមួយឆ្នាំ។', rule: 'ត្រូវជូនដំណឹងជាមុន ៣ ថ្ងៃ។', tip: 'ត្រូវជូនដំណឹងជាមុន ៣ ថ្ងៃ ទើបទទួលបានទាំងប្រាក់ឈ្នួលប្រចាំថ្ងៃ និងប្រាក់រង្វាន់វត្តមានពេញលេញ (បើមិនជូនដំណឹងជាមុន ហើយមិនបានប្រាក់ គឺខាតខ្លួនឯង)។' },
+      s2: { icon: '💼', title: '២។ ច្បាប់ធុរៈផ្ទាល់ខ្លួន (ลากิจ)', who: 'ចាប់ពីថ្ងៃដំបូងចូលធ្វើការ អាចប្រើបានភ្លាម (ដំណឹងល្អសម្រាប់បុគ្គលិកថ្មី 🥳)។', days: '៣ ថ្ងៃក្នុងមួយឆ្នាំ។', rule: 'ត្រូវជូនដំណឹងជាមុន ៧ ថ្ងៃ។', tip: 'ជូនដំណឹងជាមុន ៧ ថ្ងៃ នឹងទទួលបានប្រាក់ឈ្នួលប្រចាំថ្ងៃ ប៉ុន្តែមិនបានប្រាក់រង្វាន់វត្តមានទេ។' },
+      s3: { icon: '🤒', title: '៣។ ច្បាប់ឈឺ (ลาป่วย)', days: 'រហូតដល់ ៣០ ថ្ងៃក្នុងមួយឆ្នាំ។', rule: 'ដោយសារឈប់ព្រោះឈឺ ត្រូវមាន "លិខិតបញ្ជាក់ពីគ្រូពេទ្យ" ជានិច្ច។ 🩺📄', tip: 'មានលិខិតពេទ្យ ទើបបានប្រាក់ឈ្នួលប្រចាំថ្ងៃ (មិនបានប្រាក់រង្វាន់វត្តមាន)។ ហើយបើលើស ៣០ ថ្ងៃ ថ្ងៃដែលលើសនឹងមិនទទួលបានប្រាក់ឈ្នួលទេ។ ដូច្នេះសូមថែរក្សាសុខភាព 💪។' },
+      s4: { icon: '👶', title: '៤។ ច្បាប់សម្រាលកូន (ลาคลอด)', who: 'សម្រាប់បុគ្គលិកស្ត្រីដែលមានផ្ទៃពោះ។', days: 'សរុប ១២០ ថ្ងៃ (ជិត ៤ ខែ)។', pay: [['៦០ ថ្ងៃដំបូង:', 'រោងចក្របង់ប្រាក់ខែធម្មតា។ 🏭✨'], ['៤៥ ថ្ងៃបន្ទាប់:', 'រៀបចំឯកសារ ហើយទៅទទួលនៅការិយាល័យសន្តិសុខសង្គម។ 🏛️💵'], ['១៥ ថ្ងៃដែលនៅសល់:', 'សម្រាប់សម្រាកនៅផ្ទះជាមួយទារកដោយឡែក (គ្មានប្រាក់ខែ)។']] },
+      foot: '🙋‍♂️ <b>ប្រសិនបើចង់ដឹងបន្ថែម:</b> ប្រសិនបើអានហើយមិនយល់ ឬមានសង្ស័យ សូមមកសួរខ្ញុំបាន។'
+    }
+  };
 
   const weekdaysText = {
       my: ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'],
@@ -1082,6 +1211,10 @@
       if(isDataLoaded && document.getElementById('selectedMonth').value) window.generateGrid(false); 
       if(Object.keys(globalCalendar).length >= 0) renderYearCalendar();
       { let _lm = document.getElementById('leaveSummaryModal'); if (_lm && _lm.style.display === 'flex') renderLeaveSummary(); }
+      { let _li = document.getElementById('leaveInfoModal'); if (_li && _li.style.display === 'flex') window.renderLeaveInfo(); }
+      // placeholder များ + ကားခ ခလုတ် စာသား
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = tx(el.getAttribute('data-i18n-ph')); });
+      { let _tb = document.getElementById('transportToggleBtnText'); if (_tb) _tb.innerText = tx(window.isTransportEnabled === false ? 'transportShow' : 'transportHide'); }
   };
 
   changeLanguage(currentLang);
@@ -1132,7 +1265,7 @@
   window.confirmLogout = () => {
       toggleMenu(null);
       setTimeout(() => {
-          if (confirm("Logout လုပ်ရန် သေချာပါသလား?")) {
+          if (confirm(tx('confirmLogout'))) {
               signOut(auth).then(() => { showLoginScreen(); })
                            .catch(err => { showCustomAlert("❌ Logout Error: " + err.message); });
           }
@@ -1650,7 +1783,7 @@
       okNo: { vacation: '⚠️ မကြိုတိုင်ပါ', personal: '⚠️ မကြိုတိုင်ပါ', medical: '⚠️ ထောက်ခံစာမပါ' },
       reasons: { seniority: 'အလုပ်သက် ၁ နှစ် မပြည့်သေး', nonotice: 'ကြိုတင်မတိုင်ထားပါ', nodoc: 'ဆရာဝန်ထောက်ခံစာ မပါ', quota: 'ခွင့်ရက်ပြည့်သွားပြီ', sso: 'ပကန်စံခွန်မှ ထုတ်ယူရန်', unpaid: 'လစာမပါ' },
       subDay: 'အစားထိုးရက်',
-      ui: { title: 'ခွင့်စာရင်း', totalAllowed: 'ခွင့်ယူလို့ရသော စုစုပေါင်း', used: 'ယူပြီးသော ခွင့်', left: 'ကျန်ရှိသော ခွင့်', absent: 'ပျက်ရက် (နှိပ်ကြည့်ပါ)', otYear: 'တစ်နှစ်လုံး OT စုစုပေါင်း', ot15: 'OT ၁.၅ ဆ', ot20: 'နှစ်ဆရက် / OT ၂ ဆ (၈ နာရီပါ)', hrs: 'နာရီ', days: 'ရက်', quota: 'ရပိုင်ခွင့်', taken: 'ယူပြီး', remain: 'ကျန်', type: 'ခွင့်အမျိုးအစား', all: 'အားလုံး', absentF: 'ပျက်ရက်', listTitle: 'ခွင့်ယူထားသော ရက်များ', empty: 'မှတ်တမ်း မရှိပါ', paid: 'လစာရ', unpaid: 'လစာမရ', sso: 'ပကန်စံခွန်', noPay: 'လစာမရ', noSeniority: 'အလုပ်သက် ၁ နှစ် မပြည့်သေး', hireHint: '💡 Settings ထဲမှာ "အလုပ်စဝင်သည့်ရက်" ထည့်ထားမှ လာဖတ်ရွန်း အလုပ်သက် ၁ နှစ် စစ်ပေးနိုင်ပါမယ်။', matNote: 'မီးဖွားခွင့်: ၁၂၀ ရက် (ပထမ ၆၀ ရက် စက်ရုံလစာ / နောက် ၄၅ ရက် ပကန်စံခွန်မှ / ကျန် ၁၅ ရက် လစာမပါ)', yearNote: 'ပြက္ခဒိန်နှစ်အလိုက် တွက်ထားပါတယ်။ ခွင့်ရက်အလိုက် ကြိုတိုင်/ထောက်ခံစာ အခြေအနေကို ရက်ကတ်ထဲမှာ ရွေးပေးပါ။' }
+      ui: { title: 'ခွင့်စာရင်း', totalAllowed: 'ခွင့်ယူလို့ရသော စုစုပေါင်း', used: 'ယူပြီးသော ခွင့်', left: 'ကျန်ရှိသော ခွင့်', absent: 'ပျက်ရက် (နှိပ်ကြည့်ပါ)', otYear: 'တစ်နှစ်လုံး OT စုစုပေါင်း', ot15: 'OT ၁.၅ ဆ', ot20: 'နှစ်ဆရက် / OT ၂ ဆ (၈ နာရီပါ)', hrs: 'နာရီ', days: 'ရက်', quota: 'ရပိုင်ခွင့်', taken: 'သုံးပြီးခွင့်', remain: 'ကျန်သောခွင့်', type: 'ခွင့်အမျိုးအစား', all: 'အားလုံး', absentF: 'ပျက်ရက်', listTitle: 'ခွင့်ယူထားသော ရက်များ', empty: 'မှတ်တမ်း မရှိပါ', paid: 'လစာရ', unpaid: 'လစာမရ', sso: 'ပကန်စံခွန်', noPay: 'လစာမရ', noSeniority: 'အလုပ်သက် ၁ နှစ် မပြည့်သေး', hireHint: '💡 Settings ထဲမှာ "အလုပ်စဝင်သည့်ရက်" ထည့်ထားမှ လာဖတ်ရွန်း အလုပ်သက် ၁ နှစ် စစ်ပေးနိုင်ပါမယ်။', matNote: 'မီးဖွားခွင့်: ၁၂၀ ရက် (ပထမ ၆၀ ရက် စက်ရုံလစာ / နောက် ၄၅ ရက် ပကန်စံခွန်မှ / ကျန် ၁၅ ရက် လစာမပါ)', yearNote: 'ပြက္ခဒိန်နှစ်အလိုက် တွက်ထားပါတယ်။ ခွင့်ရက်အလိုက် ကြိုတိုင်/ထောက်ခံစာ အခြေအနေကို ရက်ကတ်ထဲမှာ ရွေးပေးပါ။' }
     },
     en: {
       types: { unpaid: 'Unpaid / No notice', vacation: 'Vacation (Lah Phak Ron)', personal: 'Personal (Lah Kit)', medical: 'Sick (Lah Puay)', maternity: 'Maternity (Lah Klot)' },
@@ -1659,7 +1792,7 @@
       okNo: { vacation: '⚠️ No advance notice', personal: '⚠️ No advance notice', medical: '⚠️ No certificate' },
       reasons: { seniority: 'Under 1 year of service', nonotice: 'No advance notice', nodoc: 'No doctor certificate', quota: 'Quota used up', sso: 'Claim from Social Security', unpaid: 'Unpaid' },
       subDay: 'Substitute',
-      ui: { title: 'Leave Summary', totalAllowed: 'Total leave allowed', used: 'Leave used', left: 'Leave remaining', absent: 'Absent days (tap)', otYear: 'Total OT this year', ot15: 'OT 1.5x', ot20: 'Double days / OT 2x (incl. 8 hrs)', hrs: 'hrs', days: 'days', quota: 'Entitled', taken: 'Taken', remain: 'Left', type: 'Leave type', all: 'All', absentF: 'Absent', listTitle: 'Leave days', empty: 'No records', paid: 'Paid', unpaid: 'Unpaid', sso: 'SSO', noPay: 'unpaid', noSeniority: 'Under 1 year of service', hireHint: '💡 Add your hire date in Settings so vacation eligibility (1 year) can be checked.', matNote: 'Maternity: 120 days (first 60 paid by factory / next 45 from Social Security / last 15 unpaid)', yearNote: 'Counted per calendar year. Choose notice / certificate status on each day card.' }
+      ui: { title: 'Leave Summary', totalAllowed: 'Total leave allowed', used: 'Leave used', left: 'Leave remaining', absent: 'Absent days (tap)', otYear: 'Total OT this year', ot15: 'OT 1.5x', ot20: 'Double days / OT 2x (incl. 8 hrs)', hrs: 'hrs', days: 'days', quota: 'Entitled', taken: 'Used', remain: 'Remaining', type: 'Leave type', all: 'All', absentF: 'Absent', listTitle: 'Leave days', empty: 'No records', paid: 'Paid', unpaid: 'Unpaid', sso: 'SSO', noPay: 'unpaid', noSeniority: 'Under 1 year of service', hireHint: '💡 Add your hire date in Settings so vacation eligibility (1 year) can be checked.', matNote: 'Maternity: 120 days (first 60 paid by factory / next 45 from Social Security / last 15 unpaid)', yearNote: 'Counted per calendar year. Choose notice / certificate status on each day card.' }
     },
     th: {
       types: { unpaid: 'ขาดงาน / ไม่แจ้ง', vacation: 'ลาพักร้อน', personal: 'ลากิจ', medical: 'ลาป่วย', maternity: 'ลาคลอด' },
@@ -1668,7 +1801,16 @@
       okNo: { vacation: '⚠️ ไม่ได้แจ้งล่วงหน้า', personal: '⚠️ ไม่ได้แจ้งล่วงหน้า', medical: '⚠️ ไม่มีใบรับรองแพทย์' },
       reasons: { seniority: 'อายุงานไม่ถึง 1 ปี', nonotice: 'ไม่ได้แจ้งล่วงหน้า', nodoc: 'ไม่มีใบรับรองแพทย์', quota: 'วันลาเต็มแล้ว', sso: 'เบิกจากประกันสังคม', unpaid: 'ไม่ได้รับค่าจ้าง' },
       subDay: 'ชดเชย',
-      ui: { title: 'สรุปวันลา', totalAllowed: 'วันลาที่ใช้ได้ทั้งหมด', used: 'ใช้ไปแล้ว', left: 'วันลาคงเหลือ', absent: 'ขาดงาน (กดดู)', otYear: 'OT รวมทั้งปี', ot15: 'OT 1.5 เท่า', ot20: 'วันแรงงานสองเท่า / OT 2 เท่า (รวม 8 ชม.)', hrs: 'ชม.', days: 'วัน', quota: 'สิทธิ์', taken: 'ใช้ไป', remain: 'เหลือ', type: 'ประเภทการลา', all: 'ทั้งหมด', absentF: 'ขาดงาน', listTitle: 'วันที่ลา', empty: 'ไม่มีข้อมูล', paid: 'ได้ค่าจ้าง', unpaid: 'ไม่ได้ค่าจ้าง', sso: 'ประกันสังคม', noPay: 'ไม่ได้ค่าจ้าง', noSeniority: 'อายุงานไม่ถึง 1 ปี', hireHint: '💡 ใส่วันเริ่มงานใน Settings เพื่อตรวจสอบสิทธิ์ลาพักร้อน (ครบ 1 ปี)', matNote: 'ลาคลอด: 120 วัน (60 วันแรกโรงงานจ่าย / 45 วันถัดไปประกันสังคม / 15 วันสุดท้ายไม่จ่าย)', yearNote: 'นับตามปีปฏิทิน เลือกสถานะการแจ้งล่วงหน้า / ใบรับรองแพทย์ในการ์ดแต่ละวัน' }
+      ui: { title: 'สรุปวันลา', totalAllowed: 'วันลาที่ใช้ได้ทั้งหมด', used: 'ใช้ไปแล้ว', left: 'วันลาคงเหลือ', absent: 'ขาดงาน (กดดู)', otYear: 'OT รวมทั้งปี', ot15: 'OT 1.5 เท่า', ot20: 'วันแรงงานสองเท่า / OT 2 เท่า (รวม 8 ชม.)', hrs: 'ชม.', days: 'วัน', quota: 'สิทธิ์', taken: 'ใช้ไปแล้ว', remain: 'คงเหลือ', type: 'ประเภทการลา', all: 'ทั้งหมด', absentF: 'ขาดงาน', listTitle: 'วันที่ลา', empty: 'ไม่มีข้อมูล', paid: 'ได้ค่าจ้าง', unpaid: 'ไม่ได้ค่าจ้าง', sso: 'ประกันสังคม', noPay: 'ไม่ได้ค่าจ้าง', noSeniority: 'อายุงานไม่ถึง 1 ปี', hireHint: '💡 ใส่วันเริ่มงานใน Settings เพื่อตรวจสอบสิทธิ์ลาพักร้อน (ครบ 1 ปี)', matNote: 'ลาคลอด: 120 วัน (60 วันแรกโรงงานจ่าย / 45 วันถัดไปประกันสังคม / 15 วันสุดท้ายไม่จ่าย)', yearNote: 'นับตามปีปฏิทิน เลือกสถานะการแจ้งล่วงหน้า / ใบรับรองแพทย์ในการ์ดแต่ละวัน' }
+    },
+    kh: {
+      types: { unpaid: 'ឈប់គ្មានច្បាប់ / មិនជូនដំណឹង', vacation: 'ច្បាប់សម្រាកប្រចាំឆ្នាំ (ลาพักร้อน)', personal: 'ច្បាប់ធុរៈផ្ទាល់ខ្លួន (ลากิจ)', medical: 'ច្បាប់ឈឺ (ลาป่วย)', maternity: 'ច្បាប់សម្រាលកូន (ลาคลอด)' },
+      short: { unpaid: 'ឈប់គ្មានច្បាប់', vacation: 'សម្រាកប្រចាំឆ្នាំ', personal: 'ធុរៈផ្ទាល់ខ្លួន', medical: 'ឈឺ', maternity: 'សម្រាលកូន' },
+      okYes: { vacation: '✅ ជូនដំណឹងមុន ៣ ថ្ងៃ', personal: '✅ ជូនដំណឹងមុន ៧ ថ្ងៃ', medical: '✅ មានលិខិតពេទ្យ' },
+      okNo: { vacation: '⚠️ មិនបានជូនដំណឹងជាមុន', personal: '⚠️ មិនបានជូនដំណឹងជាមុន', medical: '⚠️ គ្មានលិខិតពេទ្យ' },
+      reasons: { seniority: 'ធ្វើការមិនទាន់គ្រប់ ១ ឆ្នាំ', nonotice: 'មិនបានជូនដំណឹងជាមុន', nodoc: 'គ្មានលិខិតពេទ្យ', quota: 'ថ្ងៃច្បាប់ពេញហើយ', sso: 'ទាមទារពីសន្តិសុខសង្គម', unpaid: 'គ្មានប្រាក់ខែ' },
+      subDay: 'ថ្ងៃឈប់ជំនួស',
+      ui: { title: 'បញ្ជីច្បាប់', totalAllowed: 'ថ្ងៃច្បាប់អាចប្រើបានសរុប', used: 'ថ្ងៃច្បាប់បានប្រើ', left: 'ថ្ងៃច្បាប់នៅសល់', absent: 'ថ្ងៃអវត្តមាន (ចុចមើល)', otYear: 'OT សរុបទាំងឆ្នាំ', ot15: 'OT ១.៥ ដង', ot20: 'ថ្ងៃបង់ពីរដង / OT ២ ដង (រួម ៨ ម៉ោង)', hrs: 'ម៉ោង', days: 'ថ្ងៃ', quota: 'សិទ្ធិ', taken: 'បានប្រើ', remain: 'នៅសល់', type: 'ប្រភេទច្បាប់', all: 'ទាំងអស់', absentF: 'អវត្តមាន', listTitle: 'ថ្ងៃដែលបានសុំច្បាប់', empty: 'មិនមានកំណត់ត្រា', paid: 'បានប្រាក់', unpaid: 'គ្មានប្រាក់', sso: 'សន្តិសុខសង្គម', noPay: 'គ្មានប្រាក់', noSeniority: 'ធ្វើការមិនទាន់គ្រប់ ១ ឆ្នាំ', hireHint: '💡 សូមបញ្ចូលថ្ងៃចូលធ្វើការក្នុង Settings ដើម្បីពិនិត្យសិទ្ធិច្បាប់សម្រាកប្រចាំឆ្នាំ (គ្រប់ ១ ឆ្នាំ)។', matNote: 'ច្បាប់សម្រាលកូន: ១២០ ថ្ងៃ (៦០ ថ្ងៃដំបូងរោងចក្របង់ / ៤៥ ថ្ងៃបន្ទាប់ពីសន្តិសុខសង្គម / ១៥ ថ្ងៃចុងក្រោយគ្មានប្រាក់)', yearNote: 'គណនាតាមឆ្នាំប្រតិទិន។ សូមជ្រើសរើសស្ថានភាពជូនដំណឹង/លិខិតពេទ្យនៅលើកាតថ្ងៃនីមួយៗ។' }
     }
   };
   const LT = () => leaveTx[currentLang] || leaveTx.en;
@@ -1747,7 +1889,25 @@
       window.leaveFilter = k; renderLeaveSummary();
       let el = document.getElementById('lvList'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  window.openLeaveInfo = () => { toggleMenu(null); document.getElementById('leaveInfoModal').style.display = 'flex'; };
+  window.renderLeaveInfo = () => {
+      const T = leaveInfoTx[currentLang] || leaveInfoTx.en;
+      const line = (label, text) => `<b>${label}</b> ${text}`;
+      const sec = (x, color, n, tipOn) => {
+          let lines = [];
+          if (x.who) lines.push(line(T.lWho, x.who));
+          if (x.days) lines.push(line(T.lDays, x.days));
+          if (x.rule) lines.push(line(T.lRule, x.rule));
+          let body = lines.join('<br>');
+          if (x.pay) body += `<br><b>${T.lPay}</b><br>` + x.pay.map(p => `• <b>${p[0]}</b> ${p[1]}`).join('<br>');
+          if (x.tip) body += `<div class="lv-tip">💡 <b>${T.lTip}</b> ${x.tip}</div>`;
+          return `<div class="lv-sec" style="--c:${color};"><h4>${x.icon} ${x.title}</h4>${body}</div>`;
+      };
+      document.getElementById('leaveInfoBody').innerHTML =
+          `<p style="margin-top:0; font-size:13px; line-height:1.8;"><b>${T.head}</b><br>${T.intro}</p>` +
+          sec(T.s1, '#0d9488') + sec(T.s2, '#6f42c1') + sec(T.s3, '#fd7e14') + sec(T.s4, '#d63384') +
+          `<p style="font-size:13px; line-height:1.8; margin-bottom:0;">${T.foot}</p>`;
+  };
+  window.openLeaveInfo = () => { toggleMenu(null); window.renderLeaveInfo(); document.getElementById('leaveInfoModal').style.display = 'flex'; };
   window.closeLeaveInfo = () => { document.getElementById('leaveInfoModal').style.display = 'none'; };
 
   function renderLeaveSummary() {
@@ -1782,13 +1942,17 @@
           if (!k.startsWith(Y + '-')) return;
           let r = att[k]; if (!r || r.status !== '✓') return;
           let cd = globalCalendar[k]; let isSun = new Date(k + 'T00:00:00').getDay() === 0;
-          let special = isSun || (cd && (cd.type === 'double' || cd.type === 'holiday'));
+          let special = isSun || (cd && (cd.type === 'double' || cd.type === 'holiday' || cd.type === 'substitute'));
           let h = (r.ot === 'yes') ? (parseFloat(r.otHours) || 0) : 0;
           if (special) ot20 += 8 + h; else ot15 += h;
       });
       const otTotal = ot15 + ot20;
 
-      const row = (k, q, tk, rm, extra) => `<tr class="tap" onclick="setLeaveFilter('${k}')"><td><span style="color:${LEAVE_COLORS[k]};">●</span> <b>${t.short[k]}</b>${extra || ''}</td><td>${q}</td><td>${tk}</td><td><b>${rm}</b></td></tr>`;
+      // ခွင့်အမျိုးအစားအမည် = အမည် + (အဓိပ္ပာယ်) — ဥပမာ  လာဖတ်ရွန်း (အပန်းဖြေခွင့်)
+      const typeLbl = (k) => { let full = t.types[k] || t.short[k] || k; let m = full.match(/^(.*?)\s*(\(.*\))\s*$/); return m ? `<b>${m[1]}</b> <span class="lv-mean">${m[2]}</span>` : `<b>${full}</b>`; };
+      // သုံးပြီးခွင့် = အနီရောင် အနှုတ် + အနီရောင် ဂဏန်း
+      const usedCell = (n) => (n > 0) ? `<span class="lv-used">-${n}</span>` : `${n}`;
+      const row = (k, q, tk, rm, extra) => `<tr class="tap" onclick="setLeaveFilter('${k}')"><td><span style="color:${LEAVE_COLORS[k]};">●</span> ${typeLbl(k)}${extra || ''}</td><td>${q}</td><td>${usedCell(tk)}</td><td><b>${rm}</b></td></tr>`;
       const bad = (k) => S[k].bad > 0 ? `<span class="lv-note">⚠️ ${S[k].bad} ${u.days} ${u.noPay}</span>` : '';
       let rows = '';
       rows += row('vacation', quota.vacation, S.vacation.taken, Math.max(0, quota.vacation - S.vacation.valid), (!eligible ? `<span class="lv-note">⚠️ ${u.noSeniority}</span>` : '') + bad('vacation'));
@@ -1946,7 +2110,7 @@
                       classes += ' cal-holiday';
                       if(isSun) classes += ' cal-sun';
                       
-                      let descText = (calData.desc && calData.desc.trim() !== '') ? calData.desc : 'ပိတ်ရက် (Holiday)';
+                      let descText = (calData.desc && calData.desc.trim() !== '') ? calData.desc : tx('holidayDefault');
                       // အကြောင်းပြချက်စာသားထဲမှာ Enter ခေါက်ထားတာ (New line) ပါရင် Click နှိပ်မရတဲ့ Error ဖြေရှင်းချက်
                       let safeDesc = descText.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ').replace(/\r/g, '');
                       
@@ -1954,7 +2118,7 @@
                   }
                   else if(calData.type === 'substitute') {
                       classes += ' cal-sub';
-                      let subDesc = (calData.desc && calData.desc.trim() !== '') ? calData.desc : 'အစားထိုးရက်';
+                      let subDesc = (calData.desc && calData.desc.trim() !== '') ? calData.desc : tx('subDefault');
                       let safeSub = subDesc.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ').replace(/\r/g, '');
                       onClick = `onclick="window.showHolidayInfo('${safeSub}', '${dateKey}')"`;
                   }
@@ -2007,7 +2171,8 @@
       let dateStr = `${dateObj.getDate()} ${monthName} ${dateObj.getFullYear()} (${dayName})`;
 
       let displayDesc = desc;
-      if (currentLang !== 'my' && desc && desc.trim() !== '') {
+      let _defaults = ['holidayDefault', 'subDefault'].map(k => tx(k));
+      if (currentLang !== 'my' && desc && desc.trim() !== '' && !_defaults.includes(desc)) {
           try {
               let url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=my&tl=${currentLang}&dt=t&q=${encodeURIComponent(desc)}`;
               let res = await fetch(url);
@@ -2210,7 +2375,7 @@
           let otStatus = otSelect.value; let otVal = parseFloat(otInput.value) || 0; 
           let isSun = c.getAttribute('data-is-sun') === 'true'; let isSat = c.getAttribute('data-is-sat') === 'true'; 
           let info = c.querySelector('.daily-info'); let doubleLbl = c.querySelector('.double-label');
-          let isSpecialDay = isSun || isAdminDouble || isAdminHoliday; 
+          let isSpecialDay = isSun || isAdminDouble || isAdminHoliday || isAdminSub; // ★ အစားထိုးရက် = နှစ်ဆရက်နည်းတူ (ဆင်းရင် 2X) ★
           c.className = 'day-card'; let dPay=0, fPay=0;
 
           if(status === 'x') { leaveSelect.style.display = 'block'; } else { leaveSelect.style.display = 'none'; }
@@ -2220,8 +2385,8 @@
           if (status === '✓') { otSelect.style.display = 'block'; if(otStatus === 'yes') otInput.style.display = 'block'; else otInput.style.display = 'none'; } else { otSelect.style.display = 'none'; otInput.style.display = 'none'; otStatus = 'no'; otVal = 0; }
 
           if (status === '-') {
-              if (isAdminHoliday) { pubHolCount++; pubHolPay += wage; dPay = wage; total += dPay; doubleLbl.innerText = currentLang==='my'?'ရုံးပိတ်ရက်':(currentLang==='th'?'วันหยุด':'Paid Hol'); info.innerHTML = `${dPay}฿`; c.classList.add('bg-yellow'); } 
-              else if (isAdminSub) { subCount++; subPay += wage; dPay = wage; total += dPay; doubleLbl.innerText = LT().subDay; info.innerHTML = `${dPay}฿`; c.classList.add('bg-orange'); }
+              if (isAdminHoliday) { pubHolCount++; pubHolPay += wage; dPay = wage; total += dPay; doubleLbl.innerText = tx('pubHolShort'); info.innerHTML = `${dPay}฿`; c.classList.add('bg-yellow'); } 
+              else if (isAdminSub) { /* ★ အစားထိုးရက် မဆင်းရင် Daily ကြေးမရ၊ ပုံမှန်ပိတ်ရက် ★ */ holiday++; info.innerHTML = "-"; doubleLbl.innerText = LT().subDay; c.classList.add('bg-orange'); }
               else { holiday++; info.innerHTML = "-"; c.classList.add(isSun ? 'bg-red' : 'bg-yellow'); doubleLbl.innerText = ''; }
           } else if (status === '✓') {
               work++; lastFilledShift = shift; 
@@ -2356,12 +2521,12 @@
               
               if (printArea.contains(wm)) printArea.removeChild(wm);
               if(btn) { btn.innerHTML = originalText; btn.disabled = false; }
-              showCustomAlert("✅ လစာစလစ်ကို အရည်အသွေးမြင့်စွာ သိမ်းဆည်းပြီးပါပြီ။");
+              showCustomAlert(tx('slipSaved'));
           }).catch(err => { 
               console.error("Error generating image: ", err); 
               if (printArea.contains(wm)) printArea.removeChild(wm);
               if(btn) { btn.innerHTML = originalText; btn.disabled = false; }
-              showCustomAlert("❌ ပုံသိမ်းခြင်း မအောင်မြင်ပါ။"); 
+               showCustomAlert(tx('slipFail')); 
           });
       }, 500); 
   };
@@ -2495,7 +2660,7 @@
                           let record = uData.attendance[dateKey]; let calData = globalCalendar[dateKey];
                           let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday'; let isAdminSub = calData?.type === 'substitute';
                           let isSun = cur.getDay() === 0; let isSat = cur.getDay() === 6;
-                          let isSpecialDay = isSun || isAdminDouble || isAdminHoliday;
+                          let isSpecialDay = isSun || isAdminDouble || isAdminHoliday || isAdminSub;
 
                           let status = record ? record.status : ''; if(status === '' && (isAdminHoliday || isAdminSub)) status = '-';
                           let shift = record ? (record.shift || 'day') : 'day';
@@ -2506,7 +2671,7 @@
                           let dPay = 0, fPay = 0;
 
                           if (status === '-') {
-                              if (isAdminHoliday) { uTotalPay += wage; pubHolPay += wage; } else if (isAdminSub) { uTotalPay += wage; uSubPay += wage; }
+                              if (isAdminHoliday) { uTotalPay += wage; pubHolPay += wage; } /* အစားထိုးရက် မဆင်းရင် လစာမရ */
                           } else if (status === '✓') {
                               uWork++;
                               if (isSpecialDay) { uDouble++; dPay += (8 * rate20); uOt20Hrs += 8; }
@@ -2632,12 +2797,13 @@
               let calData = globalCalendar[rDate];
               let isAdminDouble = calData?.type === 'double';
               let isAdminHoliday = calData?.type === 'holiday';
+              let isAdminSub = calData?.type === 'substitute';
               let displayShift = shiftVal === 'day' ? 'Day' : 'Night';
               let displayStatus = statusVal;
 
               if (statusVal === '-') {
                   displayShift = 'All'; displayStatus = 'Holiday';
-                  if (isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; } else if (calData?.type === 'substitute') { displayStatus = 'Substitute Day'; expSubCount++; expSubPay += wage; }
+                  if (isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; } else if (calData?.type === 'substitute') { displayStatus = 'Substitute Day'; }
               } else if (statusVal === '✓') displayStatus = 'Present';
               else if (statusVal === 'x') { let _L = (window._exLedger || {})[rDate]; displayStatus = (leaveVal === 'unpaid') ? 'Absent' : ((_L && _L.paid) ? ({vacation:'Vacation Leave', personal:'Personal Leave', medical:'Sick Leave', maternity:'Maternity Leave'}[leaveVal] || 'Leave') : ({vacation:'Vacation (Unpaid)', personal:'Personal (Unpaid)', medical:'Sick (Unpaid)', maternity:'Maternity (Unpaid)'}[leaveVal] || 'Absent')); }
               else displayStatus = '-';
@@ -2648,7 +2814,7 @@
               rows.push([date, displayShift, displayStatus, displayOt, displayTotal]);
 
               let rDateObj = new Date(rDate); let isSun = rDateObj.getDay() === 0;
-              if (statusVal === '✓') { expWork++; expOtHrs += parseFloat(ot||0); if(isAdminHoliday||isAdminDouble||isSun) expDouble++; }
+              if (statusVal === '✓') { expWork++; expOtHrs += parseFloat(ot||0); if(isAdminHoliday||isAdminDouble||isAdminSub||isSun) expDouble++; }
               else if (statusVal === 'x') { let _L2 = (window._exLedger || {})[rDate]; if (!(_L2 && _L2.keepsBonus)) expBonusAbs++; if (_L2 && _L2.paid) { expMedCount++; expMedPay += wage; } else if (leaveVal !== 'maternity') { expAbsent++; } }
               expTotal += total;
           }
@@ -2674,7 +2840,8 @@
       let tbody = document.getElementById('excelPreviewBody');
       let info  = document.getElementById('excelPreviewInfo');
 
-      info.innerHTML = '📅 <b>' + sDate + '</b> မှ <b>' + eDate + '</b> ကာလ';
+      info.innerHTML = tx('exInfo').replace('{s}', sDate).replace('{e}', eDate);
+      const uD = ' ' + tx('unitDay');
 
       let sumDiv = document.getElementById('excelPreviewSummary');
       let sc = (k,v,c) => '<div style="background:' + c + '22;border:1px solid ' + c + '44;border-radius:8px;padding:8px 10px;text-align:center;min-width:80px;">' +
@@ -2682,19 +2849,19 @@
           '<div style="font-size:15px;font-weight:bold;color:' + c + ';">' + v + '</div></div>';
       sumDiv.innerHTML =
           '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px;">' +
-              sc('အလုပ်ဆင်းရက်', expWork + ' ရက်', '#0d6efd') +
-              sc('OT နာရီ', expOtHrs + ' hr', '#fd7e14') +
-              sc('နှစ်ဆရက်', expDouble + ' ရက်', '#6610f2') +
+              sc(tx('exWork'), expWork + uD, '#0d6efd') +
+              sc(tx('exOt'), expOtHrs + ' ' + tx('unitHr'), '#fd7e14') +
+              sc(tx('exDouble'), expDouble + uD, '#6610f2') +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px;">' +
-              sc('ပျက်ရက်', expAbsent + ' ရက်', '#dc3545') +
-              sc('ခွင့် (လစာရ)', expMedCount + ' ရက်', '#fd7e14') +
-              sc('ပိတ်ရက်ရငွေ', expPubHolPay.toLocaleString() + '฿', '#0891b2') +
+              sc(tx('exAbsent'), expAbsent + uD, '#dc3545') +
+              sc(tx('exPaidLeave'), expMedCount + uD, '#fd7e14') +
+              sc(tx('exHolPay'), expPubHolPay.toLocaleString() + '฿', '#0891b2') +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">' +
-              sc('ရက်မှန်ကြေး', expBonus.toLocaleString() + '฿', '#20c997') +
-              (expPerf > 0 ? sc('စွမ်းဆောင်ရည်ကြေး', expPerf.toLocaleString() + '฿', '#6f42c1') : '') +
-              (expPos > 0 ? sc('ရာထူးကြေး', expPos.toLocaleString() + '฿', '#fd7e14') : '') +
+              sc(tx('exBonus'), expBonus.toLocaleString() + '฿', '#20c997') +
+              (expPerf > 0 ? sc(tx('exPerf'), expPerf.toLocaleString() + '฿', '#6f42c1') : '') +
+              (expPos > 0 ? sc(tx('exPos'), expPos.toLocaleString() + '฿', '#fd7e14') : '') +
               '<div style="background:#19875422;border:1px solid #19875444;border-radius:8px;padding:8px 10px;text-align:center;">' +
                   '<div style="font-size:11px;color:#666;margin-bottom:2px;">💰 Net Salary</div>' +
                   '<div style="font-size:17px;font-weight:bold;color:#198754;">' + expTotal.toLocaleString() + ' ฿</div>' +
@@ -2776,7 +2943,7 @@
               excelData.push([date, displayShift, displayStatus, displayOt, displayTotal]); 
               
               let rDateObj = new Date(rDate); let isSun = rDateObj.getDay() === 0;
-              if(statusVal === '✓') { expWork++; expOtHrs += parseFloat(ot); if(isAdminHoliday || isAdminDouble || isSun) expDouble++; } 
+              if(statusVal === '✓') { expWork++; expOtHrs += parseFloat(ot); if(isAdminHoliday || isAdminDouble || isAdminSub || isSun) expDouble++; } 
               else if(statusVal === 'x') { if(leaveVal === 'medical') { expMedCount++; expMedPay += wage; expBonusAbs++; } else { expAbsent++; expBonusAbs++; } } 
               expTotal += total; 
           } 
