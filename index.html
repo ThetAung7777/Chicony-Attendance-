@@ -1840,8 +1840,7 @@
           if (!used[y]) used[y] = { vacation: 0, personal: 0, medical: 0 };
           const e = { type: type, paid: false, keepsBonus: false, valid: false, n: 0, reason: '' };
           if (type === 'vacation' || type === 'personal' || type === 'medical') {
-              if (type === 'vacation' && !window.hireAnniversaryOk(hire, k)) e.reason = 'seniority';
-              else if (!ok) e.reason = (type === 'medical') ? 'nodoc' : 'nonotice';
+              if (!ok) e.reason = (type === 'medical') ? 'nodoc' : 'nonotice';
               else {
                   e.n = ++used[y][type]; e.valid = true;
                   if (e.n <= LEAVE_QUOTA[type]) { e.paid = true; e.keepsBonus = (type === 'vacation'); }
@@ -1931,7 +1930,7 @@
           if (!e.paid && e.type !== 'maternity') absentCount++;
       });
 
-      const eligible = window.hireAnniversaryOk(hire, Y + '-12-31');
+      const eligible = true;
       const quota = { vacation: eligible ? LEAVE_QUOTA.vacation : 0, personal: LEAVE_QUOTA.personal, medical: LEAVE_QUOTA.medical };
       let totalQuota = 0, usedTotal = 0, leftTotal = 0;
       ['vacation', 'personal', 'medical'].forEach(k => { totalQuota += quota[k]; usedTotal += Math.min(S[k].valid, quota[k]); leftTotal += Math.max(0, quota[k] - S[k].valid); });
