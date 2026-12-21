@@ -221,6 +221,63 @@
   .cal-day.cal-sub::before { content: ''; position: absolute; inset: 0; background: #0d6efd; clip-path: polygon(50% 4%, 97% 94%, 3% 94%); z-index: -1; }
   .cal-day.cal-sub:active { transform: scale(0.9); }
   .dark-mode .cal-day.cal-sub::before { background: #0a58ca; }
+
+  /* ★ စက်ရုံပေးနားရက် (Factory Rest Day) - Silver ★ */
+  .bg-silver { background-color: #c9ced3 !important; border-color: #9aa1a8 !important; }
+  .bg-silver .date-label { color: #1f2937 !important; }
+  .bg-silver .double-label { color: #374151 !important; font-weight: bold; }
+  .dark-mode .day-card.bg-silver { background-color: #5b6269 !important; border-color: #7b838b !important; }
+  .dark-mode .bg-silver .date-label, .dark-mode .bg-silver .double-label { color: #fff !important; }
+  .cal-day.cal-rest { background: linear-gradient(145deg, #e3e6e9, #b4bac0); color: #111 !important; font-weight: bold; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 6px rgba(120,128,136,0.5); border: 1px solid #9aa1a8; box-sizing: border-box; }
+  .cal-day.cal-rest:active { transform: scale(0.9); }
+  .dark-mode .cal-day.cal-rest { background: linear-gradient(145deg, #8b939a, #6a7077); color: #fff !important; border-color: #aab1b8; }
+  .cal-rest-legend { width: 22px; height: 22px; display: inline-block; border-radius: 50%; background: linear-gradient(145deg, #e3e6e9, #b4bac0); border: 1px solid #9aa1a8; box-sizing: border-box; }
+  .holiday-popup-desc { white-space: pre-line; }
+
+  /* ★ Calendar Controls (Admin) - သပ်ရပ်သော Form ★ */
+  .cal-form { display: grid; gap: 10px; }
+  .cal-form-row { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media(min-width: 480px) { .cal-form-row.two { grid-template-columns: 1fr 1fr; } }
+  .cal-field { display: block; width: 100%; min-width: 0; height: 44px; padding: 0 12px; box-sizing: border-box; border: 1px solid #ced4da; border-radius: 10px; background: #fff; color: #212529; font-size: 14px; font-family: inherit; font-weight: 600; outline: none; -webkit-appearance: none; appearance: none; text-align: left; line-height: 44px; }
+  .cal-field:focus { border-color: #17a2b8; box-shadow: 0 0 0 3px rgba(23,162,184,0.18); }
+  select.cal-field { padding-right: 34px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; text-overflow: ellipsis; }
+  input[type=date].cal-field { display: flex; align-items: center; line-height: normal; padding-top: 0; padding-bottom: 0; }
+  input[type=date].cal-field::-webkit-date-and-time-value { text-align: left; margin: 0; min-height: 1.2em; }
+  input[type=date].cal-field::-webkit-calendar-picker-indicator { opacity: 0.7; cursor: pointer; }
+  .cal-rest-opts { display: none; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cal-rest-opts.show { display: grid; }
+  .cal-chip { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 44px; box-sizing: border-box; border: 1px solid #ced4da; border-radius: 10px; background: #fff; font-size: 13px; font-weight: bold; color: #333; cursor: pointer; user-select: none; min-width: 0; }
+  .cal-chip input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: #6c757d; }
+  .cal-chip span { line-height: 1.2; }
+  .cal-form-actions { display: flex; gap: 10px; }
+  .cal-btn { height: 44px; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; padding: 0 18px; font-family: inherit; }
+  .cal-btn.save { flex: 1; background: #17a2b8; color: #fff; }
+  .cal-btn.cancel { display: none; background: #e9ecef; color: #495057; border: 1px solid #ced4da; }
+  .cal-btn.cancel.show { display: block; }
+
+  /* ★ စာရင်းတန်း (Edit / Del ခလုတ်များ တစ်ညီတည်း) ★ */
+  .manage-list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #e3e7ec; border-bottom: 1px solid #e3e7ec; font-size: 13px; background: #fff; margin-bottom: 8px; border-radius: 12px; }
+  .mli-info { flex: 1; min-width: 0; }
+  .mli-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+  .mli-date { color: #0d6efd; font-size: 14px; }
+  .mli-badge { font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+  .mli-badge.holiday { background: #fff3cd; color: #7a5c00; }
+  .mli-badge.double { background: #dbe8ff; color: #0a3d91; }
+  .mli-badge.substitute { background: #d6e6ff; color: #0a3d91; }
+  .mli-badge.restday { background: #e3e6e9; color: #3d444b; border: 1px solid #b4bac0; }
+  .mli-desc { margin-top: 4px; font-size: 12px; color: #555; line-height: 1.45; word-break: break-word; }
+  .mli-flags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; }
+  .mli-flag { font-size: 11px; font-weight: bold; padding: 1px 7px; border-radius: 6px; }
+  .mli-flag.ok { background: #d1e7dd; color: #0f5132; }
+  .mli-flag.no { background: #f8d7da; color: #842029; }
+  .manage-btn-group { display: flex; flex-direction: row; gap: 6px; flex-shrink: 0; }
+  .manage-btn-group button { width: 58px; height: 34px; padding: 0; border: none; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+  .manage-btn-group .btn-sm-edit { background: #ffc107; color: #000 !important; }
+  .manage-btn-group .btn-sm-del { background: #dc3545; color: #fff !important; }
+  .dark-mode .cal-field, .dark-mode .cal-chip { background: #2a2d31; color: #eee; border-color: #444; }
+  .dark-mode .manage-list-item { background: #25282c; border-color: #3a3f45; }
+  .dark-mode .mli-desc { color: #bbb; }
+  .dark-mode .btn-sm-edit { color: #000 !important; }
   .cal-sub-legend { width: 22px; height: 22px; display: inline-block; background: #0d6efd; clip-path: polygon(50% 5%, 96% 95%, 4% 95%); }
 
   /* ★ ခွင့်စာရင်း / ခွင့်အမျိုးအစား ★ */
@@ -469,6 +526,7 @@
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #6c757d;"><span data-i18n="absent">ပျက်ရက် (x)</span> <b id="absentCount">0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #d4a017;"><span data-i18n="holiday">ပိတ်ရက် (-)</span> <b id="holidayCount">0</b></div>
       <div id="rowSubDay" style="display:none; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #fd7e14;"><span data-i18n="subPayLbl">အစားထိုးရက် ရငွေ</span> <b id="subDayDisplay">0 / 0</b></div>
+      <div id="rowRestDay" style="display:none; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #6c757d;"><span data-i18n="restPayLbl">စက်ရုံနားရက် ရငွေ</span> <b id="restDayDisplay">0 / 0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #eee; color: #d35400;"><span data-i18n="medLeavePay">ဆေးခွင့် ရငွေ</span> <b id="medLeaveDisplay">0 / 0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:15px; border-bottom:2px solid #ccc; color: #8e44ad; padding-bottom: 8px;"><span data-i18n="pubHolPay">အစိုးရရုံးပိတ်ရက် ရငွေ</span> <b id="pubHolidayDisplay">0 / 0</b></div>
       <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; font-weight:bold; color: #333;"><span data-i18n="totalIncome">စုစုပေါင်း ဝင်ငွေ (Gross)</span> <b id="grossTotalDisplay">0 ฿</b></div>
@@ -573,11 +631,30 @@
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="background:#ffc107; width:22px; height:22px; border-radius:50%; display:inline-block;"></span><span data-i18n="holidayLbl">ပိတ်ရက်</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="background:#0d6efd; width:22px; height:22px; border-radius:50%; display:inline-block; outline:2px solid #dc3545; outline-offset:1px;"></span><span data-i18n="doubleLbl">နှစ်ဆရက်</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-sub-legend"></span><span data-i18n="subLegend">အပြာ ▲ (အစားထိုးရက်)</span></span>
+            <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-rest-legend"></span><span data-i18n="restLegend">Silver (စက်ရုံနားရက်)</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="color:#dc3545; font-size:16px;">●</span><span data-i18n="sundayLbl">တနင်္ဂနွေ</span></span>
         </div>
         <div id="adminCalendarControls" style="display:none;">
-            <div class="admin-manage-section"><h4 style="margin:0 0 10px 0; font-size:14px; color:#dc3545;">🔧 Calendar Controls</h4><div style="display:flex; gap:5px; margin-bottom:5px;"><select id="adminDateType" style="padding:6px; border-radius:4px; font-weight:bold;"><option value="holiday">🟨 Holiday</option><option value="double">🟦 Double Day</option><option value="substitute">🔷 Substitute Day (အစားထိုးရက်)</option></select><input type="date" id="adminNewDate" style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"></div><div style="display:flex; gap:5px;"><input type="text" id="adminNewDesc" placeholder="..." style="flex:1; padding:6px; border-radius:4px; border:1px solid #ccc;"><button class="interactive-btn" onclick="addAdminDate()" style="background:#17a2b8; color:white; border:none; padding:6px 15px; border-radius:4px; font-weight:bold;">Save</button></div></div>
-            <div class="admin-manage-section" style="max-height: 200px; overflow-y:auto;"><div id="adminManageList"></div></div>
+            <div class="admin-manage-section"><h4 style="margin:0 0 12px 0; font-size:14px; color:#dc3545;">🔧 Calendar Controls</h4>
+              <div class="cal-form">
+                <select id="adminDateType" class="cal-field" onchange="onAdminDateTypeChange()">
+                    <option value="holiday">🟨 ပိတ်ရက် (Holiday)</option>
+                    <option value="double">🟦 နှစ်ဆရက် (Double Day)</option>
+                    <option value="substitute">🔷 အစားထိုးရက် (Substitute)</option>
+                    <option value="restday">⬜ စက်ရုံပေးနားရက် (Rest Day)</option>
+                </select>
+                <input type="date" id="adminNewDate" class="cal-field">
+                <input type="text" id="adminNewDesc" class="cal-field" placeholder="အကြောင်းအရာ / Description">
+                <div class="cal-rest-opts" id="adminRestOpts">
+                    <label class="cal-chip"><input type="checkbox" id="adminRestBonus"><span>ရက်မှန်ကြေး ရမည်</span></label>
+                    <label class="cal-chip"><input type="checkbox" id="adminRestDaily"><span>Daily ကြေး ရမည်</span></label>
+                </div>
+                <div class="cal-form-actions">
+                    <button class="cal-btn cancel interactive-btn" id="adminCalCancelBtn" onclick="cancelAdminEdit()">Cancel</button>
+                    <button class="cal-btn save interactive-btn" id="adminCalSaveBtn" onclick="addAdminDate()">Save</button>
+                </div>
+              </div></div>
+            <div class="admin-manage-section" style="max-height: 280px; overflow-y:auto; padding: 10px;"><div id="adminManageList"></div></div>
         </div>
         <div id="yearCalendarContainer" class="year-calendar-grid"></div>
     </div>
@@ -980,6 +1057,10 @@
   Object.assign(translations.en, { medLeavePay: "Paid Leave Pay", subPayLbl: "Substitute Day Pay", slipSub: "Substitute Day", subLegend: "Blue ▲ (Substitute Day)", leaveSummaryMenu: "Leave Summary", leaveInfoMenu: "Leave Types Info", hireLbl: "Hire Date (for leave calculation)" });
   Object.assign(translations.th, { medLeavePay: "ค่าจ้างวันลา", subPayLbl: "ค่าจ้างวันหยุดชดเชย", slipSub: "วันหยุดชดเชย", subLegend: "สามเหลี่ยมน้ำเงิน (วันหยุดชดเชย)", leaveSummaryMenu: "สรุปวันลา", leaveInfoMenu: "ประเภทการลา", hireLbl: "วันเริ่มงาน (สำหรับคำนวณวันลา)" });
   Object.assign(translations.kh, { medLeavePay: "ប្រាក់ច្បាប់ឈប់សម្រាក", subPayLbl: "ប្រាក់ថ្ងៃឈប់ជំនួស", slipSub: "ថ្ងៃឈប់ជំនួស", subLegend: "ត្រីកោណខៀវ ▲ (ថ្ងៃឈប់ជំនួស)", leaveSummaryMenu: "បញ្ជីច្បាប់ / សរុប", leaveInfoMenu: "ប្រភេទច្បាប់ឈប់សម្រាក", hireLbl: "ថ្ងៃចូលធ្វើការ (សម្រាប់គណនាច្បាប់)" });
+  Object.assign(translations.my, { restLegend: "ငွေရောင် (စက်ရုံနားရက်)", restDefault: "စက်ရုံပေးနားရက်", restShort: "စက်ရုံနား", restPayLbl: "စက်ရုံနားရက် ရငွေ", slipRest: "စက်ရုံနားရက်", restBonusLbl: "ရက်မှန်ကြေး", restDailyLbl: "Daily ကြေး", restYes: "ရမည်", restNo: "မရပါ", restWorkNote: "မနားဘဲ အလုပ်ဆင်းလျှင် ပုံမှန်လစာသာ ရမည် (နှစ်ဆမရ)" });
+  Object.assign(translations.en, { restLegend: "Silver (Factory Rest Day)", restDefault: "Factory Rest Day", restShort: "Rest Day", restPayLbl: "Factory Rest Day Pay", slipRest: "Factory Rest Day", restBonusLbl: "Attendance Bonus", restDailyLbl: "Daily Pay", restYes: "Yes", restNo: "No", restWorkNote: "If you work on this day you are paid the normal rate (no double pay)" });
+  Object.assign(translations.th, { restLegend: "สีเงิน (วันหยุดโรงงาน)", restDefault: "วันหยุดโรงงาน", restShort: "หยุดโรงงาน", restPayLbl: "ค่าจ้างวันหยุดโรงงาน", slipRest: "วันหยุดโรงงาน", restBonusLbl: "เบี้ยขยัน", restDailyLbl: "ค่าแรงรายวัน", restYes: "ได้รับ", restNo: "ไม่ได้รับ", restWorkNote: "หากมาทำงานในวันนี้ จะได้ค่าแรงปกติ (ไม่ได้สองเท่า)" });
+  Object.assign(translations.kh, { restLegend: "ប្រាក់ (ថ្ងៃសម្រាករោងចក្រ)", restDefault: "ថ្ងៃសម្រាករោងចក្រ", restShort: "សម្រាករោងចក្រ", restPayLbl: "ប្រាក់ថ្ងៃសម្រាករោងចក្រ", slipRest: "ថ្ងៃសម្រាករោងចក្រ", restBonusLbl: "ប្រាក់រង្វាន់វត្តមាន", restDailyLbl: "ប្រាក់ប្រចាំថ្ងៃ", restYes: "បាន", restNo: "មិនបាន", restWorkNote: "បើធ្វើការថ្ងៃនេះ ទទួលបានប្រាក់ធម្មតា (មិនទ្វេដង)" });
 
   // ★ ဘာသာစကား ထပ်ဖြည့်ချက် (Menu / Modal / Alert / Export) — my · en · th · kh ★
   Object.assign(translations.my, {
@@ -995,9 +1076,7 @@
   });
   Object.assign(translations.en, {
       menuPhotoNew: "Upload New Photo", menuPhotoDel: "Remove Photo", transportHide: "Hide Transport", transportShow: "Show Transport",
-      cropTitle: "Crop & Upload", cropClose: "Close", cropUpload: "Upload",
-      startDate: "Start Date", endDate: "End Date", sundayLbl: "Sunday",
-      noneOpt: "None", customOpt: "✏️ Custom", amountPh: "Enter amount",
+      cropTitle: "Crop &       noneOpt: "None", customOpt: "✏️ Custom", amountPh: "Enter amount",
       pubHolShort: "Paid Hol", holidayDefault: "Holiday", subDefault: "Substitute Day",
       msgPhotoBig: "⚠️ The image is larger than 5MB.\nPlease choose a smaller image.", msgPhotoDone: "✅ Profile photo uploaded!",
       confirmPhotoDel: "Remove your profile photo?", confirmLogout: "Are you sure you want to log out?",
@@ -1761,15 +1840,69 @@
 
   window.closeAnnouncement = () => { document.getElementById('announcementModal').style.display = 'none'; };
 
-  window.addAdminDate = () => { let date = document.getElementById('adminNewDate').value; let type = document.getElementById('adminDateType').value; let desc = document.getElementById('adminNewDesc').value; if(!date) return showCustomAlert("Select Date!"); if(type === 'holiday' && !desc) return showCustomAlert("Enter holiday description!"); let dataToSave = type === 'holiday' ? { type: 'holiday', desc: desc } : (type === 'substitute' ? { type: 'substitute', desc: desc || 'အစားထိုးရက်' } : { type: 'double', desc: desc || 'Double' }); set(ref(db, 'globalCalendar/' + date), dataToSave).then(() => { document.getElementById('adminNewDate').value = ''; document.getElementById('adminNewDesc').value = ''; let savedYear = parseInt(date.split('-')[0]); if (savedYear >= CALENDAR_START_YEAR && savedYear <= getCalMaxYear() && savedYear !== calViewYear) { calViewYear = savedYear; renderYearCalendar(); } }); };
-  window.deleteAdminDate = (dateKey) => { if(confirm("Are you sure?")) remove(ref(db, 'globalCalendar/' + dateKey)); };
-  window.editAdminDate = (dateKey) => { let currentData = globalCalendar[dateKey]; let newDesc = prompt("Edit Description:", currentData.desc || ""); if(newDesc !== null && newDesc.trim() !== "") set(ref(db, 'globalCalendar/' + dateKey), { type: currentData.type, desc: newDesc }); };
+  window._calEditKey = null;
+  const _isCalAdmin = () => (typeof currentUser !== 'undefined' && currentUser && currentUser.email === ADMIN_EMAIL);
+  window.onAdminDateTypeChange = () => {
+      let t = document.getElementById('adminDateType').value;
+      document.getElementById('adminRestOpts').classList.toggle('show', t === 'restday');
+  };
+  window.cancelAdminEdit = () => {
+      window._calEditKey = null;
+      document.getElementById('adminNewDate').value = ''; document.getElementById('adminNewDesc').value = '';
+      document.getElementById('adminRestBonus').checked = false; document.getElementById('adminRestDaily').checked = false;
+      document.getElementById('adminCalSaveBtn').innerText = 'Save';
+      document.getElementById('adminCalCancelBtn').classList.remove('show');
+  };
+  window.addAdminDate = () => {
+      if (!_isCalAdmin()) return showCustomAlert("Admin only!");
+      let date = document.getElementById('adminNewDate').value; let type = document.getElementById('adminDateType').value; let desc = document.getElementById('adminNewDesc').value.trim();
+      if(!date) return showCustomAlert("Select Date!");
+      if(type === 'holiday' && !desc) return showCustomAlert("Enter holiday description!");
+      let dataToSave;
+      if (type === 'holiday') dataToSave = { type: 'holiday', desc: desc };
+      else if (type === 'substitute') dataToSave = { type: 'substitute', desc: desc || 'အစားထိုးရက်' };
+      else if (type === 'restday') dataToSave = { type: 'restday', desc: desc || 'စက်ရုံပေးနားရက်', bonusOk: document.getElementById('adminRestBonus').checked, dailyOk: document.getElementById('adminRestDaily').checked };
+      else dataToSave = { type: 'double', desc: desc || 'Double' };
+      let oldKey = window._calEditKey;
+      let ops = [set(ref(db, 'globalCalendar/' + date), dataToSave)];
+      if (oldKey && oldKey !== date) ops.push(remove(ref(db, 'globalCalendar/' + oldKey)));
+      Promise.all(ops).then(() => {
+          window.cancelAdminEdit();
+          let savedYear = parseInt(date.split('-')[0]); if (savedYear >= CALENDAR_START_YEAR && savedYear <= getCalMaxYear() && savedYear !== calViewYear) { calViewYear = savedYear; renderYearCalendar(); }
+      });
+  };
+  window.deleteAdminDate = (dateKey) => { if(!_isCalAdmin()) return; if(confirm("Are you sure?")) { if (window._calEditKey === dateKey) window.cancelAdminEdit(); remove(ref(db, 'globalCalendar/' + dateKey)); } };
+  window.editAdminDate = (dateKey) => {
+      if(!_isCalAdmin()) return;
+      let d = globalCalendar[dateKey]; if(!d) return;
+      window._calEditKey = dateKey;
+      document.getElementById('adminDateType').value = d.type;
+      document.getElementById('adminNewDate').value = dateKey;
+      document.getElementById('adminNewDesc').value = d.desc || '';
+      document.getElementById('adminRestBonus').checked = !!d.bonusOk;
+      document.getElementById('adminRestDaily').checked = !!d.dailyOk;
+      window.onAdminDateTypeChange();
+      document.getElementById('adminCalSaveBtn').innerText = 'Update';
+      document.getElementById('adminCalCancelBtn').classList.add('show');
+      let box = document.getElementById('adminCalendarControls'); if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   function renderAdminManageList() {
       let html = ''; let dates = Object.keys(globalCalendar).filter(k => k.startsWith(calViewYear + '-')).sort();
+      const badgeMap = { holiday: ['holiday','🟨 Holiday'], double: ['double','🟦 Double'], substitute: ['substitute','🔷 Substitute'], restday: ['restday','⬜ Rest Day'] };
+      const esc = (t) => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       if(dates.length === 0) { html = '<div style="padding:10px; text-align:center; font-size:12px; color:#666;">No Records (' + calViewYear + ').</div>'; } 
       else {
-          dates.forEach(d => { let data = globalCalendar[d]; let dObj = new Date(d); let displayDate = `${dObj.getDate()}/${dObj.getMonth()+1}/${dObj.getFullYear()}`; let badge = data.type === 'holiday' ? '🟨 Holiday' : (data.type === 'substitute' ? '🔷 Substitute' : '🟦 Double'); let desc = data.desc ? ` - ${data.desc}` : ''; html += `<div class="manage-list-item"><div><b style="color:#007bff;">${displayDate}</b> <span style="font-size:11px; margin-left:5px;">(${badge}${desc})</span></div><div class="manage-btn-group"><button class="btn-sm-edit interactive-btn" onclick="editAdminDate('${d}')">Edit</button><button class="btn-sm-del interactive-btn" onclick="deleteAdminDate('${d}')">Del</button></div></div>`; });
+          dates.forEach(d => {
+              let data = globalCalendar[d]; let dObj = new Date(d + 'T00:00:00'); let displayDate = `${dObj.getDate()}/${dObj.getMonth()+1}/${dObj.getFullYear()}`;
+              let bm = badgeMap[data.type] || badgeMap.double;
+              let desc = data.desc ? `<div class="mli-desc">${esc(data.desc)}</div>` : '';
+              let flags = '';
+              if (data.type === 'restday') {
+                  flags = `<div class="mli-flags"><span class="mli-flag ${data.bonusOk ? 'ok' : 'no'}">ရက်မှန်ကြေး ${data.bonusOk ? 'ရ' : 'မရ'}</span><span class="mli-flag ${data.dailyOk ? 'ok' : 'no'}">Daily ကြေး ${data.dailyOk ? 'ရ' : 'မရ'}</span></div>`;
+              }
+              html += `<div class="manage-list-item"><div class="mli-info"><div class="mli-top"><b class="mli-date">${displayDate}</b><span class="mli-badge ${bm[0]}">${bm[1]}</span></div>${desc}${flags}</div><div class="manage-btn-group"><button class="btn-sm-edit interactive-btn" onclick="editAdminDate('${d}')">Edit</button><button class="btn-sm-del interactive-btn" onclick="deleteAdminDate('${d}')">Del</button></div></div>`;
+          });
       }
       document.getElementById('adminManageList').innerHTML = html;
   }
@@ -2121,6 +2254,12 @@
                       let safeSub = subDesc.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ').replace(/\r/g, '');
                       onClick = `onclick="window.showHolidayInfo('${safeSub}', '${dateKey}')"`;
                   }
+                  else if(calData.type === 'restday') {
+                      classes += ' cal-rest';
+                      let rDesc = (calData.desc && calData.desc.trim() !== '') ? calData.desc : tx('restDefault');
+                      let safeRest = rDesc.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ').replace(/\r/g, '');
+                      onClick = `onclick="window.showHolidayInfo('${safeRest}', '${dateKey}')"`;
+                  }
                   else if(calData.type === 'double') { 
                       classes += ' cal-double'; 
                       if(isSat) classes += ' double-saturday'; 
@@ -2170,7 +2309,7 @@
       let dateStr = `${dateObj.getDate()} ${monthName} ${dateObj.getFullYear()} (${dayName})`;
 
       let displayDesc = desc;
-      let _defaults = ['holidayDefault', 'subDefault'].map(k => tx(k));
+      let _defaults = ['holidayDefault', 'subDefault', 'restDefault'].map(k => tx(k));
       if (currentLang !== 'my' && desc && desc.trim() !== '' && !_defaults.includes(desc)) {
           try {
               let url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=my&tl=${currentLang}&dt=t&q=${encodeURIComponent(desc)}`;
@@ -2181,6 +2320,10 @@
       }
 
       document.getElementById('holidayPopupDate').innerText = dateStr;
+      { let cd = globalCalendar[dateKey];
+        if (cd && cd.type === 'restday') {
+            displayDesc += `\n\n${tx('restBonusLbl')}: ${cd.bonusOk ? '✅ ' + tx('restYes') : '❌ ' + tx('restNo')}\n${tx('restDailyLbl')}: ${cd.dailyOk ? '✅ ' + tx('restYes') : '❌ ' + tx('restNo')}\n\n${tx('restWorkNote')}`;
+        } }
       document.getElementById('holidayPopupDesc').innerText = displayDesc;
       document.getElementById('holidayInfoModal').style.display = 'flex';
   };
@@ -2273,7 +2416,8 @@
           let calData = globalCalendar[key];
           let isAdminHoliday = calData && calData.type === 'holiday';
           let isAdminSubG = calData && calData.type === 'substitute';
-          let isHolidayOrSun = isSun || isAdminHoliday || isAdminSubG; 
+          let isAdminRestG = calData && calData.type === 'restday';
+          let isHolidayOrSun = isSun || isAdminHoliday || isAdminSubG || isAdminRestG; 
           
           let div = document.createElement('div'); div.className = 'day-card';
           if (key === _todayKey) div.classList.add('today-card');
@@ -2303,7 +2447,7 @@
       
       if (appData.attendance) {
           document.querySelectorAll('.day-card').forEach(card => {
-              let dKey = card.getAttribute('data-real-date'); let d = appData.attendance[dKey]; let cData = globalCalendar[dKey]; let isAdminHoliday = cData && (cData.type === 'holiday' || cData.type === 'substitute');
+              let dKey = card.getAttribute('data-real-date'); let d = appData.attendance[dKey]; let cData = globalCalendar[dKey]; let isAdminHoliday = cData && (cData.type === 'holiday' || cData.type === 'substitute' || cData.type === 'restday');
               if (d) { 
                   card.querySelector('.shift-select').value = d.shift || 'day'; 
                   let savedStatus = d.status || '';
@@ -2360,6 +2504,7 @@
       const rate = parseFloat(document.getElementById('otRate').value) || 0; 
       const bonusSetting = parseFloat(document.getElementById('attBonusSetting').value) || 0;
       
+      let restPayCount=0, restPay=0;
       let work=0, normalWorkDays=0, double=0, doubleExtraPay=0, absentUnpaid=0, medLeaveCount=0, medLeavePay=0, subCount=0, subPay=0, bonusAbsent=0, holiday=0, pubHolCount=0, pubHolPay=0, night=0, otDays=0, normalOtDays=0, total=0, transport=0, nightPay=0; 
       let lastFilledShift = 'day'; let slipBasicSalary = 0; 
       let ot15Hrs = 0, ot20Hrs = 0; let ot15Pay = 0, ot20Pay = 0;
@@ -2368,7 +2513,7 @@
 
       document.querySelectorAll('.day-card').forEach(c => {
           let dateKey = c.getAttribute('data-real-date'); let calData = globalCalendar[dateKey]; 
-          let isAdminDouble = calData && calData.type === 'double'; let isAdminHoliday = calData && calData.type === 'holiday'; let isAdminSub = calData && calData.type === 'substitute';
+          let isAdminDouble = calData && calData.type === 'double'; let isAdminHoliday = calData && calData.type === 'holiday'; let isAdminSub = calData && calData.type === 'substitute'; let isAdminRest = calData && calData.type === 'restday';
           let shift = c.querySelector('.shift-select').value; let status = c.querySelector('.status-select').value; 
           let leaveSelect = c.querySelector('.leave-select'); let otSelect = c.querySelector('.ot-select'); let otInput = c.querySelector('.ot-hours'); 
           let otStatus = otSelect.value; let otVal = parseFloat(otInput.value) || 0; 
@@ -2385,6 +2530,13 @@
 
           if (status === '-') {
               if (isAdminHoliday) { pubHolCount++; pubHolPay += wage; dPay = wage; total += dPay; doubleLbl.innerText = tx('pubHolShort'); info.innerHTML = `${dPay}฿`; c.classList.add('bg-yellow'); } 
+              else if (isAdminRest) {
+                  /* ★ စက်ရုံပေးနားရက် (Silver): Admin သတ်မှတ်ချက်အတိုင်း Daily ကြေး / ရက်မှန်ကြေး ★ */
+                  if (calData.dailyOk) { restPayCount++; restPay += wage; dPay = wage; total += dPay; info.innerHTML = `${dPay}฿`; }
+                  else { holiday++; info.innerHTML = "-"; }
+                  if (!calData.bonusOk) bonusAbsent++;
+                  doubleLbl.innerText = tx('restShort'); c.classList.add('bg-silver');
+              }
               else if (isAdminSub) { /* ★ အစားထိုးရက် မဆင်းရင် Daily ကြေးမရ၊ ပုံမှန်ပိတ်ရက် ★ */ holiday++; info.innerHTML = "-"; doubleLbl.innerText = LT().subDay; c.classList.add('bg-orange'); }
               else { holiday++; info.innerHTML = "-"; c.classList.add(isSun ? 'bg-red' : 'bg-yellow'); doubleLbl.innerText = ''; }
           } else if (status === '✓') {
@@ -2393,7 +2545,7 @@
                   double++; doubleLbl.innerText = '★ 2X'; c.classList.add('bg-blue'); if(isSat) c.classList.add('double-saturday'); 
                   ot20Hrs += 8; let base20Pay = 8 * rate20; dPay += base20Pay; ot20Pay += base20Pay; 
               } else { 
-                  normalWorkDays++; dPay += wage; doubleLbl.innerText = ''; c.classList.add(shift === 'night' ? 'bg-dark-gray' : 'bg-green'); 
+                  normalWorkDays++; dPay += wage; doubleLbl.innerText = isAdminRest ? tx('restShort') : ''; c.classList.add(shift === 'night' ? 'bg-dark-gray' : 'bg-green'); 
               }
               
               // ★ Transport Logic based on Toggle ★
@@ -2430,7 +2582,7 @@
               c.classList.add('bg-gray');
           } else { 
               dPay = 0; otVal = 0; info.innerHTML = "-"; 
-              if (isAdminDouble) { c.classList.add('bg-blue'); doubleLbl.innerText = '★ 2X'; if (isSat) c.classList.add('double-saturday'); } else if (isAdminSub) { c.classList.add('bg-orange'); doubleLbl.innerText = LT().subDay; } else { doubleLbl.innerText = ''; }
+              if (isAdminDouble) { c.classList.add('bg-blue'); doubleLbl.innerText = '★ 2X'; if (isSat) c.classList.add('double-saturday'); } else if (isAdminSub) { c.classList.add('bg-orange'); doubleLbl.innerText = LT().subDay; } else if (isAdminRest) { c.classList.add('bg-silver'); doubleLbl.innerText = tx('restShort'); } else { doubleLbl.innerText = ''; }
           }
           c.setAttribute('data-total', dPay); c.setAttribute('data-ot', otVal);
       });
@@ -2457,7 +2609,7 @@
       
       let ssoBaseAmount = 0;
       if (window.ssoConfig.basic) ssoBaseAmount += combinedBasicSalary;
-      if (window.ssoConfig.pubHol) ssoBaseAmount += pubHolPay + subPay;
+      if (window.ssoConfig.pubHol) ssoBaseAmount += pubHolPay + subPay + restPay;
       if (window.ssoConfig.night) ssoBaseAmount += nightPay;
       if (window.ssoConfig.food) ssoBaseAmount += lunchAllowance;
 
@@ -2466,7 +2618,7 @@
       ssoDeduction = Math.min(ssoDeduction, 750); 
       let netSalary = total - ssoDeduction;
 
-      window.currentSlipData = { combinedBasicSalary: combinedBasicSalary, lunchFood: lunchAllowance, transport: transport, bonus: finalBonus, perfFee: perfFeeTotal, perfRate: perfFeeRate, posFee: posFeeTotal, doubleDayExtraPay: doubleExtraPay, otFood: otFoodAllowance, ot15Hrs: ot15Hrs, ot15Pay: ot15Pay, ot20Hrs: ot20Hrs, ot20Pay: ot20Pay, nightAll: nightPay, pubHolPay: pubHolPay, subPay: subPay, medLeavePay: medLeavePay, gross: total, sso: ssoDeduction, net: netSalary, workDays: work, period: document.getElementById('selectedMonth').value };
+      window.currentSlipData = { combinedBasicSalary: combinedBasicSalary, lunchFood: lunchAllowance, transport: transport, bonus: finalBonus, perfFee: perfFeeTotal, perfRate: perfFeeRate, posFee: posFeeTotal, doubleDayExtraPay: doubleExtraPay, otFood: otFoodAllowance, ot15Hrs: ot15Hrs, ot15Pay: ot15Pay, ot20Hrs: ot20Hrs, ot20Pay: ot20Pay, nightAll: nightPay, pubHolPay: pubHolPay, subPay: subPay, restPay: restPay, restCount: restPayCount, medLeavePay: medLeavePay, gross: total, sso: ssoDeduction, net: netSalary, workDays: work, period: document.getElementById('selectedMonth').value };
 
       let uDay = currentLang === 'my' ? 'ရက်' : (currentLang === 'th' ? 'วัน' : (currentLang === 'kh' ? 'ថ្ងៃ' : 'Days')); let uHr = currentLang === 'my' ? 'နာရီ' : (currentLang === 'th' ? 'ชม.' : (currentLang === 'kh' ? 'ម៉ោង' : 'Hrs'));
       document.getElementById('workCount').innerText = `${work} ${uDay} / ${work*8} ${uHr}`; 
@@ -2480,6 +2632,7 @@
 
       
       document.getElementById('transportDisplay').innerText = `${transport.toLocaleString()} ฿`; 
+      { let rr = document.getElementById('rowRestDay'); if (rr) { rr.style.display = restPayCount > 0 ? 'flex' : 'none'; document.getElementById('restDayDisplay').innerText = `${restPayCount} ${uDay} / ${restPay.toLocaleString()} ฿`; } }
       { let rs = document.getElementById('rowSubDay'); if (rs) { rs.style.display = subCount > 0 ? 'flex' : 'none'; document.getElementById('subDayDisplay').innerText = `${subCount} ${uDay} / ${subPay.toLocaleString()} ฿`; } }
       document.getElementById('absentCount').innerText = `${absentUnpaid} ${uDay}`; document.getElementById('holidayCount').innerText = `${holiday} ${uDay}`; document.getElementById('medLeaveDisplay').innerText = `${medLeaveCount} ${uDay} / ${medLeavePay.toLocaleString()} ฿`; document.getElementById('pubHolidayDisplay').innerText = `${pubHolCount} ${uDay} / ${pubHolPay.toLocaleString()} ฿`; document.getElementById('nightShiftDisplay').innerText = `${night} ${uDay}`; document.getElementById('nightAllowanceDisplay').innerText = `${nightPay.toLocaleString()} ฿`; document.getElementById('grossTotalDisplay').innerText = `${total.toLocaleString()} ฿`; document.getElementById('ssoDisplay').innerText = `- ${ssoDeduction.toLocaleString()} ฿`; document.getElementById('grandTotal').innerText = `${netSalary.toLocaleString()} ฿`;
       
@@ -2571,6 +2724,7 @@
                         <tr><th style="padding: 6px; background: #f8f9fa; border-bottom: 1px solid #ccc; text-align:left;">${l.slipIncome}</th><th style="padding: 6px; background: #f8f9fa; border-bottom: 1px solid #ccc; text-align:right;">${l.slipAmount}</th></tr>
                         <tr><td style="padding: 4px 6px;">${l.slipBasic}</td><td style="padding: 4px 6px; text-align:right;">${d.combinedBasicSalary.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>
                         <tr><td style="padding: 4px 6px;">${l.slipPubHol}</td><td style="padding: 4px 6px; text-align:right;">${d.pubHolPay.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>
+                        ${d.restPay > 0 ? `<tr><td style="padding: 4px 6px;">${l.slipRest}</td><td style="padding: 4px 6px; text-align:right;">${d.restPay.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>` : ''}
                         ${d.subPay > 0 ? `<tr><td style="padding: 4px 6px;">${l.slipSub}</td><td style="padding: 4px 6px; text-align:right;">${d.subPay.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>` : ''}
                         <tr><td style="padding: 4px 6px;">${l.slipFood}</td><td style="padding: 4px 6px; text-align:right;">${d.lunchFood.toLocaleString(undefined, {minimumFractionDigits: 2})}</td></tr>
                         ${transRowHtml}
@@ -2647,7 +2801,7 @@
                       : (uData.settings.attBonusSetting ? parseInt(uData.settings.attBonusSetting) : 0);
 
                   let baseHourRate = otRate / 1.5; let rate20 = baseHourRate * 2;
-                  let uWork = 0, normalWorkDays = 0, uAbsent = 0, uMedCount=0, uBonusAbs=0, uSubPay=0, uDouble = 0, uTotalPay = 0, slipBasicSalary=0, pubHolPay=0, medLeavePay=0;
+                  let uWork = 0, normalWorkDays = 0, uAbsent = 0, uMedCount=0, uBonusAbs=0, uSubPay=0, uRestPay=0, uDouble = 0, uTotalPay = 0, slipBasicSalary=0, pubHolPay=0, medLeavePay=0;
                   let uOt15Hrs = 0, uOt20Hrs = 0;
                   let uNightPay = 0;
                   const uLedger = window.computeLeaveLedger(uData.attendance || {}, (uData.settings && uData.settings.hireDate) || '');
@@ -2657,11 +2811,11 @@
                       while(cur <= endD) {
                           let dateKey = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
                           let record = uData.attendance[dateKey]; let calData = globalCalendar[dateKey];
-                          let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday'; let isAdminSub = calData?.type === 'substitute';
+                          let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday'; let isAdminSub = calData?.type === 'substitute'; let isAdminRest = calData?.type === 'restday';
                           let isSun = cur.getDay() === 0; let isSat = cur.getDay() === 6;
                           let isSpecialDay = isSun || isAdminDouble || isAdminHoliday || isAdminSub;
 
-                          let status = record ? record.status : ''; if(status === '' && (isAdminHoliday || isAdminSub)) status = '-';
+                          let status = record ? record.status : ''; if(status === '' && (isAdminHoliday || isAdminSub || isAdminRest)) status = '-';
                           let shift = record ? (record.shift || 'day') : 'day';
                           let leaveType = record ? (record.leaveType || 'unpaid') : 'unpaid';
                           let otStatus = record ? (record.ot || 'no') : 'no';
@@ -2671,6 +2825,7 @@
 
                           if (status === '-') {
                               if (isAdminHoliday) { uTotalPay += wage; pubHolPay += wage; } /* အစားထိုးရက် မဆင်းရင် လစာမရ */
+                              else if (isAdminRest) { if (calData.dailyOk) { uTotalPay += wage; uRestPay += wage; } if (!calData.bonusOk) uBonusAbs++; }
                           } else if (status === '✓') {
                               uWork++;
                               if (isSpecialDay) { uDouble++; dPay += (8 * rate20); uOt20Hrs += 8; }
@@ -2719,7 +2874,7 @@
 
                   let ssoBaseAmount = 0;
                   if (uSsoCfg.basic) ssoBaseAmount += combinedBasicSalary;
-                  if (uSsoCfg.pubHol) ssoBaseAmount += pubHolPay + uSubPay;
+                  if (uSsoCfg.pubHol) ssoBaseAmount += pubHolPay + uSubPay + uRestPay;
                   if (uSsoCfg.night) ssoBaseAmount += uNightPay;
                   if (uSsoCfg.food) ssoBaseAmount += regularFoodAllowance;
 
@@ -2803,6 +2958,7 @@
               if (statusVal === '-') {
                   displayShift = 'All'; displayStatus = 'Holiday';
                   if (isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; } else if (calData?.type === 'substitute') { displayStatus = 'Substitute Day'; }
+                  else if (calData?.type === 'restday') { displayStatus = 'Factory Rest Day'; if (!calData.bonusOk) expBonusAbs++; }
               } else if (statusVal === '✓') displayStatus = 'Present';
               else if (statusVal === 'x') { let _L = (window._exLedger || {})[rDate]; displayStatus = (leaveVal === 'unpaid') ? 'Absent' : ((_L && _L.paid) ? ({vacation:'Vacation Leave', personal:'Personal Leave', medical:'Sick Leave', maternity:'Maternity Leave'}[leaveVal] || 'Leave') : ({vacation:'Vacation (Unpaid)', personal:'Personal (Unpaid)', medical:'Sick (Unpaid)', maternity:'Maternity (Unpaid)'}[leaveVal] || 'Absent')); }
               else displayStatus = '-';
@@ -2933,7 +3089,7 @@
               let calData = globalCalendar[rDate]; let isAdminDouble = calData?.type === 'double'; let isAdminHoliday = calData?.type === 'holiday'; let isAdminSub = calData?.type === 'substitute';
               let displayShift = shiftVal === 'day' ? 'Day' : 'Night'; let displayStatus = statusVal; 
               
-              if(statusVal === '-') { displayShift = 'All'; displayStatus = 'Holiday'; if(isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; } } 
+              if(statusVal === '-') { displayShift = 'All'; displayStatus = 'Holiday'; if(isAdminHoliday) { expPubHolCount++; expPubHolPay += wage; } else if (calData?.type === 'restday') { displayStatus = 'Factory Rest Day'; if (!calData.bonusOk) expBonusAbs++; } } 
               else if (statusVal === '✓') displayStatus = 'Present'; 
               else if (statusVal === 'x') { let _L = (window._exLedger || {})[rDate]; displayStatus = (leaveVal === 'unpaid') ? 'Absent' : ((_L && _L.paid) ? ({vacation:'Vacation Leave', personal:'Personal Leave', medical:'Sick Leave', maternity:'Maternity Leave'}[leaveVal] || 'Leave') : ({vacation:'Vacation (Unpaid)', personal:'Personal (Unpaid)', medical:'Sick (Unpaid)', maternity:'Maternity (Unpaid)'}[leaveVal] || 'Absent')); } 
               else displayStatus = '-'; 
@@ -3009,7 +3165,7 @@
               let d = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
               let rec = uData.attendance[d]; 
               let calData = globalCalendar[d];
-              let isAdminHoliday = calData && calData.type === 'holiday';
+              let isAdminHoliday = calData && (calData.type === 'holiday' || calData.type === 'restday');
               
               if(rec && rec.status) { 
                   hasRecords = true; 
@@ -3017,14 +3173,14 @@
                   let shiftStr = rec.shift === 'day' ? '☀️ နေ့' : '🌙 ည'; let statusStr = rec.status; 
                   if(rec.status === '✓') statusStr = '<span style="color:#198754; font-weight:bold;">✓ ဆင်း</span>'; 
                   else if(rec.status === 'x') { let _tp = rec.leaveType || 'unpaid'; let _L = uLedgerD[d]; statusStr = (_tp === 'unpaid') ? '<span style="color:#dc3545; font-weight:bold;">x ပျက်</span>' : `<span style="color:${(_L && _L.paid) ? '#fd7e14' : '#dc3545'}; font-weight:bold;">+ ${leaveTx.my.short[_tp]}${(_L && _L.paid) ? '' : ' ⚠️'}</span>`; } 
-                  else if(rec.status === '-') { statusStr = (calData && calData.type === 'substitute') ? 'အစားထိုးရက်' : 'ပိတ်ရက်'; shiftStr = '-'; } 
+                  else if(rec.status === '-') { statusStr = (calData && calData.type === 'substitute') ? 'အစားထိုးရက်' : ((calData && calData.type === 'restday') ? 'စက်ရုံနားရက်' : 'ပိတ်ရက်'); shiftStr = '-'; } 
                   
                   let ot = rec.ot === 'yes' ? (rec.otHours || "0") : "0"; let isWorking = (rec.status === '✓'); let displayOt = (ot === "0" || ot === 0 || !isWorking) ? "-" : (ot + " နာရီ");
                   html += `<tr><td>${displayDate}</td><td>${shiftStr}</td><td>${statusStr}</td><td>${displayOt}</td></tr>`; 
               } else if (isAdminHoliday) {
                   hasRecords = true;
                   let displayDate = `${cur.getDate()}/${cur.getMonth()+1}/${cur.getFullYear()}`;
-                  html += `<tr><td>${displayDate}</td><td>-</td><td>ပိတ်ရက်</td><td>-</td></tr>`;
+                  html += `<tr><td>${displayDate}</td><td>-</td><td>${calData.type === 'restday' ? 'စက်ရုံနားရက်' : 'ပိတ်ရက်'}</td><td>-</td></tr>`;
               }
               cur.setDate(cur.getDate()+1);
           } 
