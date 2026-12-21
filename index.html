@@ -633,6 +633,7 @@
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-sub-legend"></span><span data-i18n="subLegend">အပြာ ▲ (အစားထိုးရက်)</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-rest-legend"></span><span data-i18n="restLegend">Silver (စက်ရုံနားရက်)</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="color:#dc3545; font-size:16px;">●</span><span data-i18n="sundayLbl">တနင်္ဂနွေ</span></span>
+            <span style="flex-basis:100%; text-align:center; font-size:10px; color:#9aa0a6;">build 2026-12-21-c</span>
         </div>
         <div id="adminCalendarControls" style="display:none;">
             <div class="admin-manage-section"><h4 style="margin:0 0 12px 0; font-size:14px; color:#dc3545;">🔧 Calendar Controls</h4>
@@ -2420,7 +2421,8 @@
           let calData = globalCalendar[key];
           let isAdminHoliday = calData && calData.type === 'holiday';
           let isAdminSubG = calData && calData.type === 'substitute';
-          let isAdminRestG = calData && calData.type === 'restday';
+          let isAdminRestG = calData && calData.type === 'restday'; let isAdminDoubleG = calData && calData.type === 'double';
+          let showHolOpt = isSun || isAdminHoliday || isAdminSubG || isAdminDoubleG; /* ပိတ်ရက် option = တနင်္ဂနွေ + Admin ထည့်သောရက် (စက်ရုံနားရက် မပါ) */
           let isHolidayOrSun = isSun || isAdminHoliday || isAdminSubG; 
           
           let div = document.createElement('div'); div.className = 'day-card';
@@ -2432,10 +2434,10 @@
             <div class="double-label" style="font-size: 10px; color: #0d6efd; font-weight: bold; margin-bottom: 2px; height: 12px;"></div>
             <select class="shift-select" onchange="calculateAll()" style="background:#e9ecef;"><option value="day">${dd.shiftDay}</option><option value="night">${dd.shiftNight}</option></select>
             <select class="status-select" onchange="handleStatusChange(this)">
-              <option value="" ${(!isHolidayOrSun && !isAdminRestG) ? 'selected' : ''}>${dd.select}</option>
+              <option value="" hidden ${(!isHolidayOrSun && !isAdminRestG) ? 'selected' : ''}>${dd.select}</option>
               <option value="✓">${dd.statusWork}</option>
               <option value="x" ${isAdminRestG ? 'selected' : ''}>${dd.statusAbsent}</option>
-              <option value="-" ${(isHolidayOrSun && !isAdminRestG) ? 'selected' : ''}>${dd.statusHoliday}</option>
+              ${showHolOpt ? `<option value="-" ${isHolidayOrSun ? 'selected' : ''}>${dd.statusHoliday}</option>` : ''}
             </select>
             <select class="leave-select" onchange="onLeaveTypeChange(this)" style="display:none; margin-top:3px; background:#fff3cd; border:1px solid #ffecb5; color:#664d03; border-radius:4px;">
               ${leaveOptionsHtml()}
@@ -2455,7 +2457,8 @@
               if (d) { 
                   card.querySelector('.shift-select').value = d.shift || 'day'; 
                   let savedStatus = d.status || '';
-                  if(savedStatus === '' && isAdminHoliday) savedStatus = '-'; if(savedStatus === '' && isAdminRestL) savedStatus = 'x';
+                  if(savedStatus === '' && isAdminHoliday) savedStatus = '-'; if((savedStatus === '' || savedStatus === '-') && isAdminRestL) savedStatus = 'x';
+                  { let _isSunL = new Date(dKey + 'T00:00:00').getDay() === 0; let _holOptL = _isSunL || (cData && (cData.type === 'holiday' || cData.type === 'substitute' || cData.type === 'double')); if (savedStatus === '-' && !_holOptL) savedStatus = ''; }
                   card.querySelector('.status-select').value = savedStatus; 
                   
                   let leaveSelect = card.querySelector('.leave-select');
@@ -2573,6 +2576,7 @@
               dPay += fPay; total += dPay; info.innerHTML = (otVal>0) ? `${otVal}hr | ${dPay}฿` : `${dPay}฿`;
           } else if (status === 'x') {
               let L = ledger[dateKey] || { type: leaveSelect.value, paid: false, keepsBonus: false };
+              if (isAdminRest) L = Object.assign({}, L, { paid: !!calData.dailyOk, keepsBonus: !!calData.bonusOk }); /* စက်ရုံနားရက်: Admin သတ်မှတ်ချက်အတိုင်း */
               if (!L.keepsBonus) bonusAbsent++;
               let lblShort = LT().short[L.type] || '';
               if (L.paid) { medLeaveCount++; medLeavePay += wage; dPay = wage; total += dPay; doubleLbl.innerText = lblShort; info.innerHTML = `${dPay}฿`; }
@@ -2969,7 +2973,7 @@
 
               let rDateObj = new Date(rDate); let isSun = rDateObj.getDay() === 0;
               if (statusVal === '✓') { expWork++; expOtHrs += parseFloat(ot||0); if(isAdminHoliday||isAdminDouble||isAdminSub||isSun) expDouble++; }
-              else if (statusVal === 'x') { let _L2 = (window._exLedger || {})[rDate]; if (!(_L2 && _L2.keepsBonus)) expBonusAbs++; if (_L2 && _L2.paid) { expMedCount++; expMedPay += wage; } else if (leaveVal !== 'maternity') { expAbsent++; } }
+              else if (statusVal === 'x') { let _L2 = (window._exLedger || {})[rDate]; if (calData?.type === 'restday') _L2 = { paid: !!calData.dailyOk, keepsBonus: !!calData.bonusOk }; if (!(_L2 && _L2.keepsBonus)) expBonusAbs++; if (_L2 && _L2.paid) { expMedCount++; expMedPay += wage; } else if (leaveVal !== 'maternity') { expAbsent++; } }
               expTotal += total;
           }
       });
