@@ -633,7 +633,7 @@
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-sub-legend"></span><span data-i18n="subLegend">အပြာ ▲ (အစားထိုးရက်)</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span class="cal-rest-legend"></span><span data-i18n="restLegend">Silver (စက်ရုံနားရက်)</span></span>
             <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:bold;"><span style="color:#dc3545; font-size:16px;">●</span><span data-i18n="sundayLbl">တနင်္ဂနွေ</span></span>
-            <span style="flex-basis:100%; text-align:center; font-size:10px; color:#9aa0a6;">build 2026-12-21-c</span>
+            <span style="flex-basis:100%; text-align:center; font-size:10px; color:#9aa0a6;">build 2026-12-21-d</span>
         </div>
         <div id="adminCalendarControls" style="display:none;">
             <div class="admin-manage-section"><h4 style="margin:0 0 12px 0; font-size:14px; color:#dc3545;">🔧 Calendar Controls</h4>
@@ -2434,7 +2434,7 @@
             <div class="double-label" style="font-size: 10px; color: #0d6efd; font-weight: bold; margin-bottom: 2px; height: 12px;"></div>
             <select class="shift-select" onchange="calculateAll()" style="background:#e9ecef;"><option value="day">${dd.shiftDay}</option><option value="night">${dd.shiftNight}</option></select>
             <select class="status-select" onchange="handleStatusChange(this)">
-              <option value="" hidden ${(!isHolidayOrSun && !isAdminRestG) ? 'selected' : ''}>${dd.select}</option>
+              <option value="" ${(!isHolidayOrSun && !isAdminRestG) ? 'selected' : ''}>${dd.select}</option>
               <option value="✓">${dd.statusWork}</option>
               <option value="x" ${isAdminRestG ? 'selected' : ''}>${dd.statusAbsent}</option>
               ${showHolOpt ? `<option value="-" ${isHolidayOrSun ? 'selected' : ''}>${dd.statusHoliday}</option>` : ''}
